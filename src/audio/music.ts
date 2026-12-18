@@ -20,6 +20,8 @@ export type TrackId =
   | 'elite'
   | 'elite4'
   | 'boss'
+  | 'boss2'
+  | 'boss3'
   | 'boss4'
   | 'rest'
   | 'pause'
@@ -550,7 +552,7 @@ const TRACKS: Record<TrackId, Track> = {
     crackle: true,
     gain: 0.8,
   },
-  // Final-boss assault: Phrygian dread at a gallop. A double-kick drum bed, a relentless 16th-note bass and arp,
+  // The morning's boss: Phrygian dread at a gallop. A double-kick drum bed, a relentless 16th-note bass and arp,
   // the lead on every phrase and a wall of pads, tritone turnaround and all.
   boss: {
     bpm: 172,
@@ -598,6 +600,169 @@ const TRACKS: Record<TrackId, Track> = {
     leadOn: () => true,
     leadVoice: 'pulse',
     drums: ['k.kkk.k.k.kkk.kk', '....s.......s.ss', 'hhhhhhhhhhhhhhhh', '..............tt'],
+    pad: true,
+    gain: 0.8,
+  },
+  // The afternoon's boss: a performance review at double speed. A minor with a Neapolitan (Bb) turn, a lead that keeps
+  // checking in on the same note three times before it moves, and a hi-hat typing away at the minutes.
+  boss2: {
+    bpm: 164,
+    chords: [
+      { root: 45, tones: MIN }, // Am
+      { root: 41, tones: MAJ }, // F
+      { root: 38, tones: MIN }, // Dm
+      { root: 40, tones: DOM7 }, // E7
+      { root: 45, tones: MIN }, // Am
+      { root: 41, tones: MAJ }, // F
+      { root: 46, tones: MAJ }, // Bb (Neapolitan)
+      { root: 40, tones: DOM7 }, // E7
+    ],
+    bass: [0, _, 0, 12, _, 0, 12, _, 0, _, 0, 12, _, 7, 12, 7],
+    bassWave: 'pulse',
+    arp: [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 2, 1, 2],
+    arpOctave: 5,
+    lead: [
+      [
+        [0, E5, 1],
+        [2, E5, 1],
+        [4, E5, 1],
+        [6, C5, 2],
+        [8, D5, 2],
+        [10, E5, 2],
+        [12, A5, 4],
+      ],
+      [
+        [0, A5, 1],
+        [2, A5, 1],
+        [4, A5, 1],
+        [6, G5, 2],
+        [8, F5, 2],
+        [10, E5, 2],
+        [12, C5, 4],
+      ],
+      [
+        [0, F5, 1],
+        [2, F5, 1],
+        [4, F5, 1],
+        [6, E5, 2],
+        [8, D5, 4],
+        [12, A4, 4],
+      ],
+      [
+        [0, Gs5, 2],
+        [2, E5, 2],
+        [4, B4, 2],
+        [6, D5, 2],
+        [8, E5, 8],
+      ],
+      [
+        [0, A5, 2],
+        [2, G5, 2],
+        [4, E5, 2],
+        [6, C5, 2],
+        [8, E5, 2],
+        [10, G5, 2],
+        [12, A5, 4],
+      ],
+      [
+        [0, C5 + 12, 4],
+        [4, A5, 4],
+        [8, F5, 4],
+        [12, A5, 4],
+      ],
+      [
+        [0, Bb5, 2],
+        [2, A5, 2],
+        [4, F5, 2],
+        [6, D5, 2],
+        [8, Bb4, 8],
+      ],
+      [
+        [0, B4, 1],
+        [2, B4, 1],
+        [4, B4, 1],
+        [6, B4, 1],
+        [8, Gs5, 4],
+        [12, E5, 4],
+      ],
+    ],
+    leadOn: () => true,
+    leadVoice: 'pulse',
+    drums: ['k..k..k.k..k..k.', '....s.......s..s', 'h.hhh.hhh.hhh.hh', '............t.tt'],
+    pad: true,
+    gain: 0.8,
+  },
+  // The night's boss: the machines take the minutes. The night shift's F minor turned Phrygian (the Gb above it),
+  // a hammering octave bass, a clockwork arp with gaps in it, metal toms and a slow lead that reads out the verdict.
+  boss3: {
+    bpm: 150,
+    chords: [
+      { root: 41, tones: MIN }, // Fm
+      { root: 41, tones: MIN }, // Fm
+      { root: 42, tones: MAJ }, // Gb (Phrygian)
+      { root: 42, tones: MAJ }, // Gb
+      { root: 37, tones: MAJ }, // Db
+      { root: 39, tones: MAJ }, // Eb
+      { root: 41, tones: MIN }, // Fm
+      { root: 36, tones: DOM7 }, // C7 (harmonic minor)
+    ],
+    bass: [0, _, 0, 0, 12, _, 0, 0, 0, _, 0, 0, 12, _, 7, 12],
+    bassWave: 'pulse',
+    arp: [0, _, 2, _, 1, _, 2, _, 0, _, 2, _, 1, 2, 1, 2],
+    arpOctave: 4,
+    lead: [
+      [
+        [0, C5, 4],
+        [4, Ab4, 4],
+        [8, F5, 8],
+      ],
+      [
+        [0, G5, 2],
+        [2, Ab5, 2],
+        [4, G5, 4],
+        [8, F5, 4],
+        [12, C5, 4],
+      ],
+      [
+        [0, Cs5, 4],
+        [4, Bb4, 4],
+        [8, Fs5, 8],
+      ],
+      [
+        [0, F5, 2],
+        [2, Fs5, 2],
+        [4, F5, 4],
+        [8, Cs5, 8],
+      ],
+      [
+        [0, Ab5, 4],
+        [4, F5, 4],
+        [8, Cs5, 4],
+        [12, F5, 4],
+      ],
+      [
+        [0, G5, 4],
+        [4, Bb5, 4],
+        [8, G5, 4],
+        [12, Ds5, 4],
+      ],
+      [
+        [0, Ab5, 2],
+        [2, G5, 2],
+        [4, F5, 2],
+        [6, Ab5, 2],
+        [8, C5 + 12, 8],
+      ],
+      [
+        [0, Bb5, 4],
+        [4, G5, 4],
+        [8, E5, 4],
+        [12, C5, 4],
+      ],
+    ],
+    leadOn: () => true,
+    leadVoice: 'pulse',
+    drums: ['k...k...k...k.k.', '....s.......s...', 't..t..t...t..t..', 'h.hhh.hhh.hhh.hh'],
     pad: true,
     gain: 0.8,
   },

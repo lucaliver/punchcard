@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { CONFIG } from '../../src/data/config';
 import { ENEMY_LIST } from '../../src/data/enemies';
+import { TRACK_IDS } from '../../src/audio/music';
 import { combat, freshGame, signAndStart, startFight } from './helpers';
 
 test('title, hero select and journey render without errors', async ({ page }) => {
@@ -20,6 +21,16 @@ test('title, hero select and journey render without errors', async ({ page }) =>
   await page.getByRole('button', { name: /start shift/i }).click();
   await expect(page.locator('.node.current')).toBeVisible();
   expect(problems).toEqual([]);
+});
+
+test('the soundtrack page lists every track and its buttons play them', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/music.html');
+  await expect(page.locator('#list button')).toHaveCount(TRACK_IDS.length);
+  await page.locator('#toggle').click();
+  await expect(page.locator('#toggle')).toHaveText('Stop');
+  expect(errors).toEqual([]);
 });
 
 test('a Floor Plan lifts the fog from more rooms of the map', async ({ page }) => {
