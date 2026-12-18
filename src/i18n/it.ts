@@ -849,6 +849,7 @@ const it: Record<EnKey, string> = {
   'end.slip.deductions': 'Trattenute',
   'end.slip.ceoBonus': "Bonus dell'AD",
   'end.slip.injuries': 'Infortuni',
+  'end.slip.killer': "Motivo dell'uscita",
   'end.slip.net': 'Paga netta',
   'end.slip.netValue': '0,00',
   'end.slip.paid': 'Pagato',

@@ -843,6 +843,7 @@ const en = {
   'end.slip.deductions': 'Deductions',
   'end.slip.ceoBonus': 'CEO bonus',
   'end.slip.injuries': 'Injuries',
+  'end.slip.killer': 'Reason for leaving',
   'end.slip.net': 'Net pay',
   'end.slip.netValue': '0.00',
   'end.slip.paid': 'Paid',

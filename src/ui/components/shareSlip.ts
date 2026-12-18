@@ -53,12 +53,15 @@ export interface SlipStats {
   rank?: string;
   pay: number;
   damage: number;
+  /** The enemy that ended a lost run. */
+  killer?: string;
 }
 
 /** The payslip's lines for a run; `isRecord` stamps the ones that beat a one-run record. */
 export function slipRows(s: SlipStats, isRecord: (k: TKey) => boolean = () => false): SlipRow[] {
   const row = (k: TKey, v: number | string, kind: SlipRow['kind'] = 'row'): SlipRow => ({ label: t(k), value: String(v), kind, record: isRecord(k) });
   return [
+    ...(s.killer ? [row('end.slip.killer', t(`enemy.${s.killer}.name`))] : []),
     row('end.slip.earnings', '', 'section'),
     row('end.slip.floors', s.floor),
     row('end.slip.kills', s.kills),
@@ -270,9 +273,10 @@ export async function payslipImage(s: ShareSlip): Promise<Blob | null> {
   g.setLineDash([]);
   let y = sy + 160;
   for (const r of s.rows) {
-    g.font = '34px "Pixel UI"';
     g.fillStyle = r.kind === 'section' ? c.p : c.k;
     const label = r.kind === 'section' ? r.label.toUpperCase() : r.label;
+    // A long name (the enemy that ended the run, a rank's title) shrinks its line rather than running over the label.
+    fitFont(g, `${label}  ${r.value}`, rx - lx, 34, '"Pixel UI"');
     g.textAlign = 'left';
     g.fillText(label, lx, y);
     g.textAlign = 'right';

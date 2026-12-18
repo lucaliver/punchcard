@@ -340,8 +340,10 @@
 .slip-sub { padding-bottom: 6px; border-bottom: 2px dashed var(--k); }
 .slip-row {
   display: flex;
+  /* a value too long for the line (the enemy that ended the run, a rank's title) drops under it, to the right */
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
+  gap: 0 6px;
   animation: slip-line 0.1s steps(1) both;
   animation-delay: calc(var(--i) * 0.09s);
 }
@@ -349,9 +351,9 @@
   from { visibility: hidden; }
 }
 /* dot leaders between the label and the amount */
-.slip-row span { flex: 1; display: flex; gap: 6px; }
+.slip-row span { flex: 1 1 auto; display: flex; gap: 6px; }
 .slip-row span::after { content: ''; flex: 1; border-bottom: 2px dotted var(--paper-rule); translate: 0 -4px; }
-.slip-row b { font-weight: 400; }
+.slip-row b { margin-left: auto; font-weight: 400; text-align: right; }
 .slip-row.slip-section { margin-top: 6px; color: var(--p); text-transform: uppercase; }
 .slip-row.slip-section span::after { content: none; }
 /* a one-run record beaten: a small pink stamp over the dot leaders, landing as its line prints */

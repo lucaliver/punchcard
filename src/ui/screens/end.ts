@@ -56,6 +56,7 @@ export function endScreen(
       rank: run.level ? rankTitle(run.level) : undefined,
       pay: run.money,
       damage: run.stats.damageTaken,
+      killer: won ? undefined : node.enemy,
     },
     (k) => {
       const rec = ROW_RECORD[k];

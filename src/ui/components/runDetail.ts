@@ -25,6 +25,7 @@ export function openRunDetail(r: RunLog): ModalHandle {
     rank: r.rank ? rankTitle(r.rank) : undefined,
     pay: r.pay,
     damage: r.damageTaken,
+    killer: r.killer,
   });
   const hero = t(`hero.${r.hero}.name`);
   const slip = h(

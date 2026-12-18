@@ -45,6 +45,8 @@ import {
   canVend,
   currentNode,
   enemyScale,
+  finishRun,
+  abandonRun,
   restsBoth,
   rollRewards,
   spinWheel,
@@ -617,6 +619,19 @@ describe('rating', () => {
     expect(ratingDue()).toBe(runHistory().length >= CONFIG.ratingAfterRuns);
     markRated();
     expect(ratingDue()).toBe(false);
+  });
+});
+
+describe('run history', () => {
+  it("a lost run's line names the enemy that ended it; a won or abandoned one names nobody", () => {
+    const lost = newRun('warrior', 3);
+    finishRun(lost, false);
+    expect(runHistory()[0].killer).toBeTruthy();
+    expect(runHistory()[0].killer).toBe(currentNode(lost).enemy);
+    finishRun(newRun('warrior', 4), true);
+    expect(runHistory()[0].killer).toBeUndefined();
+    abandonRun(newRun('warrior', 5));
+    expect(runHistory()[0].killer).toBeUndefined();
   });
 });
 

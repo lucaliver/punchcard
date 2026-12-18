@@ -505,6 +505,8 @@ export interface RunLog {
   begged: boolean;
   /** When the run ended (ms since the epoch). */
   at: number;
+  /** The enemy that ended a lost run. */
+  killer?: string;
 }
 
 /** How a hero is unlocked: finish a run (win or lose) with another hero, reach the boss of an act, beat the boss of an act with every other hero, or (a hero still in the works) only through the debug menu's unlock-all. */

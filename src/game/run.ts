@@ -1107,6 +1107,7 @@ const runLog = (run: RunState, result: RunLog['result']): RunLog => {
     time: run.stats.time,
     begged: !!run.relicFlags[BEG_FLAG],
     at: Date.now(),
+    ...(result === 'lose' && node.enemy ? { killer: node.enemy } : {}),
   };
 };
 

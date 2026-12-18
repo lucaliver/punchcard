@@ -836,6 +836,7 @@ const zh: Record<EnKey, string> = {
   'end.slip.deductions': '扣除项',
   'end.slip.ceoBonus': 'CEO 奖金',
   'end.slip.injuries': '工伤',
+  'end.slip.killer': '离职原因',
   'end.slip.net': '实发工资',
   'end.slip.netValue': '0.00',
   'end.slip.paid': '已发放',

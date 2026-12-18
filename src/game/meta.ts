@@ -164,6 +164,8 @@ meta.actsReached = Array.isArray(meta.actsReached)
     Array.isArray(l.relics) &&
     l.relics.every((id: unknown) => typeof id === 'string' && id in RELICS);
   meta.history = Array.isArray(meta.history) ? meta.history.filter(valid).slice(0, CONFIG.historyMax) : [];
+  // An enemy that is no longer there only takes its line off the payslip.
+  for (const l of meta.history) if (l.killer !== undefined && !(typeof l.killer === 'string' && l.killer in ENEMIES)) delete l.killer;
 }
 
 {
