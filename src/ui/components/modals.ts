@@ -165,11 +165,43 @@ export function openSettings(extra: ModalAction[] = [], home = false): ModalHand
     debugRow,
     version,
   );
+  const credits: ModalAction[] = home ? [{ label: t('settings.credits'), icon: 'star', cls: 'secondary', onClick: () => void openCredits() }] : [];
   return openModal({
     title: t('settings.title'),
     body,
-    actions: [...extra, { label: t('common.close'), cls: 'secondary' }],
+    actions: [...extra, ...credits, { label: t('common.close'), cls: 'secondary' }],
   });
+}
+
+/** The typefaces the game is set in (all under the SIL Open Font License), credited by name. */
+const FONT_CREDITS: [font: string, author: string][] = [
+  ['Silkscreen', 'Jason Kottke'],
+  ['Jersey 10', 'Sarah Cadigan-Fried'],
+  ['Chakra Petch', 'Cadson Demak'],
+];
+
+/** Who made the game and what it is made with (from the home screen's Settings), laid out like the onboarding. */
+export function openCredits(): ModalHandle {
+  sfx('tap');
+  const items: [icon: string, title: string, lines: string[]][] = [
+    ['punchCard', t('credits.studio.t'), [t('credits.studio.d', { name: t('studio.name'), tag: t('studio.tag') })]],
+    ['pen', t('credits.fonts.t'), [...FONT_CREDITS.map(([font, author]) => t('credits.font', { font, author })), t('credits.fonts.d')]],
+    ['drum', t('credits.audio.t'), [t('credits.audio.d')]],
+    ['heart', t('credits.thanks.t'), [t('credits.thanks.d')]],
+  ];
+  const body = h(
+    'div',
+    { class: 'howto' },
+    ...items.map(([ic, title, lines]) =>
+      h(
+        'div',
+        { class: 'howto-item' },
+        h('div', { class: 'tile', html: icon(ic) }),
+        h('div', null, h('h4', null, title), ...lines.map((l) => h('p', null, l))),
+      ),
+    ),
+  );
+  return openModal({ title: t('credits.title'), body, actions: [{ label: t('common.close'), cls: 'secondary' }] });
 }
 
 export function openHowTo(): ModalHandle {

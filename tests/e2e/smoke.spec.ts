@@ -1421,10 +1421,14 @@ test('tapping the version in Settings, or pressing it shorter than the hold, doe
   await expect(page.getByText(/erase everything/i)).toBeHidden();
 });
 
-test('the version shows in Settings from the home screen only', async ({ page }) => {
+test('the version and the credits show in Settings from the home screen only', async ({ page }) => {
   await freshGame(page);
   await page.getByRole('button', { name: /settings/i }).click();
   await expect(page.locator('.modal .version')).toBeVisible();
+  // So do the credits: they open in a window of their own.
+  await page.getByRole('button', { name: 'Credits' }).click();
+  await expect(page.locator('.modal h2, .modal .modal-title').filter({ hasText: /credits/i }).first()).toBeVisible();
+  await expect(page.locator('.modal .howto-item')).toHaveCount(4);
   await page.getByRole('button', { name: 'Close' }).click();
   // The map's settings (the run is on the journey once the hero is picked) and the pause menu's have none.
   await page.getByRole('button', { name: /new run/i }).click();
@@ -1432,6 +1436,7 @@ test('the version shows in Settings from the home screen only', async ({ page })
   await page.getByRole('button', { name: /settings/i }).click();
   await expect(page.locator('.modal .setting').first()).toBeVisible();
   await expect(page.locator('.modal .version')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Credits' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Close' }).click();
   await page.getByRole('button', { name: /enter floor 1/i }).click();
   await expect(page.locator('.combat')).toBeVisible();
