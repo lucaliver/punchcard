@@ -590,8 +590,9 @@ export function combatScreen(run: RunState, combat: Combat, cb: CombatCallbacks)
     syncPause();
   };
 
-  const onVisibility = (): void => {
-    if (document.hidden) openPause();
+  // The fight waits in the pause menu when the game leaves the screen (another app, a locked phone) or, on a computer, when another window is clicked.
+  const onAway = (): void => {
+    if (document.hidden || !document.hasFocus()) openPause();
   };
   // A phone turned sideways covers the game with a banner: the fight waits behind it.
   let stopSideways = (): void => {};
@@ -703,7 +704,8 @@ export function combatScreen(run: RunState, combat: Combat, cb: CombatCallbacks)
       // The sound is the knocking: it waits while the name is read.
       later(() => door.isConnected && sfx(actDef(combat.enemy.def.act).door), cssMs('--dur-door-read'));
       addEventListener('resize', onResize);
-      document.addEventListener('visibilitychange', onVisibility);
+      document.addEventListener('visibilitychange', onAway);
+      addEventListener('blur', onAway);
       stopSideways = watchSideways(onSideways);
       render(0);
       meetEnemy(combat.enemy.def.id);
@@ -751,7 +753,8 @@ export function combatScreen(run: RunState, combat: Combat, cb: CombatCallbacks)
       for (const id of timers) clearTimeout(id);
       unsubscribe();
       removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('visibilitychange', onAway);
+      removeEventListener('blur', onAway);
       stopSideways();
       document.removeEventListener('keydown', onKey);
     },

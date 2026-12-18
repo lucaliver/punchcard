@@ -870,6 +870,18 @@ test('closing the pause menu keeps the fight paused while another window is stil
   expect(await clock()).toBe(before);
 });
 
+test('on a computer the fight pauses when another window takes the focus', async ({ page }) => {
+  const problems = await freshGame(page);
+  await startFight(page);
+  await expect(page.locator('.modal-back')).toHaveCount(0);
+  await page.evaluate(() => {
+    document.hasFocus = () => false;
+    window.dispatchEvent(new Event('blur'));
+  });
+  await expect(page.getByRole('button', { name: /resume/i })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test('heroes 2 to 4 start locked: padlock, how to unlock, no start', async ({ page }) => {
   const problems = await freshGame(page, { locked: true });
   await page.getByRole('button', { name: /new run/i }).click();
