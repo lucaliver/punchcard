@@ -201,7 +201,19 @@ export function openCredits(): ModalHandle {
       ),
     ),
   );
-  return openModal({ title: t('credits.title'), body, actions: [{ label: t('common.close'), cls: 'secondary' }] });
+  // The soundtrack player (`music.html`, built with the game) opens in a tab of its own; the game's music stops while it is hidden.
+  const soundtrack = (): false => {
+    window.open('./music.html', '_blank', 'noopener');
+    return false;
+  };
+  return openModal({
+    title: t('credits.title'),
+    body,
+    actions: [
+      { label: t('credits.soundtrack'), icon: 'play', onClick: soundtrack },
+      { label: t('common.close'), cls: 'secondary' },
+    ],
+  });
 }
 
 export function openHowTo(): ModalHandle {

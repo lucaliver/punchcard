@@ -1445,6 +1445,11 @@ test('the version and the credits show in Settings from the home screen only', a
       .first(),
   ).toBeVisible();
   await expect(page.locator('.modal .howto-item')).toHaveCount(4);
+  // The soundtrack player opens in a tab of its own, and the credits stay.
+  const [tab] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: /soundtrack/i }).click()]);
+  await expect(tab).toHaveURL(/music\.html/);
+  await tab.close();
+  await expect(page.locator('.modal .howto-item')).toHaveCount(4);
   await page.getByRole('button', { name: 'Close' }).click();
   // The map's settings (the run is on the journey once the hero is picked) and the pause menu's have none.
   await page.getByRole('button', { name: /new run/i }).click();

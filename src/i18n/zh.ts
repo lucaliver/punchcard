@@ -249,6 +249,7 @@ const zh: Record<EnKey, string> = {
   'credits.audio.d': '用代码谱写，在你的浏览器里实时合成：没有一段录音。',
   'credits.thanks.t': '感谢游玩',
   'credits.thanks.d': '好了，回去工作吧。',
+  'credits.soundtrack': '收听原声音乐',
   'settings.language': '语言',
   'settings.recommended': '推荐',
 

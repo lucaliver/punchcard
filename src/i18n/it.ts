@@ -251,6 +251,7 @@ const it: Record<EnKey, string> = {
   'credits.audio.d': 'Composti in codice e sintetizzati dal vivo nel tuo browser: nemmeno una registrazione.',
   'credits.thanks.t': 'Grazie per aver giocato',
   'credits.thanks.d': 'Ora torna al lavoro.',
+  'credits.soundtrack': 'Ascolta la colonna sonora',
   'settings.language': 'Lingua',
   'settings.recommended': 'Consigliato',
 

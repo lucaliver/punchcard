@@ -250,6 +250,7 @@ const en = {
   'credits.audio.d': 'Composed in code and synthesized live in your browser: not a single recording.',
   'credits.thanks.t': 'Thanks for playing',
   'credits.thanks.d': 'Now get back to work.',
+  'credits.soundtrack': 'Play the soundtrack',
   'settings.language': 'Language',
   'settings.recommended': 'Recommended',
 
