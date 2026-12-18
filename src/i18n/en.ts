@@ -106,6 +106,8 @@ const en = {
   'records.bestKills': 'Most kills in a run',
   'records.bestCards': 'Most cards in a run',
   'records.fastest': 'Fastest fight',
+  'records.nemesis': 'Nemesis',
+  'records.nemesisValue': '{enemy}, {n} {n|time|times}',
   'records.seconds': '{n}s',
   'records.none': '-',
   'records.stamps': 'Shifts completed',

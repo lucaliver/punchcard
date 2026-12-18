@@ -38,6 +38,8 @@ interface Meta {
   /** Acts finished (their boss beaten), one `hero:act` entry per hero and act: the records page stamps them. */
   stamps: string[];
   records: Records;
+  /** How many runs each enemy has ended: the records page names the one that ended the most. */
+  firedBy: Record<string, number>;
   /** Acts whose map has been shown at least once: the first time an act is met its rooms are scripted. */
   actsReached: number[];
   /** Enemies on the map of the last run started: the next run's map keeps away from them. */
@@ -82,6 +84,7 @@ const meta: Meta = load('meta', {
   signed: false,
   stamps: [],
   records: { ...NO_RECORDS },
+  firedBy: {},
   actsReached: [],
   lastEnemies: [],
   history: [],
@@ -124,6 +127,13 @@ meta.lastEnemies = Array.isArray(meta.lastEnemies) ? meta.lastEnemies.filter((id
     const v = saved[k];
     if (typeof v === 'number' && Number.isFinite(v)) meta.records[k] = v;
   }
+}
+{
+  // Only enemies that still exist, each with a whole number of runs ended.
+  const saved: unknown = meta.firedBy;
+  meta.firedBy = {};
+  if (typeof saved === 'object' && saved)
+    for (const [id, n] of Object.entries(saved)) if (id in ENEMIES && Number.isInteger(n) && n > 0) meta.firedBy[id] = n;
 }
 
 // Acts met: a save from before this was kept has them in its furthest act record.
@@ -363,9 +373,12 @@ export function recordRun(f: {
   pay: number;
   kills: number;
   cards: number;
+  /** The enemy that ended a lost run. */
+  killer?: string;
 }): RunRecord[] {
   const r = meta.records;
   const beaten: RunRecord[] = [];
+  if (f.killer) meta.firedBy[f.killer] = (meta.firedBy[f.killer] ?? 0) + 1;
   if (f.won) r.wins++;
   if (f.fullDay) r.fullDays++;
   if (f.weekend) r.weekends++;
@@ -385,6 +398,13 @@ export function recordRun(f: {
   }
   store('meta', meta);
   return beaten;
+}
+
+/** The enemy that has ended the most runs, and how many (the first of a tie); null before the first lost run. */
+export function nemesis(): { id: string; n: number } | null {
+  let best: { id: string; n: number } | null = null;
+  for (const [id, n] of Object.entries(meta.firedBy)) if (!best || n > best.n) best = { id, n };
+  return best;
 }
 
 /** A run ended (won, lost or abandoned): it goes on top of the handbook's history. */

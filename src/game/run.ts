@@ -1131,6 +1131,7 @@ export function finishRun(run: RunState, won: boolean): RunEnd {
     pay: run.money,
     kills: run.stats.kills,
     cards: run.stats.cardsPlayed,
+    killer: won ? undefined : node.enemy,
   });
   // A full day at the hero's top rank is a promotion, even when the weekend that follows it goes wrong.
   const promoted = node.act > MAIN_ACTS || (won && node.act >= MAIN_ACTS) ? promoteRank(run.hero, run.level) : 0;

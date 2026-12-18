@@ -15,6 +15,7 @@ import {
   heroHidden,
   isDiscovered,
   markPageSeen,
+  nemesis,
   newPages,
   records,
   relicSeen,
@@ -157,6 +158,7 @@ function historyList(): HTMLElement {
 /** Lifetime records, printed like the end of a run's payslip. */
 function recordSlip(): HTMLElement {
   const r = records();
+  const nem = nemesis();
   const none = t('records.none');
   const row = (k: TKey, v: string | number): HTMLElement => h('div', { class: 'slip-row' }, h('span', null, t(k)), h('b', null, String(v)));
   return h(
@@ -176,6 +178,7 @@ function recordSlip(): HTMLElement {
     row('records.bestKills', r.bestKills),
     row('records.bestCards', r.bestCards),
     row('records.fastest', r.fastest ? t('records.seconds', { n: r.fastest }) : none),
+    row('records.nemesis', nem ? t('records.nemesisValue', { enemy: t(`enemy.${nem.id}.name`), n: nem.n }) : none),
     h('div', { class: 'slip-row slip-section' }, h('span', null, t('records.stamps'))),
     stampGrid(),
   );

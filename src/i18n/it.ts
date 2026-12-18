@@ -107,6 +107,8 @@ const it: Record<EnKey, string> = {
   'records.bestKills': 'Più uccisioni in una partita',
   'records.bestCards': 'Più carte in una partita',
   'records.fastest': 'Scontro più rapido',
+  'records.nemesis': 'Nemesi',
+  'records.nemesisValue': '{enemy}, {n} {n|volta|volte}',
   'records.seconds': '{n}s',
   'records.none': '-',
   'records.stamps': 'Turni completati',

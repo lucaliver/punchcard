@@ -14,6 +14,7 @@ import {
   hasStamp,
   isDiscovered,
   markRated,
+  nemesis,
   ratingDue,
   runHistory,
   stampAct,
@@ -632,6 +633,18 @@ describe('run history', () => {
     expect(runHistory()[0].killer).toBeUndefined();
     abandonRun(newRun('warrior', 5));
     expect(runHistory()[0].killer).toBeUndefined();
+  });
+
+  it('the nemesis is the enemy that has ended the most runs; a won run changes nothing', () => {
+    const r = newRun('warrior', 6);
+    const id = currentNode(r).enemy;
+    const k = (nemesis()?.n ?? 0) + 1;
+    for (let i = 0; i < k; i++) finishRun(r, false);
+    const nem = nemesis();
+    expect(nem?.id).toBe(id);
+    expect(nem?.n).toBeGreaterThanOrEqual(k);
+    finishRun(newRun('warrior', 7), true);
+    expect(nemesis()).toEqual(nem);
   });
 });
 

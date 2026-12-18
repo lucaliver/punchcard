@@ -105,6 +105,8 @@ const zh: Record<EnKey, string> = {
   'records.bestKills': '单局最多击败',
   'records.bestCards': '单局最多出牌',
   'records.fastest': '最快战斗',
+  'records.nemesis': '宿敌',
+  'records.nemesisValue': '{enemy}，{n} {n|次|次}',
   'records.seconds': '{n}秒',
   'records.none': '-',
   'records.stamps': '完成的班次',
