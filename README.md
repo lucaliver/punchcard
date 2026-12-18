@@ -59,6 +59,11 @@ mosse. Tra uno scontro e l'altro migliori il mazzo.
   Battuto il boss, ci si cura e si passa al turno successivo. Tre atti: il turno del mattino, quello del pomeriggio e il
   **turno di notte**, con l'orologio che arriva fino all'alba e il consiglio di amministrazione (o l'Algoritmo) come boss finale.
   Ogni turno ha due boss possibili: chi ti aspetta in fondo cambia da una run all'altra.
+- **Weekend (atto bonus):** un eroe che ha già vinto una giornata intera, ai piedi dell'ultimo boss può timbrare e
+  andare a casa oppure fare anche il weekend, dal sabato mattina alla domenica sera. Lavoretti di casa e di quartiere
+  (la spesa alla cassa automatica, il vicino col soffiafoglie, il barbecue, il DJ del matrimonio), ognuno nel suo posto,
+  élite di famiglia e di condominio, cancellerie e stanze tutte sue (il **pranzo della domenica** e la **tabaccheria** coi
+  gratta e vinci) e il boss finale del gioco: il **Lunedì**, una sveglia in tre fasi. La prima volta la mappa è disegnata a mano.
 - **Stanze:** lavori (scontri), élite (ispezioni), **sala pausa** (cura o potenziamento), **promozioni** (vantaggi permanenti
   per una carta), **sala fotocopie** (distruggi o duplica una carta), **sartoria** (una cancelleria che
   aggiunge uno slot manica, oppure più vita massima), **oggetti smarriti** (scegli una tra tre cancellerie),
