@@ -429,7 +429,8 @@
 /* a relic going off: its stationery pops up over the portrait, then fades */
 .relic-peek { display: none; position: absolute; inset: 0; z-index: 2; background: var(--paper); pointer-events: none; }
 .relic-peek .riso { width: 100%; height: 100%; }
-.relic-peek.show { display: block; animation: relic-peek 0.9s steps(1) forwards; }
+/* faded is its own style once the pop is over (Safari can stop a forward fill one step short, half seen over the face) */
+.relic-peek.show { display: block; opacity: 0; animation: relic-peek 0.9s steps(1); }
 @keyframes relic-peek {
   0% { scale: 0.5; opacity: 1; }
   15% { scale: 1.12; }

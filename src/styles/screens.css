@@ -344,7 +344,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 6px;
-  animation: slip-line 0.1s steps(1) both;
+  animation: slip-line 0.1s steps(1) backwards;
   animation-delay: calc(var(--i) * 0.09s);
 }
 @keyframes slip-line {
@@ -393,7 +393,7 @@
   font-family: var(--font-ui);
   font-size: 18px;
   line-height: 1;
-  animation: slip-line 0.1s steps(1) var(--coll-wait) both;
+  animation: slip-line 0.1s steps(1) var(--coll-wait) backwards;
 }
 .collect.still { width: 100%; margin: 0 0 12px; animation: none; }
 /* the end screen's title over the bars: what the run unlocked, with an arrow nudging toward the pages */
@@ -471,7 +471,7 @@
   border: 4px solid var(--p);
   mix-blend-mode: multiply;
   pointer-events: none;
-  animation: stamp-in 0.2s steps(2) both;
+  animation: stamp-in 0.2s steps(2) backwards;
   animation-delay: calc(var(--i) * 0.09s + 0.2s);
 }
 .end.win .slip-stamp { color: var(--b); border-color: var(--b); }
@@ -501,7 +501,9 @@
   font-size: var(--s, 28px);
   color: var(--p);
   --ink2: var(--y);
-  animation: heart-rise var(--d, 1.4s) steps(12) var(--dl, 0s) both;
+  /* gone once it has risen: the end of the animation is the style itself (Safari can stop a stepped fill one step short) */
+  opacity: 0;
+  animation: heart-rise var(--d, 1.4s) steps(12) var(--dl, 0s) backwards;
 }
 @keyframes heart-rise {
   0% { transform: translateY(0) scale(0.6); opacity: 0; }
@@ -523,7 +525,8 @@
   line-height: 1;
   color: var(--green);
   text-shadow: 4px 4px 0 var(--y), -3px 2px 0 var(--k);
-  animation: heal-pop 1.6s steps(8) 0.35s both;
+  opacity: 0;
+  animation: heal-pop 1.6s steps(8) 0.35s backwards;
 }
 /* the quick version (a max HP bonus): twice as fast */
 .heal-rise.fast i { animation-duration: calc(var(--d, 1.4s) * 0.45); animation-delay: calc(var(--dl, 0s) * 0.45); }
@@ -671,7 +674,7 @@
   box-shadow: 6px 6px 0 var(--p);
   rotate: -1.5deg;
   /* it is stamped on at once, then keeps beckoning: it pulses like a call to action */
-  animation: stamp-in 0.2s steps(2) both, cta-pulse 0.9s steps(2) 0.2s infinite;
+  animation: stamp-in 0.2s steps(2) backwards, cta-pulse 0.9s steps(2) 0.2s infinite;
   font: inherit;
   cursor: var(--cursor-hand);
 }

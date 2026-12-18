@@ -30,7 +30,7 @@
   display: flex;
   flex-direction: column;
   padding: calc(var(--safe-t) + 12px) 16px calc(var(--safe-b) + 16px);
-  animation: screen-in 0.24s steps(4) both;
+  animation: screen-in 0.24s steps(4) backwards;
 }
 
 .screen.leaving {

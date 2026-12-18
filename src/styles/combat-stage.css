@@ -463,7 +463,7 @@
   border: 5px solid var(--p);
   box-shadow: 4px 4px 0 var(--k), inset 4px 4px 0 var(--k);
   text-shadow: 3px 3px 0 var(--k);
-  animation: stamp-in 0.2s steps(2) both;
+  animation: stamp-in 0.2s steps(2) backwards;
 }
 /* copying the damage it takes (the Printer's scan): a green line sweeps the sprite */
 .enemy-art.absorbing::after {

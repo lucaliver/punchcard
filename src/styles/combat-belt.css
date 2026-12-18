@@ -494,7 +494,7 @@
   pointer-events: none;
   color: var(--y);
   opacity: 0.7;
-  animation: steal-grab 0.5s steps(4) forwards;
+  animation: steal-grab 0.5s steps(4);
 }
 .steal-hand .pico { font-size: 70cqw; }
 @keyframes steal-grab {

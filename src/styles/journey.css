@@ -432,7 +432,7 @@
   font-size: clamp(20px, 6.5vw, 28px);
   text-transform: uppercase;
   color: var(--fg);
-  animation: act-in calc(0.2s * var(--pace)) steps(2) calc(1s * var(--pace)) both;
+  animation: act-in calc(0.2s * var(--pace)) steps(2) calc(1s * var(--pace)) backwards;
 }
 .act-intro-tag {
   margin: 4px 0 0;
@@ -440,7 +440,7 @@
   font-size: 20px;
   color: var(--fg);
   opacity: 0.8;
-  animation: act-in calc(0.2s * var(--pace)) steps(2) calc(1.25s * var(--pace)) both;
+  animation: act-in calc(0.2s * var(--pace)) steps(2) calc(1.25s * var(--pace)) backwards;
 }
 .act-intro-clock {
   display: flex;
@@ -456,6 +456,6 @@
   border: var(--line) solid var(--k);
   box-shadow: var(--off) var(--off) 0 var(--p);
   rotate: -4deg;
-  animation: act-stamp calc(0.15s * var(--pace)) steps(2) calc(1.5s * var(--pace)) both;
+  animation: act-stamp calc(0.15s * var(--pace)) steps(2) calc(1.5s * var(--pace)) backwards;
 }
 .act-intro-clock .pico { font-size: 26px; color: var(--p); --ink2: var(--k); }

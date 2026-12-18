@@ -133,7 +133,7 @@
   background: var(--paper);
   rotate: 5deg;
   /* stamped on, then slammed again every few seconds */
-  animation: stamp-in 0.2s steps(2) 0.35s both, thump 6s steps(1) 2.5s infinite;
+  animation: stamp-in 0.2s steps(2) 0.35s backwards, thump 6s steps(1) 2.5s infinite;
 }
 @keyframes thump {
   96% { scale: 1.18; }
@@ -334,7 +334,7 @@
 
 /* ------------------------------------------------------------------ studio card (shown once, right after the contract is signed) */
 .studio { background: var(--void); align-items: center; justify-content: center; gap: 14px; text-align: center; cursor: var(--cursor-hand); }
-.studio-mark { width: clamp(120px, 42vw, 180px); aspect-ratio: 1; animation: studio-pop 0.4s steps(5) both; }
+.studio-mark { width: clamp(120px, 42vw, 180px); aspect-ratio: 1; animation: studio-pop 0.4s steps(5) backwards; }
 .studio-mark .riso { width: 100%; height: 100%; }
 .studio-name {
   margin: 0;
@@ -349,8 +349,8 @@
 .studio-name .word:last-child { color: var(--b); }
 .studio-name .word { display: inline-block; white-space: nowrap; }
 .studio-name .word span { display: inline-block; animation: letter-drop 0.24s steps(6) both; animation-delay: calc(0.35s + var(--i) * 0.05s); }
-.studio-tag { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 6.4vw, 28px); letter-spacing: 0.3em; text-transform: uppercase; color: var(--paper); animation: studio-pop 0.3s steps(4) 1s both; }
-.studio-presents { margin: 10px 0 0; font-family: var(--font-ui); font-size: 20px; color: var(--muted); animation: studio-pop 0.3s steps(4) 1.5s both; }
+.studio-tag { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 6.4vw, 28px); letter-spacing: 0.3em; text-transform: uppercase; color: var(--paper); animation: studio-pop 0.3s steps(4) 1s backwards; }
+.studio-presents { margin: 10px 0 0; font-family: var(--font-ui); font-size: 20px; color: var(--muted); animation: studio-pop 0.3s steps(4) 1.5s backwards; }
 @keyframes studio-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------------ splash (the first tap also unlocks audio) */
@@ -546,7 +546,7 @@
   rotate: -12deg;
   visibility: hidden;
 }
-.contract-stamp.in { visibility: visible; animation: stamp-in 0.2s steps(2) 0.5s both; }
+.contract-stamp.in { visibility: visible; animation: stamp-in 0.2s steps(2) 0.5s backwards; }
 /* hold to sign: the button fills up in steps while held */
 .sign-btn { position: relative; overflow: hidden; touch-action: none; }
 .sign-btn .fill { position: absolute; inset: 0; background: var(--p); transform: scaleX(0); transform-origin: left; }

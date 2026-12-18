@@ -150,7 +150,7 @@
 }
 
 /* ------------------------------------------------------------------ coming in: every room's picture arrives in its own way, once (the loops above carry on after) */
-.room-scene .room-stage .pedestal { animation: plinth-in 0.3s steps(3) both; }
+.room-scene .room-stage .pedestal { animation: plinth-in 0.3s steps(3) backwards; }
 @keyframes plinth-in {
   from { scale: 1 0; }
 }
@@ -315,7 +315,7 @@
 .wheel-result[data-luck='bad'] .pico { color: var(--p); }
 .wheel-result b { display: block; font-family: var(--font-ui); font-size: 22px; line-height: 1; text-transform: uppercase; }
 .wheel-result span { display: block; margin-top: 2px; }
-.wheel-result.land { animation: stamp-in 0.2s steps(2) both; }
+.wheel-result.land { animation: stamp-in 0.2s steps(2) backwards; }
 .wheel-btn { width: 100%; }
 
 /* The Corner Shop's scratch card: three cells of silver, scratched off one by one */

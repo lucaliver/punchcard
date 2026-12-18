@@ -250,7 +250,7 @@
   color: var(--p);
   border: 3px solid var(--p);
   background: var(--paper);
-  animation: stamp-in 0.12s steps(2) 0.3s both;
+  animation: stamp-in 0.12s steps(2) 0.3s backwards;
 }
 .timecard.out .tc-stamp { color: var(--b); border-color: var(--b); animation-delay: 0.35s; }
 /* the way into a fight: one office door seen from the corridor, in the act's colours. The enemy hangs framed on it, under a brass plate.
@@ -619,7 +619,7 @@
   box-shadow: 4px 4px 0 var(--shadow);
   pointer-events: none;
   /* it stays until speech.ts adds `.out` (typing time plus the hold); a note meant to follow it waits for that */
-  animation: speech-in 0.2s steps(2) both;
+  animation: speech-in 0.2s steps(2) backwards;
 }
 .speech {
   left: 50%;

@@ -52,7 +52,7 @@
   50% { translate: 4px 0; rotate: 2deg; }
   83% { translate: -2px 0; rotate: -1deg; }
 }
-.rank-plaque.promoted .rk-n { animation: rk-slam 0.3s steps(3) both; }
+.rank-plaque.promoted .rk-n { animation: rk-slam 0.3s steps(3) backwards; }
 @keyframes rk-slam {
   from { scale: 2.4; }
   70% { scale: 0.9; }
@@ -71,7 +71,7 @@
   background: var(--p);
   border: 3px solid var(--k);
   box-shadow: 3px 3px 0 var(--shadow);
-  animation: stamp-in 0.15s steps(2) both;
+  animation: stamp-in 0.15s steps(2) backwards;
 }
 
 /* the ladder window: one row per rank, the picked one lit */

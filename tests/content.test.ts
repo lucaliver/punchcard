@@ -351,6 +351,31 @@ describe('content integrity', () => {
   });
 });
 
+describe('animations', () => {
+  it('a stepped animation that ends on the style itself (no `to` step) is filled backwards, never forwards: Safari can stop a forward fill one step short', () => {
+    const css = readdirSync('src/styles')
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => [f, readFileSync(`src/styles/${f}`, 'utf8')] as const);
+    // The keyframes with no `to` (or 100%) step: the element's own style is where they end.
+    const entrances = new Set<string>();
+    for (const [, text] of css)
+      for (const [, name, body] of text.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g))
+        if (![...body.matchAll(/([^{}]+)\{/g)].some(([, sel]) => sel.split(',').some((s) => /^(to|100%)$/.test(s.trim())))) entrances.add(name);
+    for (const [file, text] of css)
+      for (const [, value] of text.matchAll(/animation:\s*([^;]+);/g))
+        for (const item of value.split(','))
+          if (
+            /steps\(/.test(item) &&
+            /\b(both|forwards)\b/.test(item) &&
+            item
+              .trim()
+              .split(/\s+/)
+              .some((w) => entrances.has(w))
+          )
+            expect.fail(`${file}: "${item.trim()}" should fill backwards`);
+  });
+});
+
 describe('colours', () => {
   const tokens = readFileSync('src/styles/tokens.css', 'utf8');
   const token = (name: string): string | undefined => new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`).exec(tokens)?.[1];
