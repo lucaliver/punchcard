@@ -141,7 +141,7 @@ Icons (`ICONS`) and creatures (`CREATURES`) are SVG written for the ink palette 
 ## Testing
 
 - `tests/combat/`: engine rules, one file per area (`engine` rules, statuses and belt; `enemies` and their rules; `chores`; `cards`; `rogue`; `run` maps, rewards and saves; `relics`), shared fight setup in `helpers.ts`; add one test per mechanic to the file of its area. `content.test.ts`: data integrity. `balance.sim.test.ts` + `bot.ts`: bot win rates, relative only (the bot must be able to do every chore a fight asks). `balance.stats.test.ts`: per-mana card output and enemy threat computed from the data (`npm run stats` writes a git-ignored `BALANCE.md`: generate it when you need the numbers, never commit it). `tests/e2e/smoke.spec.ts`: flows on a mobile viewport with real touch where it matters; `freshGame` unlocks every hero unless `locked`.
-- Other browsers: `npx playwright test --browser=webkit` passes; Firefox needs a config without `isMobile`.
+- Other browsers: `npx playwright test --browser=webkit` passes; Firefox needs a config without `isMobile`, and even then most tests fail on noise, not on the game (its font sanitizer warns about Chakra Petch, `maxp: Bad maxZones`, which `freshGame` counts as a problem; drags dispatched with `pointerId: 1` while Firefox's mouse is 0).
 - Screenshot scripts go in the git-ignored `screenshots/`.
 
 ### Running tests without wasting time
