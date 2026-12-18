@@ -243,8 +243,11 @@ export interface StatusDef {
   hidesCards?: true;
   /** While active on the hero, the hero can't act: no card played by hand, no ability (stashing is still allowed). Cards still play themselves under `autoplay` (Stun). */
   handsTied?: true;
-  /** On the enemy: the share (0–1) of the belt, from where the cards come in, in which the hero's cards can't be played yet (Assembly Line). A veil marks it. */
-  lockedZone?: number;
+  /**
+   * On the enemy: the stretch of the belt [from, to] its rule keeps shut, in belt positions (0 = where the cards come in, 1 = the exit), drawn over the belt in the status's `look`
+   * (a hatched veil without one: Assembly Line; a sweeping light: Patrolbot's Searchlight). The rule itself is its `canPlay` (`inLockedZone`: a card whose middle is inside).
+   */
+  lockedZone?: (c: Combat, s: StatusVal) => [number, number];
   /** A debuff that hurts whoever carries it the same way, so the hero can hand it to the enemy (CC the Boss). */
   passable?: true;
   /** While active on the hero, its amount (`v`) adds to every tick of this damage-over-time status on the enemy (Virulent Form). */
@@ -362,7 +365,7 @@ export interface MoveDef {
   fx?: (c: Combat) => void;
 }
 
-/** The chores a move can set: the Boss's coffee, the Board's shell game with three covered cards, the Sushi Chef's order eaten off the belt, the Punch Clock's badge swipe, the Self-Checkout's scan and bag, the Barbecue Dad's burgers to flip, or the Wedding DJ's slide to dance. */
+/** The chores a move can set: the Boss's coffee, the Board's shell game with three covered cards, the Sushi Chef's order eaten off the belt, the Punch Clock's badge swipe, the Self-Checkout's scan and bag, the Barbecue Dad's burgers to flip, the Wedding DJ's slide to dance, or the Algorithm's CAPTCHA. */
 export type TaskId = 'coffee' | 'shells' | 'sushi' | 'badge' | 'checkout' | 'grill' | 'slide' | 'captcha';
 
 /** The minigames an enemy can leave open to the hero (`EnemyDef.minigame`): a game of its own that hurts it, played in a window the hero opens and closes at will. */

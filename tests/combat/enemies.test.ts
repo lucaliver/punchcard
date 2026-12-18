@@ -363,6 +363,40 @@ describe('act 3 rules', () => {
     for (const b of late) expect(c.ruleBlock(b.card)).toBeNull();
   });
 
+  it("Patrolbot's Searchlight holds back exactly the cards whose middle is in its beam, and the beam moves on", () => {
+    const c = setup({ enemy: { ...ENEMIES.patrolbot, main: { ...ENEMIES.patrolbot.main, windup: 999 } } });
+    const beam = (): [number, number] => STATUSES.searchlight.lockedZone!(c, c.enemy.statuses.searchlight);
+    let caught = 0;
+    let free = 0;
+    const seen = new Set<string>();
+    for (let k = 0; k < 40; k++) {
+      run(c, 0.25);
+      const [from, to] = beam();
+      seen.add(from.toFixed(2));
+      for (const b of c.belt) {
+        if (CARDS[b.card.id].type === 'curse' || b.pinned) continue;
+        const mid = b.pos - CONFIG.cardWidth / 2;
+        const lit = mid >= from && mid < to;
+        expect(c.ruleBlock(b.card)?.status === 'searchlight').toBe(lit);
+        if (lit) caught++;
+        else free++;
+      }
+    }
+    expect(caught).toBeGreaterThan(0);
+    expect(free).toBeGreaterThan(0);
+    expect(seen.size).toBeGreaterThan(10);
+  });
+
+  it('at half HP Patrolbot falls into the fountain and its searchlight sweeps faster', () => {
+    const c = setup({ enemy: { ...ENEMIES.patrolbot, main: { ...ENEMIES.patrolbot.main, windup: 999 } } });
+    run(c, CONFIG.introTime + 0.1);
+    expect(c.stacks('enemy', 'searchlight')).toBe(1);
+    c.enemy.block = 0;
+    c.hit(c.enemy.hp - Math.floor(c.enemy.maxHp / 2) + 5);
+    run(c, 0.05);
+    expect(c.stacks('enemy', 'searchlight')).toBe(2);
+  });
+
   it('Machine Learning: every third card you let slip makes the enemy stronger', () => {
     const c = setup({ enemy: { ...ENEMIES.helpdeskChatbot, main: { ...ENEMIES.helpdeskChatbot.main, windup: 999 } } });
     expect(c.stacks('enemy', 'strength')).toBe(0);

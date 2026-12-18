@@ -26,6 +26,10 @@ const ALL_LOOKS = [...new Set([...LOOKS.map((s) => s.look), 'enraged'])];
 const STUN_STEPS = 20;
 /** Steps of the belt's red wash (motion is stepped). */
 const BELT_ALARM_STEPS = 8;
+/** A shut stretch of the belt moves in this many steps across it (a sweeping light jumps, like everything else). */
+const ZONE_STEPS = 48;
+/** A belt position as a stepped share of the belt, kept on it. */
+const zoneStep = (x: number): string => String(Math.round(Math.min(1, Math.max(0, x)) * ZONE_STEPS) / ZONE_STEPS);
 
 /** The filling mana pip shows its progress in this many steps. */
 const PIP_STEPS = 8;
@@ -405,15 +409,22 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
     r.stun.style.setProperty('--left', (Math.ceil((combat.hero.statuses[id].t / tiedSpan) * STUN_STEPS) / STUN_STEPS).toFixed(2));
   };
 
-  /** The hatched veil over the stretch of the belt an enemy's status keeps shut (`lockedZone`), at the side the cards come in from. */
+  /** The stretch of the belt an enemy's status keeps shut (`lockedZone`), in the status's look (a hatched veil by default); it is measured from the side the cards come in from. */
+  let zoneAt = '';
   const renderZone = (): void => {
-    const id = combat.isOver
-      ? undefined
-      : Object.keys(combat.enemy.statuses).find((s) => combat.has('enemy', s) && STATUSES[s].lockedZone !== undefined);
+    const id = combat.isOver ? undefined : Object.keys(combat.enemy.statuses).find((s) => combat.has('enemy', s) && STATUSES[s].lockedZone);
     toggle(r.zone, 'on', !!id);
     if (!id) return;
-    r.zone.dataset.tone = STATUSES[id].tone;
-    r.zone.style.setProperty('--zone', String(STATUSES[id].lockedZone));
+    const def = STATUSES[id];
+    r.zone.dataset.tone = def.tone;
+    r.zone.dataset.look = def.look ?? '';
+    const [from, to] = def.lockedZone!(combat, combat.enemy.statuses[id]);
+    const at = `${zoneStep(from)} ${zoneStep(to)}`;
+    if (at !== zoneAt) {
+      zoneAt = at;
+      r.zone.style.setProperty('--from', zoneStep(from));
+      r.zone.style.setProperty('--to', zoneStep(to));
+    }
     toggle(r.zone, 'ltr', v.state.ltr);
   };
 

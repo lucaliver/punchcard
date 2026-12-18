@@ -1500,6 +1500,32 @@ ${shadow}
 <circle cx="138" cy="20" r="4" fill="#ff3b3b" ${OUT}/>
 <path d="M100 14V4" stroke="#120e18" stroke-width="3"/><circle cx="100" cy="4" r="4" fill="#9ab8f0" ${OUT}/>`;
 
+/** Patrolbot: an egg-shaped security robot on two wheels, a pink-and-blue light bar on its dome, a dark visor with two blue eyes, a searchlight in its chest, a taser in one claw and a torch in the other. */
+const patrolbot = `
+<defs>${rg('pb-b', '#fffbe8', '#a8aec0')}${rg('pb-v', '#3a3a6a', '#06040e')}${rg('pb-e', '#e8f6ff', '#5aa8f0')}</defs>
+${shadow}
+<g ${OUT} fill="#2a2a48"><ellipse cx="68" cy="180" rx="17" ry="10"/><ellipse cx="132" cy="180" rx="17" ry="10"/></g>
+<g fill="#9aa4c0"><circle cx="68" cy="180" r="4"/><circle cx="132" cy="180" r="4"/></g>
+<g class="limb">
+<path d="M52 118c-16 4-28 12-34 24" fill="none" stroke="#120e18" stroke-width="12" stroke-linecap="round"/><path d="M52 118c-16 4-28 12-34 24" fill="none" stroke="#9aa4c0" stroke-width="6" stroke-linecap="round"/>
+<rect x="6" y="138" width="24" height="16" rx="3" fill="#ffd900" ${OUT}/><rect x="10" y="132" width="5" height="8" fill="#120e18"/><rect x="21" y="132" width="5" height="8" fill="#120e18"/>
+<path d="M12 130l-5-7 7 1-3-8M24 130l5-7-7 1 3-8" stroke="#1c5fd0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="limb">
+<path d="M148 118c16 2 28-2 36-12" fill="none" stroke="#120e18" stroke-width="12" stroke-linecap="round"/><path d="M148 118c16 2 28-2 36-12" fill="none" stroke="#9aa4c0" stroke-width="6" stroke-linecap="round"/>
+<path d="M174 104l16-16 8 8-16 16z" fill="#2a2a48" ${OUT}/><path d="M188 86l8-8 8 8-8 8z" fill="#ffd900" ${OUT}/>
+</g>
+<path d="M100 22c-34 0-52 40-52 90v52c0 10 8 18 18 18h68c10 0 18-8 18-18v-52c0-50-18-90-52-90z" fill="url(#pb-b)" ${OUT}/>
+<path d="M48 124h104v18H48z" fill="#1c5fd0" ${OUT}/>
+<path d="M56 133h10M74 133h10M116 133h10M134 133h10" stroke="#f6f0e4" stroke-width="4"/>
+<path d="M100 146l12 5v9c0 7-6 12-12 14-6-2-12-7-12-14v-9z" fill="#ffd900" ${OUT}/><path d="M100 153v12" stroke="#120e18" stroke-width="3"/>
+<rect x="76" y="10" width="48" height="14" rx="4" fill="#120e18"/><rect x="79" y="12" width="20" height="10" rx="2" fill="#ff3d9a"/><rect x="101" y="12" width="20" height="10" rx="2" fill="#1c5fd0"/>
+<rect x="60" y="56" width="80" height="28" rx="14" fill="url(#pb-v)" ${OUT}/>
+<g class="eye"><rect x="72" y="64" width="20" height="11" rx="4" fill="url(#pb-e)"/><rect x="108" y="64" width="20" height="11" rx="4" fill="url(#pb-e)"/><rect x="75" y="66" width="5" height="3" fill="#fff"/><rect x="111" y="66" width="5" height="3" fill="#fff"/></g>
+<path d="M64 46c6-10 14-16 22-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+<circle cx="100" cy="104" r="14" fill="#2a2a48" ${OUT}/><circle cx="100" cy="104" r="9" fill="#ffd900"/><circle cx="97" cy="101" r="3" fill="#fff"/>
+<path d="M66 96h12M66 103h12M66 110h12M122 96h12M122 103h12M122 110h12" stroke="#120e18" stroke-width="3" opacity=".5"/>`;
+
 /** The Board, one head lost per phase (`EnemyDef.phases`): three porcelain-masked directors in hats on one brass-and-steel chassis (a silent grin, a frown, a monocle), ticker tape pouring from its chest. */
 const board = (left: boolean, right: boolean): string =>
   `${boardBody}${boardNeck(BOARD_NECK.left, left)}${boardNeck(BOARD_NECK.right, right)}${boardNeck(BOARD_NECK.mid, true)}${left ? boardLeft : ''}${right ? boardRight : ''}${boardMid}`;
@@ -1642,6 +1668,25 @@ ${rage({
 })}`;
 
 /** The Algorithm at half HP: version 2.0, its eye gone red and a frown of code over it. */
+/** Patrolbot after the fountain: soaked and shorting out, both lights red, red eyes, water dripping off it and sparks at its seams. */
+const patrolbotAngry = `${patrolbot}<g ${OUT}><rect x="79" y="12" width="20" height="10" rx="2" fill="#ff3b3b"/><rect x="101" y="12" width="20" height="10" rx="2" fill="#ff3b3b"/></g>
+<g fill="#5aa8f0" ${OUT}><path d="M56 150q-4 8 0 12q4-4 0-12z"/><path d="M146 156q-4 8 0 12q4-4 0-12z"/><path d="M84 40q-4 8 0 12q4-4 0-12z"/></g>
+<path d="M146 90l10-4-4 8 10-2M50 100l-10-2 6 6-10 2" stroke="#ffd900" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${rage(
+  {
+    eyes: [
+      [82, 70, 6],
+      [118, 70, 6],
+    ],
+    brows: [
+      [68, 56, 94, 64],
+      [132, 56, 106, 64],
+    ],
+    steam: [
+      [40, 40],
+      [160, 44],
+    ],
+  },
+)}`;
 const algorithmAngry = `${algorithm}<rect x="66" y="26" width="68" height="80" rx="6" fill="none" stroke="#ff3b3b" stroke-width="4"/><path d="M72 34l24 12M128 34l-24 12" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round"/>${rage(
   {
     eyes: [[100, 62, 10]],
@@ -2090,6 +2135,8 @@ export const CREATURES: Record<string, string> = {
   tourist,
   touristAngry,
   conveyorSis,
+  patrolbot,
+  patrolbotAngry,
   theBoard,
   theBoardTwo,
   theBoardOne,

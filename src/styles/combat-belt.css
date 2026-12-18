@@ -174,16 +174,16 @@
   animation: stun-jitter 0.3s steps(1) infinite;
 }
 .belt-stun.on { display: block; }
-/* The stretch of the belt an enemy's rule keeps shut (Assembly Line): still hazard stripes, a solid edge.
-   The cards stay readable under it. It sits on the side the cards come in from (right when the belt runs right to left). */
+/* The stretch of the belt an enemy's rule keeps shut, from --from to --to (belt positions measured from the side the cards come in:
+   the right when the belt runs right to left). A card whose middle is inside can't be played. By default still hazard stripes, a solid
+   edge toward the exit (Assembly Line); the cards stay readable under it. */
 .belt-zone {
   display: none;
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0;
-  /* a card is playable once its front passes the line, so the veil ends one card before it: a card that turns playable has already left the veil */
-  width: calc(var(--zone, 0.5) * 100% - var(--cw-belt));
+  right: calc(var(--from, 0) * 100%);
+  width: calc((var(--to, 0.5) - var(--from, 0)) * 100%);
   z-index: var(--z-belt-window);
   pointer-events: none;
   border-left: 3px solid var(--tone);
@@ -191,7 +191,14 @@
   opacity: 0.28;
 }
 .belt-zone.on { display: block; }
-.belt-zone.ltr { right: auto; left: 0; border-left: 0; border-right: 3px solid var(--tone); }
+.belt-zone.ltr { right: auto; left: calc(var(--from, 0) * 100%); border-left: 0; border-right: 3px solid var(--tone); }
+/* Patrolbot's searchlight: a band of dithered yellow light, dashed at both edges, that sweeps back and forth */
+.belt-zone[data-look='spotlit'] {
+  border: 0;
+  border-inline: 3px dashed var(--y);
+  background: radial-gradient(circle at center, var(--y) 0 1.5px, transparent 2px) 0 0 / 6px 6px;
+  opacity: 0.75;
+}
 @keyframes stun-jitter {
   0% { background-position: 0 0; }
   33% { background-position: 2px -1px; }

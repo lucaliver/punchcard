@@ -1,5 +1,5 @@
 import type { Combat } from '../game/combat';
-import type { CardType, Side, StatusDef, StatusVal, Tone } from '../game/types';
+import type { CardDef, CardType, Side, StatusDef, StatusVal, Tone } from '../game/types';
 import { TEMP_STAFF } from './cards/necromancer';
 import { CONFIG } from './config';
 
@@ -11,6 +11,25 @@ export const POLICY_WINDOW = 2;
 export const LANE_WINDOW = 4;
 /** Assembly Line: how far along the belt a card must have ridden to be played (a share of its length). */
 const ASSEMBLY_FROM = 0.5;
+/** …so its shut stretch ends where the middle of a card that has just got there is. */
+const ASSEMBLY_ZONE: [number, number] = [-1, ASSEMBLY_FROM - CONFIG.cardWidth / 2];
+/** Searchlight: seconds the beam takes to cross the belt once (each stack makes it sweep that much faster). */
+const SEARCH_SWEEP = 3.6;
+/** Searchlight: how wide the beam is (a share of the belt). */
+const SEARCH_WIDTH = 0.24;
+/** The stretch of the belt the beam lights now: `e` counts the passes it has swept (it goes back and forth, starting at the side the cards come in from). */
+const searchBeam = (s: StatusVal): [number, number] => {
+  const p = (s.e ?? 0) % 2;
+  const mid = SEARCH_WIDTH / 2 + (p < 1 ? p : 2 - p) * (1 - SEARCH_WIDTH);
+  return [mid - SEARCH_WIDTH / 2, mid + SEARCH_WIDTH / 2];
+};
+/** Whether a `lockedZone` holds this card back: a belt card of the hero's (not pinned, not a curse: those can always be paid off) whose middle is inside it. */
+const inLockedZone = (c: Combat, def: CardDef, uid: number, [from, to]: [number, number]): boolean => {
+  const me = c.belt.find((b) => b.card.uid === uid);
+  if (def.type === 'curse' || !me || me.pinned) return false;
+  const mid = me.pos - CONFIG.cardWidth / 2;
+  return mid >= from && mid < to;
+};
 /** Chill Out: seconds between two cards. */
 export const CHILL_GAP = 2;
 /** Micromanagement: seconds without playing a card before he cuts in. */
@@ -945,11 +964,23 @@ const defs: StatusDef[] = [
     good: true,
     passive: true,
     icon: 'conveyorLine',
-    lockedZone: ASSEMBLY_FROM,
-    canPlay: (c, side, def, uid) => {
-      const me = c.belt.find((b) => b.card.uid === uid);
-      if (side !== 'enemy' || def.type === 'curse' || !me || me.pinned) return null;
-      return me.pos < ASSEMBLY_FROM ? 'combat.assemblyLine' : null;
+    lockedZone: () => ASSEMBLY_ZONE,
+    canPlay: (c, side, def, uid) => (side === 'enemy' && inLockedZone(c, def, uid, ASSEMBLY_ZONE) ? 'combat.assemblyLine' : null),
+  },
+  // Searchlight (Patrolbot): a beam sweeps the belt back and forth, and a card caught in it can't be played (curses can always be paid off); every stack sweeps faster.
+  {
+    id: 'searchlight',
+    tone: 'purple',
+    kind: 'stacks',
+    good: true,
+    passive: true,
+    icon: 'searchlight',
+    look: 'spotlit',
+    lockedZone: (_c, s) => searchBeam(s),
+    canPlay: (c, side, def, uid) =>
+      side === 'enemy' && inLockedZone(c, def, uid, searchBeam(c.enemy.statuses.searchlight)) ? 'combat.searchlight' : null,
+    tick: (_c, _side, s, dt) => {
+      s.e = ((s.e ?? 0) + (dt * s.v) / SEARCH_SWEEP) % 2;
     },
   },
   // VIP treatment: an attack dragged onto the stage is critical (`Combat.playCard`).

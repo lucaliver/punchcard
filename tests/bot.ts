@@ -74,6 +74,9 @@ const DEBUFFS = ['karoshi', 'chainSmoking', 'waterCooler', 'blackFriday', 'walko
 const TAPS_PER_SECOND = 4;
 /** The bot spends the act's ability in an ordinary fight only when its HP is under this share. */
 const BOT_ABILITY_HP = 0.5;
+/** Rust spots on the belt before the bot picks up the mop (a person lets a few pile up first), and how much grime one stroke takes off a spot (1 = all of it). */
+const BOT_MOP_FROM = 6;
+const BOT_MOP_STROKE = 0.5;
 
 /** The Supervisor's backlog: the bot keeps the window open `MINIGAME_OPEN` seconds of every `MINIGAME_CYCLE` (the rest it plays its cards) and makes a move every `MINIGAME_GAP` seconds, a person's time to look at a board. */
 const MINIGAME_CYCLE = 9;
@@ -153,6 +156,11 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
   }
   // The Supervisor's backlog: while its window is open the cards are out of reach.
   if (c.minigame instanceof MatchThree && botMatch(c, c.minigame, rnd)) return;
+  // The Night Janitor's rust: once a few spots have slowed the belt, the mop goes over one of them per decision (a spot takes a couple of strokes), the cards wait.
+  if (c.rustSpots.length >= BOT_MOP_FROM) {
+    c.scrubRust(c.rustSpots[0].id, BOT_MOP_STROKE);
+    return;
+  }
   // The IT guy's window: it postpones it, and plays in the seconds that leaves.
   if (c.popup) {
     c.postponeUpdate();

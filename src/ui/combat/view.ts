@@ -233,9 +233,12 @@ export function createCombatView(run: RunState, combat: Combat): CombatView {
     pointOf: (side) => (side === 'enemy' ? enemyPoint() : heroPoint()),
     toast(text, alert = false, delayMs = 0) {
       el.querySelector('.hint-toast')?.remove();
-      const tEl = h('div', { class: `hint-toast ${alert ? 'alert' : ''}`, style: { animationDelay: `${delayMs}ms` } }, text);
-      // A held-back note sits at rest size while it waits (the fill shows its first keyframe): it slams in only when it's not delayed.
-      if (delayMs > 0) tEl.style.setProperty('--slam', '1');
+      // A held-back note (it follows a speech bubble) stays out of sight while it waits, so the two never overlap, then comes in as usual.
+      const tEl = h(
+        'div',
+        { class: `hint-toast ${alert ? 'alert' : ''} ${delayMs > 0 ? 'held' : ''}`, style: { animationDelay: `${delayMs}ms` } },
+        text,
+      );
       tEl.addEventListener('animationend', () => tEl.remove());
       el.append(tEl);
     },

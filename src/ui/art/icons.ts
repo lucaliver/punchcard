@@ -894,6 +894,11 @@ export const ICONS: Record<string, { el: Element; svg: string; wide?: boolean }>
     el: 'arcane',
     svg: `<rect x="4" y="4" width="16" height="16"/><rect x="24" y="4" width="16" height="16"/><rect x="44" y="4" width="16" height="16"/><rect x="4" y="24" width="16" height="16"/><rect x="24" y="24" width="16" height="16"/><rect x="44" y="24" width="16" height="16"/><rect x="4" y="44" width="16" height="16"/><rect x="24" y="44" width="16" height="16"/><rect x="44" y="44" width="16" height="16"/><g fill="none" stroke="#16121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13l4 4 6-8M7 53l4 4 6-8"/></g>`,
   },
+  /** A searchlight on a stand, its beam thrown up to the left (Patrolbot's Searchlight). */
+  searchlight: {
+    el: 'holy',
+    svg: `<path opacity=".5" d="M32 38l12-12-15-25L7 23z"/><path d="M32 38l12-12 12 12-12 12z"/><path ${HI} d="M32 38l12-12 2 2-12 12z"/><path fill="#16121f" opacity=".35" d="M50 32l6 6-12 12-6-6z"/><path d="M42 50h4v6h-4zM32 56h24v6H32z"/>`,
+  },
   /** Two heads side by side, one smiling and one scowling in shades (Good Cop, Bad Cop). */
   copFaces: {
     el: 'curse',

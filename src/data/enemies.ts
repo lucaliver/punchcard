@@ -909,6 +909,28 @@ const defs: EnemyDef[] = [
     ruleBreaker: true,
   },
   {
+    // A security robot on its night round: its searchlight sweeps the belt, and what it lights up stays put.
+    id: 'patrolbot',
+    act: 3,
+    tier: 'elite',
+    hp: 140,
+    block: 25,
+    art: 'patrolbot',
+    main: atk('dontTaseMeBro', 9, 7, ramp),
+    every: 2,
+    specials: [
+      { id: 'idCheck', intent: 'curse', windup: 5, curse: [{ id: 'papersPlease', n: 2, to: 'belt' }] },
+      { id: 'confiscated', intent: 'steal', windup: 5, steal: 1, status: [gainStrength] },
+      atk('lockdown', 18, 11, { intent: 'charge' }),
+    ],
+    start: [{ id: 'searchlight' }],
+    halfSpeech: true,
+    halfArt: 'patrolbotAngry',
+    // It rolls into the fountain: soaked, its searchlight sweeps faster.
+    onHalf: (c) => c.applyStatus('enemy', 'searchlight', 1),
+    ruleBreaker: true,
+  },
+  {
     // Three directors in one chassis, and a head lost in each phase (300 HP: 300–200, 200–100, 100–0). Phase 1 pins you down with a slow, crowded belt of
     // paperwork (three rows), phase 2 is a stampede (two fast rows, theft and a big hit), phase 3 is the audit: a shell game with three covered cards.
     id: 'theBoard',
@@ -1299,6 +1321,7 @@ export const DIFFICULTY = [
   'factorySiren',
   'tourist',
   'conveyorSis',
+  'patrolbot',
   'theBoard',
   'algorithm',
   'brunchInfluencer',

@@ -43,9 +43,11 @@
   box-shadow: 5px 5px 0 var(--p);
   animation: alert 3.2s steps(1) both;
 }
+/* a note that follows a speech bubble: hidden until its delay is over (it never sits under the bubble), then it plays like any other */
+.hint-toast.held { opacity: 0; animation-fill-mode: forwards; }
 /* it slams in (big, then settled), holds, and is gone */
 @keyframes alert {
-  0% { opacity: 1; scale: var(--slam, 1.25); }
+  0% { opacity: 1; scale: 1.25; }
   6%, 90% { opacity: 1; scale: 1; }
   100% { opacity: 0; }
 }
