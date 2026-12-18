@@ -50,15 +50,21 @@ describe('content integrity', () => {
       expect(en[`card.${c.id}.name`], c.id).toBeTruthy();
       expect(en[`card.${c.id}.desc`], c.id).toBeTruthy();
       if (c.tip) expect(en[`card.${c.id}.tip` as keyof typeof en], `${c.id}: tip`).toBeTruthy();
-      for (const m of c.face.matchAll(/\{([?*!])?([\w+]+)(?::\d)?\}/g)) {
+      for (const m of c.face.matchAll(/\{([?*!@])?([\w+]+)(?::\d)?\}/g)) {
         // A condition or a trigger names what to look for: it carries no value.
         if (m[1] && m[1] !== '!') expect(m[0], `${c.id}: ${m[0]} carries a value`).not.toContain(':');
+        if (m[1] === '@') {
+          expect(CARDS[m[2]], `${c.id}: ${m[0]} names a card`).toBeTruthy();
+          continue;
+        }
         for (const g of m[2].split('+')) {
           if (/^\d$/.test(g)) continue;
           expect(GLYPHS[g], `${c.id}: ${g}`).toBeTruthy();
         }
       }
       for (const m of en[`card.${c.id}.desc`].matchAll(/\[(\w+)\]/g)) expect(en[`kw.${m[1]}`], `${c.id}: kw ${m[1]}`).toBeTruthy();
+      // Outside its glyphs a face holds symbols and units only (×X, /s): a word on it would never be translated ({@id} names a card).
+      expect(c.face.replace(/\{[^}]*\}/g, ''), `${c.id}: words on the face`).not.toMatch(/[A-Za-z]{2,}|[A-Za-z]\d|\d[A-Za-z]{2,}/);
     }
   });
 

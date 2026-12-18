@@ -186,15 +186,16 @@ function valueHtml(card: CardLike, idx: number, combat?: Combat | null): string 
 
 /**
  * The language-neutral face: icons + big numbers, one effect per line (`|`).
- * Grammar: `{kind:i}` icon + value i · `{kind}` icon · `{!kind:i}` the same, but a price you pay (drawn purple) · `{?kind}` condition ("if"), shown as (icon) (`{?a+b}`: both in one pair of brackets) · `{*kind}` trigger ("every time"), shown as a loop icon and the icon (`{*a+b}`: both) · `{i}` bare value · other text as is.
+ * Grammar: `{kind:i}` icon + value i · `{kind}` icon · `{!kind:i}` the same, but a price you pay (drawn purple) · `{?kind}` condition ("if"), shown as (icon) (`{?a+b}`: both in one pair of brackets) · `{*kind}` trigger ("every time"), shown as a loop icon and the icon (`{*a+b}`: both) · `{i}` bare value · `{@id}` the name of card `id`, in the player's language (the next card of a chain) · other text as is (symbols only: a word would not be translated).
  */
 export function cardFace(card: CardLike, combat?: Combat | null): string {
   const def = CARDS[card.id];
   const lines = def.face.split('|').map((line) => {
     const html = line.replace(
-      /\{([?*!])?([\w+]+)(?::(\d))?\}|([^{]+)/g,
+      /\{([?*!@])?([\w+]+)(?::(\d))?\}|([^{]+)/g,
       (_, mark: string | undefined, k: string | undefined, idx: string | undefined, text: string | undefined) => {
         if (text !== undefined) return `<span class="op">${text}</span>`;
+        if (mark === '@') return `<span class="op">${t(`card.${k}.name`)}</span>`;
         if (/^\d$/.test(k!)) return valueHtml(card, Number(k), combat);
         if (mark === '?' || mark === '*') {
           const icons = k!

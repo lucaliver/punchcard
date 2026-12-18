@@ -450,7 +450,7 @@ export const warriorCards: CardDef[] = [
   },
   {
     id: 'step1',
-    face: '{addCard}Step 2',
+    face: '{addCard}{@step2}',
     cls: 'warrior',
     type: 'skill',
     rarity: 'legendary',
@@ -805,7 +805,7 @@ export const warriorCards: CardDef[] = [
   // Generated during a fight (never offered as rewards).
   {
     id: 'step2',
-    face: '{addCard}Step 3',
+    face: '{addCard}{@step3}',
     cls: 'warrior',
     type: 'skill',
     rarity: 'special',
@@ -818,7 +818,7 @@ export const warriorCards: CardDef[] = [
   },
   {
     id: 'step3',
-    face: '{addCard}Step 4',
+    face: '{addCard}{@step4}',
     cls: 'warrior',
     type: 'skill',
     rarity: 'special',

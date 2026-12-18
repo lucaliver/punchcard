@@ -433,7 +433,7 @@ export const neutralCards: CardDef[] = [
   },
   {
     id: 'q1',
-    face: '{addCard}Q2',
+    face: '{addCard}{@q2}',
     cls: 'neutral',
     type: 'skill',
     rarity: 'legendary',
@@ -1411,7 +1411,7 @@ export const neutralCards: CardDef[] = [
   },
   {
     id: 'q2',
-    face: '{addCard}Q3',
+    face: '{addCard}{@q3}',
     cls: 'neutral',
     type: 'skill',
     rarity: 'special',
@@ -1423,7 +1423,7 @@ export const neutralCards: CardDef[] = [
   },
   {
     id: 'q3',
-    face: '{addCard}Q4',
+    face: '{addCard}{@q4}',
     cls: 'neutral',
     type: 'skill',
     rarity: 'special',
