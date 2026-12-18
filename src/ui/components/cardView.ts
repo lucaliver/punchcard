@@ -6,6 +6,7 @@ import { STATUSES } from '../../data/statuses';
 import type { Combat } from '../../game/combat';
 import type { CardInst, CardLike, Side, Tone } from '../../game/types';
 import { h } from '../dom';
+import { NAME_SIZES } from './fitFace';
 import { icon } from '../art/icons';
 import { cardScene } from '../art/riso';
 
@@ -152,8 +153,8 @@ export const GLYPHS: Record<string, { icon: string; unit?: string; sign?: string
   pinkSlip: { icon: 'pinkSlip' },
 };
 
-/** Long names get a smaller font (and two lines) so they fit the title band instead of being cut. */
-const nameFit = (name: string): string => (name.length > 20 ? 'xxlong' : name.length > 16 ? 'xlong' : name.length > 7 ? 'long' : '');
+/** Long names get a smaller font (and two lines) so they fit the title band instead of being cut; `fitFace.ts` steps down one that still spills out. */
+const nameFit = (name: string): string => NAME_SIZES[name.length > 20 ? 3 : name.length > 16 ? 2 : name.length > 7 ? 1 : 0];
 
 /** Stands in for the name or text of something not met or unlocked yet (handbook, hero select). */
 export const UNKNOWN = '????';

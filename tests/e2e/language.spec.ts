@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { CARDS } from '../../src/data/cards';
+import { availableLocales } from '../../src/core/i18n';
 import { freshGame } from './helpers';
 
 test('Settings switch the language to Italian, it survives a reload and a fight shows no missing strings', async ({ page }) => {
@@ -26,4 +28,41 @@ test('the first launch asks for the language before the contract, and the choice
   await expect(page.locator('.contract')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.getByText('Contrato de trabajo')).toBeVisible();
+});
+
+test('every card name fits the band of its card, in every language (a long word or wide glyphs take a smaller size)', async ({ page }) => {
+  await freshGame(page);
+  const ids = Object.keys(CARDS);
+  for (const { code: locale } of availableLocales()) {
+    await page.evaluate(
+      ([locale, ids]) => {
+        const settings = JSON.parse(localStorage.getItem('cardstone+:settings') ?? '{}');
+        localStorage.setItem('cardstone+:settings', JSON.stringify({ ...settings, locale }));
+        const meta = JSON.parse(localStorage.getItem('cardstone+:meta') ?? '{}');
+        localStorage.setItem('cardstone+:meta', JSON.stringify({ ...meta, discovered: ids }));
+      },
+      [locale, ids] as const,
+    );
+    await page.reload();
+    // With no run saved, the handbook is the menu's first button.
+    await page.locator('.menu button').first().click();
+    // The class tabs (the enemies' act tabs come after them, hidden on the cards page).
+    const tabs = page.locator('.compendium .tabs').first().locator('[role=tab]');
+    await expect(tabs.first()).toBeVisible();
+    for (let i = 0; i < (await tabs.count()); i++) {
+      await tabs.nth(i).click();
+      await expect(page.locator('.compendium .card').first()).toBeVisible();
+      const spilled = await page.locator('.compendium .c-name').evaluateAll((names) =>
+        names
+          .filter((name) => {
+            const text = document.createRange();
+            text.selectNodeContents(name);
+            const lines = new Set([...text.getClientRects()].map((r) => Math.round(r.top))).size;
+            return lines * Number.parseFloat(getComputedStyle(name).lineHeight) > name.clientHeight + 1;
+          })
+          .map((name) => name.textContent),
+      );
+      expect(spilled, `${locale}, tab ${i}`).toEqual([]);
+    }
+  }
 });

@@ -61,6 +61,10 @@
 .c-name.long { font-size: 14cqw; }
 .c-name.xlong { font-size: 12cqw; }
 .c-name.xxlong { font-size: 10.5cqw; }
+/* only the page picks it, for a name that still needs three lines (fitFace.ts) */
+.c-name.xxxlong { font-size: 9cqw; }
+/* Chinese glyphs fill the whole em: two lines at the Latin spacing would touch */
+:lang(zh) .c-name { line-height: 1; }
 .card.is-up .c-name::after {
   content: '+';
   margin-left: 1cqw;
