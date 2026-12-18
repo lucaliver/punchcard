@@ -9,6 +9,8 @@ const BUILD_TIME = new Date().toISOString();
 const serviceWorker = (): Plugin => ({
   name: 'service-worker',
   apply: 'build',
+  // After Vite's own plugins, so the pages it writes (index.html, music.html) are in the bundle too.
+  enforce: 'post',
   generateBundle(_, bundle) {
     const built = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
     const pub = readdirSync('public').filter((f) => f !== 'og.png');
