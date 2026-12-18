@@ -1,6 +1,6 @@
 import { Combat } from '../src/game/combat';
 import { MAIN_ACTS } from '../src/data/acts';
-import { CARDS } from '../src/data/cards';
+import { CARDS, cardKeywordsOf } from '../src/data/cards';
 import { CONFIG } from '../src/data/config';
 import { COFFEE_SERVICE } from '../src/data/coffee';
 import { CoffeeTask } from '../src/game/coffee';
@@ -111,6 +111,12 @@ function botCoffee(c: Combat, task: CoffeeTask): void {
   else if (task.phase === 'sugar') c.coffee(task.dial < task.sugar ? { kind: 'sugar', by: 1 } : { kind: 'start' });
 }
 
+/** How far along the belt a bomb travels before the bot stashes it (no hurry while it is far from the exit). */
+const BOMB_STASH_AT = 0.6;
+/** A curse that hurts if it slips off the belt and can never be paid for (the Leaver's bomb): it goes in the sleeve, as the game itself says. */
+const isBomb = (c: Combat, card: CombatCard): boolean =>
+  CARDS[card.id].type === 'curse' && c.cardCost(card) > c.hero.maxMana && cardKeywordsOf(card).includes('volatile');
+
 export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
   for (let i = 0; c.manaTapOn && i < opts.reaction * TAPS_PER_SECOND; i++) c.tapMana();
   if (rnd() < opts.sloppiness) return;
@@ -203,6 +209,19 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
       !c.ruleBlock(card) &&
       (pos < 0 || !c.isCovered(card.uid)),
   );
+
+  // A bomb on the belt goes in the sleeve before it reaches the exit; with no room there, a card kept there is played to make some.
+  const bomb = c.belt.find((b) => isBomb(c, b.card));
+  if (bomb && !c.sleeve.includes(null)) {
+    const room = affordable.filter((x) => x.pos < 0).sort((a, b) => c.cardCost(a.card) - c.cardCost(b.card))[0];
+    if (room) {
+      c.playCard(room.card.uid);
+      return;
+    }
+  } else if (bomb && bomb.pos > BOMB_STASH_AT) {
+    c.stash(bomb.card.uid);
+    return;
+  }
 
   const playsCapped = c.has('enemy', 'chillOut');
   const score = ({ card, pos }: { card: CombatCard; pos: number }): number => {
