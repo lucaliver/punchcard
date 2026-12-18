@@ -17,6 +17,8 @@ const modals: (() => void)[] = [];
 
 export function initApp(el: HTMLElement): void {
   root = el;
+  // The loader index.html drew while the code downloaded.
+  root.replaceChildren();
   let last = performance.now();
   const loop = (now: number): void => {
     const dt = Math.min(0.1, (now - last) / 1000);
