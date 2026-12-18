@@ -81,7 +81,8 @@ export function t(key: TKey, params?: Params): string {
     return key;
   }
   s = s.replace(/\{\$(\w+)\}/g, (m, name: string) => {
-    if (name in values) return String(values[name]);
+    // A rule's number in the language's own style (1,5 s in Italian and Spanish).
+    if (name in values) return typeof values[name] === 'number' ? values[name].toLocaleString(current) : values[name];
     if (import.meta.env?.DEV) console.warn(`[i18n] unknown value ${m} in ${key}`);
     return m;
   });
