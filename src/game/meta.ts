@@ -6,7 +6,7 @@ import { HERO_LIST, HEROES } from '../data/heroes';
 import { rankMax } from '../data/rank';
 import { RELIC_LIST, RELICS } from '../data/relics';
 import { CONFIG } from '../data/config';
-import type { EnemyDef, HeroId, HeroUnlock, Records, RunLog } from './types';
+import type { CardClass, EnemyDef, HeroId, HeroUnlock, Records, RunLog } from './types';
 
 /** What the handbook collects, as `collection()` counts it. */
 export type CollectionKind = 'cards' | 'foes' | 'relics';
@@ -337,6 +337,8 @@ export const cardHidden = (id: string): boolean => {
   return cls !== 'neutral' && cls !== 'curse' && heroHidden(cls);
 };
 export const heroFresh = (id: HeroId): boolean => meta.fresh.includes(id);
+/** The card classes on show, in the handbook's order: the heroes not hidden (see `heroHidden`), then the neutral cards and the curses. */
+export const shownClasses = (): CardClass[] => [...HERO_LIST.filter((hd) => !heroHidden(hd.id)).map((hd) => hd.id), 'neutral', 'curse'];
 
 export function markHeroSeen(id: HeroId): void {
   if (!heroFresh(id)) return;

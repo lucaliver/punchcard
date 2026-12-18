@@ -3,6 +3,7 @@ import { setSfxVolume, sfx } from '../../audio/sfx';
 import { setMusicVolume } from '../../audio/music';
 import { CARDS, RARITY_ORDER, cardCostOf } from '../../data/cards';
 import { CONFIG } from '../../data/config';
+import { shownClasses } from '../../game/meta';
 import { saveSettings, settings } from '../../game/settings';
 import type { CardInst, CardType } from '../../game/types';
 import { clearAll } from '../../core/save';
@@ -518,13 +519,10 @@ export function openCardAnatomy(): ModalHandle {
     [t('anatomy.cost'), t('anatomy.cost.d')],
     [
       t('anatomy.band'),
-      `${t('anatomy.band.d')}<br>${inks([
-        ['var(--band-warrior)', 'compendium.tab.warrior'],
-        ['var(--band-mage)', 'compendium.tab.mage'],
-        ['var(--band-necro)', 'compendium.tab.necromancer'],
-        ['var(--band-neutral)', 'compendium.tab.neutral'],
-        ['var(--band-curse)', 'compendium.tab.curse'],
-      ])}`,
+      // every class on show, in its band's colour (the cards' own rule in cards.css)
+      `${t('anatomy.band.d')}<br>${shownClasses()
+        .map((cls) => `<span class="ink-chip" data-cls="${cls}"><i></i>${t(`compendium.tab.${cls}`)}</span>`)
+        .join('')}`,
     ],
     [
       t('anatomy.art'),

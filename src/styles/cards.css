@@ -17,12 +17,13 @@
   border: var(--bw) solid var(--k);
   box-shadow: var(--sh) var(--sh) 0 var(--shadow);
 }
-.card[data-cls='warrior'] { --band: var(--band-warrior); }
-.card[data-cls='mage'] { --band: var(--band-mage); }
-.card[data-cls='neutral'] { --band: var(--band-neutral); }
-.card[data-cls='curse'] { --band: var(--band-curse); }
-.card[data-cls='necromancer'] { --band: var(--band-necro); }
-.card[data-cls='rogue'] { --band: var(--band-rogue); }
+/* a class's band ink: on its cards and on whatever else names the class (the card anatomy's legend) */
+[data-cls='warrior'] { --band: var(--band-warrior); }
+[data-cls='mage'] { --band: var(--band-mage); }
+[data-cls='neutral'] { --band: var(--band-neutral); }
+[data-cls='curse'] { --band: var(--band-curse); }
+[data-cls='necromancer'] { --band: var(--band-necro); }
+[data-cls='rogue'] { --band: var(--band-rogue); }
 
 .c-top {
   flex: none;

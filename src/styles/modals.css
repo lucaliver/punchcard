@@ -441,6 +441,7 @@
   font-size: 15px;
 }
 .ink-chip i { width: 14px; height: 14px; border: 2px solid var(--k); }
+.ink-chip[data-cls] i { background: var(--band); }
 
 /* debug menus (fight, map) */
 .debug-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

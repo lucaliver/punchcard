@@ -20,6 +20,7 @@ import {
   records,
   relicSeen,
   runHistory,
+  shownClasses,
 } from '../../game/meta';
 import type { CardClass, RunLog } from '../../game/types';
 import type { Screen } from '../app';
@@ -32,9 +33,6 @@ import { collectionBars } from '../components/collectionBars';
 import { foeView } from '../components/moveText';
 import { openCardAnatomy, openCardDetail, sortCards, sortControl } from '../components/modals';
 import { openRunDetail } from '../components/runDetail';
-
-/** The class tabs of the handbook (a hero still in the works has none). */
-const tabsNow = (): CardClass[] => [...HERO_LIST.filter((hd) => !heroHidden(hd.id)).map((hd) => hd.id), 'neutral', 'curse'];
 
 const tabLabel = (c: CardClass): string => t(`compendium.tab.${c}`);
 
@@ -72,7 +70,7 @@ interface Page {
   act?: number;
 }
 const pagesNow = (): Page[] => [
-  ...tabsNow().map((tab): Page => ({ section: 'cards', tab })),
+  ...shownClasses().map((tab): Page => ({ section: 'cards', tab })),
   ...ACT_DEFS.map((_, i): Page => ({ section: 'enemies', act: i + 1 })),
   { section: 'relics' },
   { section: 'keywords' },
@@ -187,7 +185,7 @@ function recordSlip(): HTMLElement {
 /** Every card in the game by class, every enemy and its moves, the relics, and the player's records. */
 /** `open`: the section the handbook opens on (the first, Cards, when none is given). */
 export function compendiumScreen(onBack: () => void, open: Section = 'cards'): Screen {
-  const classes = tabsNow();
+  const classes = shownClasses();
   const pages = pagesNow();
   const cardList = CARD_LIST.filter((c) => !cardHidden(c.id));
   let tab: CardClass = classes[0];
