@@ -113,6 +113,8 @@ function botCoffee(c: Combat, task: CoffeeTask): void {
 
 /** How far along the belt a bomb travels before the bot stashes it (no hurry while it is far from the exit). */
 const BOMB_STASH_AT = 0.6;
+/** How far down the belt a curse with an exit penalty is paid for. */
+const CURSE_PAY_AT = 0.6;
 /** A curse that hurts if it slips off the belt and can never be paid for (the Leaver's bomb): it goes in the sleeve, as the game itself says. */
 const isBomb = (c: Combat, card: CombatCard): boolean =>
   CARDS[card.id].type === 'curse' && c.cardCost(card) > c.hero.maxMana && cardKeywordsOf(card).includes('volatile');
@@ -232,7 +234,9 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
     switch (def.type) {
       case 'curse':
         if (card.id === 'gatekeeping') return 30;
-        return card.id === 'writeUp' && pos > 0.6 ? 50 : c.hero.mana >= c.hero.maxMana - 1 ? 2 : -1;
+        // A curse that hurts when it falls off is paid for before it reaches the exit, as the card tells the player to.
+        if (pos > CURSE_PAY_AT && cardKeywordsOf(card).includes('volatile')) return 50;
+        return c.hero.mana >= c.hero.maxMana - 1 ? 2 : -1;
       case 'power':
         return 30;
       case 'defense':
