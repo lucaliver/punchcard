@@ -646,4 +646,84 @@ export const rogueCards: CardDef[] = [
     art: 'skimOffTheTop',
     play: (c, v) => c.applyStatus('hero', 'skimOffTheTop', v[0]),
   },
+  // Small-time office crime: the lunch in the fridge, a coworker's time card, an envelope under the table, a repo man and the accounts.
+  {
+    id: 'fridgeRaid',
+    face: '{dmg:0}|{heal:1}',
+    cls: 'rogue',
+    type: 'attack',
+    rarity: 'common',
+    cost: 2,
+    vals: [5, 3],
+    upVals: [7, 4],
+    art: 'fridgeRaid',
+    play: (c, v) => {
+      c.hit(v[0]);
+      if (!c.result) c.heal('hero', v[1]);
+    },
+  },
+  {
+    id: 'buddyPunching',
+    face: '{exit}|{mana:0}',
+    cls: 'rogue',
+    type: 'skill',
+    rarity: 'common',
+    cost: 1,
+    vals: [2],
+    upVals: [3],
+    art: 'buddyPunching',
+    // The oldest belt card slips off (Sticky Fingers, Pocket Lint and Clean Getaway answer it), and the time it saved is paid out.
+    play: (c, v) => {
+      c.dropOldest();
+      c.gainMana(v[0]);
+    },
+  },
+  {
+    id: 'underTheTable',
+    face: '{block:0}|{?sleeve}{mana:1}',
+    cls: 'rogue',
+    type: 'defense',
+    rarity: 'common',
+    cost: 2,
+    vals: [8, 1],
+    upVals: [11, 1],
+    art: 'underTheTable',
+    when: WHEN.sleeveFull,
+    play: (c, v) => {
+      const full = WHEN.sleeveFull(c);
+      c.gainBlock('hero', v[0]);
+      if (full) c.gainMana(v[1]);
+    },
+  },
+  {
+    id: 'repossession',
+    face: '{retrieve:0}{sleeve}',
+    cls: 'rogue',
+    type: 'skill',
+    rarity: 'rare',
+    cost: 2,
+    upCost: 1,
+    vals: [2],
+    art: 'repossession',
+    // Random cards of the discard pile (never curses) come back into the sleeve's free slots.
+    play: (c, v) => {
+      if (!c.retrieve(v[0], 'sleeve')) c.events.emit({ type: 'text', target: 'hero', key: 'combat.nothingBack', tone: 'neutral' });
+    },
+  },
+  {
+    id: 'embezzlement',
+    face: '{!hp:0}|{mana:1}',
+    cls: 'rogue',
+    type: 'skill',
+    rarity: 'epic',
+    cost: 0,
+    vals: [5, 4],
+    upVals: [5, 6],
+    keywords: ['exhaust'],
+    art: 'embezzlement',
+    play: (c, v) => {
+      c.loseHp(v[0]);
+      c.gainMana(v[1]);
+    },
+  },
 ];

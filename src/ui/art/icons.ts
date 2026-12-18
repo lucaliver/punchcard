@@ -894,6 +894,36 @@ export const ICONS: Record<string, { el: Element; svg: string; wide?: boolean }>
     el: 'arcane',
     svg: `<rect x="4" y="4" width="16" height="16"/><rect x="24" y="4" width="16" height="16"/><rect x="44" y="4" width="16" height="16"/><rect x="4" y="24" width="16" height="16"/><rect x="24" y="24" width="16" height="16"/><rect x="44" y="24" width="16" height="16"/><rect x="4" y="44" width="16" height="16"/><rect x="24" y="44" width="16" height="16"/><rect x="44" y="44" width="16" height="16"/><g fill="none" stroke="#16121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13l4 4 6-8M7 53l4 4 6-8"/></g>`,
   },
+  /** The office fridge left open: someone's labelled lunch box on the shelf, a bite already taken out of it (Fridge Raid). */
+  fridgeRaid: {
+    el: 'ice',
+    svg: `<rect x="6" y="4" width="36" height="56" rx="3"/><path fill="#16121f" d="M10 8h28v48H10z"/><path d="M12 28h24v3H12zM12 44h24v3H12z"/><path d="M14 17h20v11H14z"/><circle cx="34" cy="17" r="4.5" fill="#16121f"/><path fill="#16121f" d="M17 21h9v3h-9z"/><rect x="16" y="34" width="6" height="10"/><path d="M42 4l16 6v44l-16 6z"/><path fill="#16121f" d="M46 26h3v12h-3z"/><path ${HI} d="M48 14h7v7h-7z"/>`,
+  },
+  /** Two time cards pushed into the clock at once: one of them for a coworker who isn't in yet (Buddy Punching). */
+  buddyPunching: {
+    el: 'steel',
+    svg: `<g transform="rotate(-14 24 26)"><rect x="15" y="4" width="17" height="32" rx="1"/><path fill="#16121f" d="M18 9h11v2H18zM18 14h11v2H18zM18 19h7v2h-7z"/></g><g transform="rotate(14 40 26)"><rect x="32" y="4" width="17" height="32" rx="1"/><path fill="#16121f" d="M35 9h11v2H35zM35 14h11v2H35zM35 19h7v2h-7z"/></g><rect x="4" y="34" width="56" height="26" rx="3"/><path fill="#16121f" d="M12 37h40v4H12z"/><circle cx="32" cy="50" r="7" fill="#16121f"/><path ${S} stroke-width="2.5" d="M32 46v4l3 2"/><path ${HI} d="M8 38h3v18H8z"/>`,
+  },
+  /** An envelope of cash slipped across under the table (Under the Table). */
+  underTheTable: {
+    el: 'holy',
+    svg: `<path d="M2 12h60v8H2z"/><path d="M6 20h5v40H6zM53 20h5v40h-5z"/><path d="M28 28h22v5H28z" opacity=".6"/><rect x="18" y="32" width="28" height="18" rx="1"/><path fill="none" stroke="#16121f" stroke-width="3" stroke-linejoin="round" d="M18 32l14 10 14-10"/><path fill="#16121f" d="M14 46h6v4h-6zM44 46h6v4h-6z"/><path ${HI} d="M4 13h56v2H4z"/>`,
+  },
+  /** A tow truck's hook hauling a card back up (Repossession). */
+  repossession: {
+    el: 'shadow',
+    svg: `<path d="M14 2h36v6H14z"/><path d="M30 8h4v10h-4z"/><path ${S} stroke-width="5" d="M32 18v8a6 6 0 1 1-6 6"/><g transform="rotate(12 38 44)"><rect x="24" y="30" width="26" height="32" rx="2"/><path fill="#16121f" d="M28 36h18v9H28zM28 50h11v4H28z"/></g><path ${HI} d="M16 3h32v2H16z"/>`,
+  },
+  /** A briefcase split at the seam, coins leaking out of it (Embezzlement). */
+  embezzlement: {
+    el: 'blood',
+    svg: `<path ${S} stroke-width="4" d="M24 18v-7h16v7"/><rect x="5" y="18" width="54" height="32" rx="4"/><path fill="#16121f" d="M5 29h54v3H5z"/><rect x="28" y="25" width="8" height="10" fill="#16121f"/><path fill="#16121f" d="M14 50l4-7 4 4 4-6 4 9z"/><circle cx="20" cy="56" r="4"/><circle cx="30" cy="60" r="3"/><circle cx="12" cy="61" r="2.5"/><path ${HI} d="M9 21h4v6H9z"/>`,
+  },
+  /** A card climbing back out of the bin, an arrow up beside it: cards come back from the discard pile. */
+  retrieve: {
+    el: 'shadow',
+    svg: `<path d="M8 36h40l-4 26H12z"/><path fill="#16121f" d="M6 32h44v5H6z"/><path d="M6 32h44v3H6z"/><rect x="17" y="6" width="22" height="28" rx="2"/><path fill="#16121f" d="M21 11h14v7H21z"/><path d="M57 20l-7-10-7 10h5v14h4V20z"/>`,
+  },
   /** A searchlight on a stand, its beam thrown up to the left (Patrolbot's Searchlight). */
   searchlight: {
     el: 'holy',

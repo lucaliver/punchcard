@@ -197,16 +197,58 @@ describe('the Rogue', () => {
     expect(c.exhaust.some((x) => x.id === 'insideJob')).toBe(true);
   });
 
-  it('Lost Property and Dumpster Dive bring cards back from the discard pile, never a curse', () => {
+  it('Repossession brings random cards back from the discard pile into the free slots of the sleeve, never a curse', () => {
     const c = rogueFight();
     for (const id of ['borrowedStapler', 'hideTheEvidence', 'gatekeeping', 'shoplifting'])
       c.discard.push({ uid: c.discard.length + 500, id, up: false, bonus: 0, temp: false });
-    expect(c.retrieve(2, 'sleeve')).toBe(2);
-    expect(c.sleeve.filter((x) => x).every((x) => CARDS[x!.id].type !== 'curse')).toBe(true);
-    expect(c.discard).toHaveLength(2);
-    expect(c.retrieve(5, 'belt')).toBe(1);
-    expect(c.belt).toHaveLength(1);
-    expect(c.discard.map((x) => x.id)).toEqual(['gatekeeping']);
+    inSleeve(c, 'punch');
+    expect(c.playCard(onBelt(c, 'repossession'))).toBe(true);
+    const back = c.sleeve.filter((x) => x && x.id !== 'punch');
+    expect(back).toHaveLength(CARDS.repossession.vals[0]);
+    expect(back.every((x) => CARDS[x!.id].type !== 'curse')).toBe(true);
+    // The sleeve is full now: nothing more comes back.
+    const left = c.discard.length;
+    expect(c.retrieve(5, 'sleeve')).toBe(0);
+    expect(c.discard).toHaveLength(left);
+  });
+
+  it('Fridge Raid hits and heals, Buddy Punching drops the oldest belt card for mana, Under the Table pays mana for a full sleeve, Embezzlement trades HP for mana', () => {
+    const c = rogueFight();
+    c.enemy.block = 0;
+    c.hero.hp = 30;
+    const [dmg, heal] = CARDS.fridgeRaid.vals;
+    const hp = c.enemy.hp;
+    expect(c.playCard(onBelt(c, 'fridgeRaid'))).toBe(true);
+    expect(hp - c.enemy.hp).toBe(dmg);
+    expect(c.hero.hp).toBe(30 + heal);
+
+    const d = rogueFight();
+    const old = onBelt(d, 'borrowedStapler');
+    d.belt.find((b) => b.card.uid === old)!.pos = 0.8;
+    const punch = onBelt(d, 'buddyPunching');
+    d.belt.find((b) => b.card.uid === punch)!.pos = 0.2;
+    d.hero.mana = 1;
+    expect(d.playCard(punch)).toBe(true);
+    expect(d.belt.some((b) => b.card.uid === old)).toBe(false);
+    expect(d.hero.mana).toBe(CARDS.buddyPunching.vals[0]);
+
+    const e = rogueFight();
+    e.hero.mana = 2;
+    expect(e.playCard(onBelt(e, 'underTheTable'))).toBe(true);
+    expect(e.hero.block).toBe(CARDS.underTheTable.vals[0]);
+    expect(e.hero.mana).toBe(0);
+    for (let i = 0; i < e.sleeve.length; i++) if (!e.sleeve[i]) inSleeve(e, 'borrowedStapler', i);
+    e.hero.mana = 2;
+    expect(e.playCard(onBelt(e, 'underTheTable'))).toBe(true);
+    expect(e.hero.mana).toBe(CARDS.underTheTable.vals[1]);
+
+    const f = rogueFight();
+    f.hero.mana = 0;
+    const [price, gain] = CARDS.embezzlement.vals;
+    expect(f.playCard(onBelt(f, 'embezzlement'))).toBe(true);
+    expect(f.hero.hp).toBe(50 - price);
+    expect(f.hero.mana).toBe(gain);
+    expect(f.exhaust.map((x) => x.id)).toContain('embezzlement');
   });
 
   it('Employee Discount hurts the Rogue and makes the sleeve cheaper', () => {

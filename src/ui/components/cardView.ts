@@ -78,6 +78,8 @@ export const GLYPHS: Record<string, { icon: string; unit?: string; sign?: string
   lessSleeve: { icon: 'hand', sign: '-' },
   tickDown: { icon: 'timer', sign: '-' },
   undo: { icon: 'undo' },
+  /** Cards come back from the discard pile. */
+  retrieve: { icon: 'retrieve' },
   auto: { icon: 'autopilot', unit: 's', tone: 'blue' },
   pile: { icon: 'pile' },
   snatch: { icon: 'snatch' },
