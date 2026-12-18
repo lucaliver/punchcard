@@ -1,6 +1,7 @@
 import { sfx } from '../../audio/sfx';
 import { Rng, randomSeed } from '../../core/rng';
 import { t } from '../../core/i18n';
+import { CONFIG } from '../../data/config';
 import { canScratch, finishLottery, type RunState, type ScratchKind, type ScratchResult, scratchCost, scratchCard } from '../../game/run';
 import type { Screen } from '../app';
 import { icon } from '../art/icons';
@@ -39,7 +40,7 @@ export function lotteryScreen(run: RunState, onDone: () => void): Screen {
   const label = (): void => {
     const cost = scratchCost(run, scratched);
     buy.querySelector('b')!.textContent = scratched ? t('lottery.again') : t('lottery.first');
-    buy.querySelector('span')!.textContent = cost ? t('lottery.cost', { n: cost, left: 3 - scratched }) : t('lottery.free');
+    buy.querySelector('span')!.textContent = cost ? t('lottery.cost', { n: cost, left: CONFIG.lottery.scratches - scratched }) : t('lottery.free');
     buy.disabled = busy || !canScratch(run, scratched);
   };
   const leave = h(

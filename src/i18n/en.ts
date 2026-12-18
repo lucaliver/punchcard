@@ -397,7 +397,7 @@ const en = {
   'journey.info.restructuring':
     'Management is repositioning you: pick cards of your deck to turn into random cards, or leave with a random stationery.',
   'journey.info.wheel': 'The office raffle: spin the wheel, and whatever it lands on goes to {$wheelCards} cards of your deck, for better or worse.',
-  'journey.info.lunch': 'The family table: three dishes, and you may only have two. Nobody will let you leave hungry.',
+  'journey.info.lunch': 'The family table: three dishes, and you may only have {$lunchDishes}. Nobody will let you leave hungry.',
   'journey.info.lottery': 'Scratch cards: the first is free, every one after it costs blood. Win something, maybe.',
   'journey.info.boss': 'The boss of the shift. Beat it to clock out.',
   'journey.info.finalBoss': 'The last boss of the workday. Beat it to clock out for good.',

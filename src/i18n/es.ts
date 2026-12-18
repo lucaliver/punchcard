@@ -399,7 +399,7 @@ const es: Record<EnKey, string> = {
   'journey.info.restructuring':
     'La empresa te reubica: elige cartas de tu mazo para convertirlas en cartas aleatorias de cualquier rareza, o vete con un artículo de papelería al azar.',
   'journey.info.wheel': 'El sorteo de la oficina: gira la rueda y lo que salga les toca a {$wheelCards} cartas de tu mazo, para bien o para mal.',
-  'journey.info.lunch': 'La mesa familiar: tres platos y solo puedes tomar dos. Nadie te dejará salir con hambre.',
+  'journey.info.lunch': 'La mesa familiar: tres platos y solo puedes tomar {$lunchDishes}. Nadie te dejará salir con hambre.',
   'journey.info.lottery': 'Rascas: el primero es gratis, cada uno después cuesta sangre. A lo mejor ganas algo.',
   'journey.info.boss': 'El jefe del turno. Derrótalo para fichar la salida.',
   'journey.info.finalBoss': 'El último jefe de la jornada. Derrótalo para fichar la salida definitivamente.',

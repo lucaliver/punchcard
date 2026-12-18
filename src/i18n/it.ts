@@ -400,7 +400,7 @@ const it: Record<EnKey, string> = {
   'journey.info.restructuring':
     "L'azienda ti riposiziona: scegli carte del mazzo da trasformare in carte casuali di qualsiasi rarità, oppure vai via con una cancelleria a caso.",
   'journey.info.wheel': "La lotteria dell'ufficio: gira la ruota e quello che esce tocca a {$wheelCards} carte del tuo mazzo, nel bene o nel male.",
-  'journey.info.lunch': 'La tavola di famiglia: tre piatti, e puoi prenderne solo due. Nessuno ti lascerà andare via affamato.',
+  'journey.info.lunch': 'La tavola di famiglia: tre piatti, e puoi prenderne solo {$lunchDishes}. Nessuno ti lascerà andare via affamato.',
   'journey.info.lottery': 'Gratta e vinci: il primo è gratis, ogni altro costa sangue. Magari vinci qualcosa.',
   'journey.info.boss': "Il boss del turno. Sconfiggilo per timbrare l'uscita.",
   'journey.info.finalBoss': "L'ultimo boss della giornata. Sconfiggilo per timbrare l'uscita per sempre.",

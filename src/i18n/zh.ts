@@ -393,7 +393,7 @@ const zh: Record<EnKey, string> = {
   'journey.info.crossTraining': '其他部门办的研讨会：从另一个职业中选一张卡牌。',
   'journey.info.restructuring': '公司要给你“调岗”：选择牌组中的卡牌变成任意稀有度的随机卡牌，或者带着一件随机文具离开。',
   'journey.info.wheel': '公司年会抽奖：转动转盘，抽到的结果会落在牌组中的 {$wheelCards} 张卡牌上，是福是祸全看运气。',
-  'journey.info.lunch': '一大家子的饭桌：三道菜，只能吃两道。没人会让你饿着肚子走。',
+  'journey.info.lunch': '一大家子的饭桌：三道菜，只能吃{$lunchDishes}道。没人会让你饿着肚子走。',
   'journey.info.lottery': '刮刮乐：第一张免费，之后每张都要付出鲜血。说不定能中点什么。',
   'journey.info.boss': '本班次的头目。击败它即可下班。',
   'journey.info.finalBoss': '这个工作日的最后一个头目。击败它即可彻底下班。',

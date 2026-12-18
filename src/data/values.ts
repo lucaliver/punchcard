@@ -121,6 +121,7 @@ export const VALUES = {
   demoCrash: DEMO_CRASH,
   workToRulePct: pct(1 - mul('workToRule', 'beltMul')),
   lunchEvery: LUNCH_EVERY,
+  lunchDishes: CONFIG.lunch.dishes,
   hiringEvery: HIRING_EVERY,
   learnEvery: LEARN_EVERY,
   paradigmPct: pct(1 / PARADIGM_TURNS),
