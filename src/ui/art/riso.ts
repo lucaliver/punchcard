@@ -288,6 +288,14 @@ const wanted = new Set<string>();
 /** Art built per batch: small enough that the first screens appear (and the page stays responsive) while the rest is still being drawn. */
 const BATCH = 16;
 
+/** The page is going away (a reload): Safari fails the drawings it cuts short (before `pagehide`), and those are no failures. */
+let leaving = false;
+// (no window in the tests, which read the art modules)
+if (typeof addEventListener === 'function') {
+  for (const type of ['beforeunload', 'pagehide']) addEventListener(type, () => (leaving = true));
+  addEventListener('pageshow', () => (leaving = false));
+}
+
 /**
  * Builds every sprite and icon once, in the background: the first screen opens at once and what it asked for is built first.
  * Until then `sprite`/`pixelIcon` give a placeholder that is filled in as soon as its art exists (`fill*`).
@@ -330,7 +338,7 @@ export async function preloadArt(src: {
     for (const k of queue.keys()) if (keys.length < BATCH && !keys.includes(k)) keys.push(k);
     const batch = keys.slice(0, BATCH);
     // An entry leaves the queue only once it is built: until then a screen drawn in the meantime still gets a placeholder to fill in.
-    await Promise.all(batch.map((k) => queue.get(k)!().catch((e) => console.warn(`art ${k} failed`, e))));
+    await Promise.all(batch.map((k) => queue.get(k)!().catch((e) => leaving || console.warn(`art ${k} failed`, e))));
     for (const k of batch) {
       queue.delete(k);
       wanted.delete(k);
