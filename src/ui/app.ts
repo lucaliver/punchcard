@@ -12,6 +12,8 @@ export interface Screen {
 
 let root: HTMLElement;
 let current: Screen | null = null;
+/** The open modals (the function that removes each), the top one last: only the top one answers the keyboard. */
+const modals: (() => void)[] = [];
 
 export function initApp(el: HTMLElement): void {
   root = el;
@@ -32,10 +34,8 @@ export function show(screen: Screen): void {
     prev.el.classList.add('leaving');
     setTimeout(() => prev.el.remove(), cssMs('--dur-leave') + SLACK_MS);
   }
-  // Close any modal left open by the previous screen.
-  root.querySelectorAll('.modal-back').forEach((m) => {
-    m.remove();
-  });
+  // Drop any modal left open by the previous screen (its onClose belongs to that screen).
+  for (const drop of modals.splice(0)) drop();
   current = screen;
   refreshWings();
   root.append(screen.el);
@@ -70,20 +70,44 @@ export interface ModalHandle {
 
 export function openModal(opts: ModalOpts): ModalHandle {
   let closed = false;
-  const close = (): void => {
-    if (closed) return;
+  // A keyboard's focus goes back where it was when the modal closes (the button that opened it).
+  const opener = document.activeElement;
+  const drop = (): void => {
     closed = true;
     back.remove();
     document.removeEventListener('keydown', onKey);
+    const i = modals.indexOf(drop);
+    if (i >= 0) modals.splice(i, 1);
+  };
+  const close = (): void => {
+    if (closed) return;
+    // Not when the focus has moved on meanwhile, e.g. into the modal this one's action opened.
+    const focusHere = back.contains(document.activeElement) || document.activeElement === document.body;
+    drop();
+    if (focusHere && opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     opts.onClose?.();
   };
   const onKey = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape' && opts.dismissable !== false) close();
+    if (e.defaultPrevented || modals.at(-1) !== drop) return;
+    if (e.key === 'Escape' && opts.dismissable !== false) {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Tab') {
+      // Tab cycles through the modal's own controls instead of reaching the page behind it.
+      const stops = [...modal.querySelectorAll<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')].filter(
+        (x) => x.getClientRects().length && !x.closest('[hidden]'),
+      );
+      const active = document.activeElement;
+      const at = active instanceof HTMLElement ? stops.indexOf(active) : -1;
+      const next = e.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : at === stops.length - 1 ? 0 : at + 1;
+      e.preventDefault();
+      stops[next]?.focus();
+    }
   };
   const body = typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body;
   const modal = h(
     'div',
-    { class: `modal ${opts.cls ?? ''}`, role: 'dialog', 'aria-modal': 'true' },
+    { class: `modal ${opts.cls ?? ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title },
     opts.title ? h('h2', null, opts.title) : null,
     body ? h('div', { class: 'body scroll' }, body) : null,
     opts.actions?.length
@@ -152,6 +176,7 @@ export function openModal(opts: ModalOpts): ModalHandle {
     downOnBack = false;
   });
   document.addEventListener('keydown', onKey);
+  modals.push(drop);
   root.append(back);
   (modal.querySelector('button') as HTMLElement | null)?.focus({ preventScroll: true });
   return { el: modal, close };

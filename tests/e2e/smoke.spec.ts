@@ -458,7 +458,9 @@ test('pausing switches to the pause theme and resuming restores the fight music'
   expect(await track()).toBe('combat');
 });
 
-test('keyboard: Space starts the fight, then pauses and resumes it; D opens the deck and Esc closes it', async ({ page }) => {
+test('keyboard: Space starts the fight, then pauses and resumes it; D opens the deck, Esc closes the top window only, Tab stays inside', async ({
+  page,
+}) => {
   await freshGame(page);
   await page.getByRole('button', { name: /new run/i }).click();
   await page.getByRole('button', { name: /start shift/i }).click();
@@ -476,6 +478,12 @@ test('keyboard: Space starts the fight, then pauses and resumes it; D opens the 
   expect(await page.evaluate('window.__game.musicTrack()')).toBe('combat');
   await page.keyboard.press('d');
   await expect(page.locator('.modal-back')).toBeVisible();
+  await page.locator('.modal .card').first().click();
+  await expect(page.locator('.modal-back')).toHaveCount(2);
+  for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('.modal-back:last-child'))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.modal-back')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(page.locator('.modal-back')).toHaveCount(0);
 });
