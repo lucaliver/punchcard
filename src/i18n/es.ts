@@ -834,7 +834,7 @@ const es: Record<EnKey, string> = {
   'end.slip.title': 'Nómina',
   'end.newRecord': 'Nuevo récord',
   'end.share': 'Compartir nómina',
-  'end.share.reach': 'Acto {a} · planta {n}',
+  'end.share.reach': 'Acto {a} · piso {n}',
   'end.share.time': 'Tiempo de juego {t}',
   'end.share.begged': 'Suplicó quedarse',
   'end.share.noBeg': 'Nunca suplicó',

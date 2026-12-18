@@ -135,12 +135,44 @@ function artBgOf(type: string): string {
   return bg;
 }
 
-/** Sets the largest font (down to `min`) that fits `text` in `width`. */
-function fitFont(g: CanvasRenderingContext2D, text: string, width: number, size: number, family: string, min = 14): void {
+/** Sets the largest font (down to `min`) that fits `text` in `width`; false when even `min` is too wide (it stays set). */
+function fitFont(g: CanvasRenderingContext2D, text: string, width: number, size: number, family: string, min = 14): boolean {
   for (let s = size; s >= min; s -= 2) {
     g.font = `${s}px ${family}`;
-    if (g.measureText(text).width <= width) return;
+    if (g.measureText(text).width <= width) return true;
   }
+  return false;
+}
+
+/** The size of a deck card's name on one line, and on two. */
+const NAME_PX = 24;
+const NAME_2_PX = 15;
+
+/**
+ * A deck card's name on its band: one line as large as fits, or two smaller ones when even the smallest line runs out of the card
+ * (a long Spanish name), split where the two halves come out most even (between characters in Chinese, which has no spaces).
+ */
+function nameLines(g: CanvasRenderingContext2D, name: string, width: number): string[] {
+  if (fitFont(g, name, width, NAME_PX, '"Pixel UI"')) return [name];
+  const words = name.includes(' ') ? name.split(' ') : [...name];
+  const glue = name.includes(' ') ? ' ' : '';
+  g.font = `${NAME_2_PX}px "Pixel UI"`;
+  let best: string[] = [name];
+  let widest = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const halves = [words.slice(0, i).join(glue), words.slice(i).join(glue)];
+    const w = Math.max(...halves.map((x) => g.measureText(x).width));
+    if (w < widest) [best, widest] = [halves, w];
+  }
+  fitFont(
+    g,
+    best.reduce((a, b) => (g.measureText(a).width >= g.measureText(b).width ? a : b)),
+    width,
+    NAME_2_PX,
+    '"Pixel UI"',
+    9,
+  );
+  return best;
 }
 
 const GEM = 32;
@@ -352,8 +384,9 @@ export async function payslipImage(s: ShareSlip): Promise<Blob | null> {
     g.strokeRect(x, ty, tw, th);
     g.fillStyle = band.text;
     g.textAlign = 'left';
-    fitFont(g, cardName(card), tw - 12, 24, '"Pixel UI"');
-    g.fillText(cardName(card), x + 6, ty + 25);
+    const lines = nameLines(g, cardName(card), tw - 12);
+    if (lines.length === 1) g.fillText(lines[0], x + 6, ty + 25);
+    else for (const [k, line] of lines.entries()) g.fillText(line, x + 6, ty + 16 + k * 14);
     g.fillStyle = artBgs.get(def.type)!;
     g.fillRect(x, ty + 34, tw, th - 34);
     g.strokeRect(x, ty, tw, th);
