@@ -10,7 +10,7 @@ const FIT_STEPS = 20;
 function shrinkToFit(row: HTMLElement): void {
   row.style.removeProperty('--fit');
   const face = row.closest<HTMLElement>('.c-face');
-  if (!face || !face.offsetWidth) return;
+  if (!face?.offsetWidth) return;
   // The row can't shrink under its content (`nowrap`), so its own box is the width of what it holds.
   const box = row.getBoundingClientRect();
   const style = getComputedStyle(face);

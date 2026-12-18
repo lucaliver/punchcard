@@ -176,7 +176,7 @@ export function keepPressedClicks(): void {
     (e) => {
       const p = pressed;
       pressed = null;
-      if (!p || !p.el.isConnected || (e.target instanceof Node && p.el.contains(e.target))) return;
+      if (!p?.el.isConnected || (e.target instanceof Node && p.el.contains(e.target))) return;
       const { left, right, top, bottom } = p.rect;
       if (e.clientX >= left - SINK && e.clientX <= right + SINK && e.clientY >= top - SINK && e.clientY <= bottom + SINK) p.el.click();
     },
