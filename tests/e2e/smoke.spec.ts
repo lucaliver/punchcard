@@ -1427,7 +1427,12 @@ test('the version and the credits show in Settings from the home screen only', a
   await expect(page.locator('.modal .version')).toBeVisible();
   // So do the credits: they open in a window of their own.
   await page.getByRole('button', { name: 'Credits' }).click();
-  await expect(page.locator('.modal h2, .modal .modal-title').filter({ hasText: /credits/i }).first()).toBeVisible();
+  await expect(
+    page
+      .locator('.modal h2, .modal .modal-title')
+      .filter({ hasText: /credits/i })
+      .first(),
+  ).toBeVisible();
   await expect(page.locator('.modal .howto-item')).toHaveCount(4);
   await page.getByRole('button', { name: 'Close' }).click();
   // The map's settings (the run is on the journey once the hero is picked) and the pause menu's have none.
