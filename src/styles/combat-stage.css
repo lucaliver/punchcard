@@ -537,7 +537,8 @@
   display: flex;
   align-items: center;
   padding: 0 8px;
-  font-size: 18px;
+  /* --fit: a long name shrinks into its room (hud.ts) */
+  font-size: calc(18px * var(--fit, 1));
   white-space: nowrap;
   text-shadow: 2px 0 0 var(--paper), -2px 0 0 var(--paper), 0 2px 0 var(--paper), 0 -2px 0 var(--paper);
 }

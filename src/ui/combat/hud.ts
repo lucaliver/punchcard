@@ -10,6 +10,7 @@ import type { MoveDef, Side } from '../../game/types';
 import { icon } from '../art/icons';
 import { relicArt } from '../art/relics';
 import { keywordHtml, statusDesc, statusName } from '../components/cardView';
+import { fitStep } from '../components/fitFace';
 import { openInfo } from '../components/modals';
 import { HALF_ICON, moveIcon, moveTone } from '../components/moveText';
 import { h, onPress, setHtml, setText, toggle } from '../dom';
@@ -40,6 +41,8 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
   /** Last rendered status set per side (null = never rendered, so the hero passive shows from the first frame). */
   const statusSig: Record<Side, string | null> = { hero: null, enemy: null };
   let lastMove: MoveDef | null = null;
+  /** The move and number the move's name was last fitted to (`--fit` on `.t-lbl`). */
+  let labelFitFor = '';
   /** `moveCount` of the last hit we warned about (one sound cue per hit). */
   let warned = -1;
   /** The charge step shown on the enemy, and `moveCount * 100 + seconds` of the last tick of the big count. */
@@ -324,7 +327,18 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
     // Preview how much HP the hit will take (after Block), and flash the screen edges just before it lands.
     const hs = combat.hero;
     const incoming = hostile ? Math.max(0, combat.intentDamage(m) * (m.hits ?? 1) - hs.block) : 0;
-    setText(r.intentVal, intentValue(m));
+    const value = intentValue(m);
+    setText(r.intentVal, value);
+    // The move's name shrinks into the room the number leaves it (a long name in Italian or Spanish on a small phone).
+    const fitFor = `${m.id}|${value}`;
+    const lbl = r.intentLbl;
+    if (fitFor !== labelFitFor && lbl.clientWidth) {
+      labelFitFor = fitFor;
+      lbl.style.removeProperty('--fit');
+      const pad = Number.parseFloat(getComputedStyle(lbl).paddingLeft) * 2;
+      const fit = fitStep(lbl.clientWidth - pad, lbl.scrollWidth - pad);
+      if (fit) lbl.style.setProperty('--fit', fit);
+    }
     // Long before that the hostile enemy charges (an aura that grows in steps), a big count shows for the last seconds, and a heavy or lethal hit looks worse.
     const an = CONFIG.anticipate;
     const chargeAt = 1 - an.charge;

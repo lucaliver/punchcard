@@ -10,6 +10,10 @@ export const NAME_SIZES = ['', 'long', 'xlong', 'xxlong', 'xxxlong'] as const;
 /** Steps of the shrink: a row only ever takes one of these sizes, so a changing number does not make it flicker. */
 const FIT_STEPS = 20;
 
+/** The `--fit` that brings `width` into `room`, a step of `FIT_STEPS` (null when it fits as written). */
+export const fitStep = (room: number, width: number): string | null =>
+  width > room && room > 0 ? (Math.floor((room / width) * FIT_STEPS) / FIT_STEPS).toFixed(2) : null;
+
 function shrinkToFit(row: HTMLElement): void {
   row.style.removeProperty('--fit');
   const face = row.closest<HTMLElement>('.c-face');
@@ -20,8 +24,8 @@ function shrinkToFit(row: HTMLElement): void {
   // Rects carry any transform the card is under (a card being dealt is scaled), the layout sizes do not: the scale puts them in one unit.
   const scale = face.getBoundingClientRect().width / face.offsetWidth;
   const room = (face.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight)) * scale;
-  const width = box.width;
-  if (width > room && room > 0) row.style.setProperty('--fit', (Math.floor((room / width) * FIT_STEPS) / FIT_STEPS).toFixed(2));
+  const fit = fitStep(room, box.width);
+  if (fit) row.style.setProperty('--fit', fit);
 }
 
 /**

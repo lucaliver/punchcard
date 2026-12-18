@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { CARDS } from '../../src/data/cards';
 import { availableLocales } from '../../src/core/i18n';
-import { freshGame } from './helpers';
+import { combat, freshGame } from './helpers';
 
 test('Settings switch the language to Italian, it survives a reload and a fight shows no missing strings', async ({ page }) => {
   const problems = await freshGame(page);
@@ -65,4 +65,26 @@ test('every card name fits the band of its card, in every language (a long word 
       expect(spilled, `${locale}, tab ${i}`).toEqual([]);
     }
   }
+});
+
+test("a long move name shrinks into the threat bar instead of running under the hit's number (Italian)", async ({ page }) => {
+  const problems = await freshGame(page, { debug: true });
+  await page.evaluate(() => {
+    const settings = JSON.parse(localStorage.getItem('cardstone+:settings') ?? '{}');
+    localStorage.setItem('cardstone+:settings', JSON.stringify({ ...settings, locale: 'it' }));
+  });
+  await page.reload();
+  await page.locator('.title-screen .debug-fab').click();
+  await page.locator('.debug-tabs button').last().click();
+  await page.locator('.debug-foe[data-enemy="vipClient"]').click();
+  await expect(page.locator('.combat')).toBeVisible();
+  const start = page.locator('.js-start');
+  if (await start.count()) await start.click();
+  await expect.poll(() => combat(page, 'return c.intro <= 0;')).toBe(true);
+  // "Voglio Parlare col Responsabile": wider than the bar leaves it, beside a two-digit hit.
+  await combat(page, "for (let i = 0; i < 20 && c.enemy.move.id !== 'askForTheManager'; i++) c.skipEnemyMove();");
+  const label = page.locator('.threat .t-lbl');
+  await expect(label).toHaveText('Voglio Parlare col Responsabile');
+  await expect.poll(() => label.evaluate((l) => l.scrollWidth <= l.clientWidth)).toBe(true);
+  expect(problems).toEqual([]);
 });
