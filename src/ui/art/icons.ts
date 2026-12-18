@@ -889,6 +889,11 @@ export const ICONS: Record<string, { el: Element; svg: string; wide?: boolean }>
     el: 'curse',
     svg: `<rect x="4" y="20" width="20" height="42"/><rect x="24" y="28" width="36" height="8"/><path d="M22 28l20-22 6 5-20 22z"/><rect x="8" y="26" width="12" height="8" fill="#16121f"/>`,
   },
+  /** Two heads side by side, one smiling and one scowling in shades (Good Cop, Bad Cop). */
+  copFaces: {
+    el: 'curse',
+    svg: `<circle cx="20" cy="34" r="16"/><rect x="34" y="16" width="28" height="34" rx="7"/><path d="M14 58h44l2 6H12z"/><g fill="#16121f"><path d="M12 31c2-4 6-4 8 0M22 31c2-4 6-4 8 0" stroke="#16121f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 39c3 6 13 6 16 0z"/><path d="M36 27h24v6c0 2-2 3-4 3h-6l-2-3h-0l-2 3h-6c-2 0-4-1-4-3z"/><path d="M41 44c4-3 10-3 14 0" stroke="#16121f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 16c0-6 4-8 8-8h12c4 0 8 2 8 8z"/></g>`,
+  },
   /** A foam mascot's head: a big rounded face, eyes looking two ways, a grin and a party hat (Punchy's Foam Suit). */
   mascotHead: {
     el: 'curse',

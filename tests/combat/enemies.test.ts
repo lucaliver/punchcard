@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Combat } from '../../src/game/combat';
 import { CONFIG } from '../../src/data/config';
 import { ENEMIES } from '../../src/data/enemies';
-import { FLICKER_EVERY, SMILE_EVERY, SMILE_HEAL, STATUSES } from '../../src/data/statuses';
+import { COP_SHIFT, FLICKER_EVERY, SMILE_EVERY, SMILE_HEAL, STATUSES } from '../../src/data/statuses';
 import { CARDS, cardKeywordsOf } from '../../src/data/cards';
 import { HEXES } from '../../src/data/hexes';
 import { deckOf, plainBoomer, setup, run } from './helpers';
@@ -214,6 +214,19 @@ describe('Fine Print and the Golden Parachute', () => {
     const now = c.enemy.hp;
     c.hit(10);
     expect(now - c.enemy.hp).toBe(10);
+  });
+
+  it('Good Cop, Bad Cop: the good one leaves them Vulnerable, the bad one has Thorns, and they take turns', () => {
+    const c = vs('goodCopBadCop');
+    run(c, 0.1);
+    expect(c.has('enemy', 'vulnerable')).toBe(true);
+    expect(c.has('enemy', 'thorns')).toBe(false);
+    run(c, COP_SHIFT);
+    expect(c.has('enemy', 'vulnerable')).toBe(false);
+    expect(c.stacks('enemy', 'thorns')).toBe(c.stacks('enemy', 'copRoutine'));
+    run(c, COP_SHIFT);
+    expect(c.has('enemy', 'vulnerable')).toBe(true);
+    expect(c.has('enemy', 'thorns')).toBe(false);
   });
 
   it('Contract Lawyer: Terms & Conditions swap the belt and the sleeve for Boilerplate, and the old cards go to the discard pile', () => {

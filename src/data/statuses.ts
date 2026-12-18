@@ -79,6 +79,12 @@ export const POSE_TIME = 3;
 export const BLOW_EVERY = 20;
 const BLOW_WARN = 3;
 
+/** Good Cop, Bad Cop: they take turns every `COP_SHIFT` seconds, the good one first; the belt reddens for the last `COP_WARN` seconds before the bad one. */
+export const COP_SHIFT = 8;
+const COP_WARN = 2;
+/** Which of the two is talking: the bad one on every second shift. */
+const copBad = (s: StatusVal): boolean => Math.floor((s.e ?? 0) / COP_SHIFT) % 2 === 1;
+
 /** House Rules: the building votes every `HOUSE_EVERY` seconds, and for the last `HOUSE_BAN` of them one kind of card (attacks, then skills, then defences, over and over) can't be played; it warns `HOUSE_WARN` seconds ahead. */
 export const HOUSE_EVERY = 12;
 export const HOUSE_BAN = 7;
@@ -1071,6 +1077,37 @@ const defs: StatusDef[] = [
     warning: (_c, s) => {
       const left = BLOW_EVERY - ((s.e ?? 0) % BLOW_EVERY);
       return left < BLOW_WARN ? 1 - left / BLOW_WARN : 0;
+    },
+  },
+  // Good cop, bad cop: while the good one talks they are wide open (Vulnerable), while the bad one does, every hit of yours stings back (the status's Thorns).
+  {
+    id: 'copRoutine',
+    tone: 'purple',
+    kind: 'stacks',
+    good: true,
+    passive: true,
+    icon: 'copFaces',
+    progress: cycle(COP_SHIFT),
+    cue: 'stamp',
+    tick: (c, side, s, dt) => {
+      const first = s.e === undefined;
+      const wasBad = copBad(s);
+      s.e = (s.e ?? 0) + dt;
+      if (!first && copBad(s) === wasBad) return;
+      if (!first) c.cue(side, 'copRoutine');
+      if (copBad(s)) {
+        c.applyStatus(side, 'thorns', s.v);
+        c.say('status.copRoutine.bad');
+      } else {
+        c.removeStatus(side, 'thorns');
+        c.applyStatus(side, 'vulnerable', 1, COP_SHIFT - ((s.e ?? 0) % COP_SHIFT));
+        if (!first) c.say('status.copRoutine.good');
+      }
+    },
+    warning: (_c, s) => {
+      if (copBad(s)) return 0;
+      const left = COP_SHIFT - ((s.e ?? 0) % COP_SHIFT);
+      return left < COP_WARN ? 1 - left / COP_WARN : 0;
     },
   },
   // House rules: the building votes, and for a while a kind of card is banned (its badge shows on every card of it).

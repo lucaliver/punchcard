@@ -49,6 +49,8 @@ const AUDIT = 18;
 /** Punchy the Mascot: what its foam suit takes off every hit of your cards, and how long its group hug stops your belt (s). */
 const MASCOT_SUIT = 2;
 const MASCOT_HUG = 3;
+/** Good Cop, Bad Cop: the Thorns the bad one bristles with. */
+const COP_THORNS = 3;
 
 /** Seconds the Sushi Chef's Omakase takes to land: the order (a few pieces, in turn) fits in it with a little to spare. */
 const OMAKASE = 32;
@@ -655,6 +657,24 @@ const defs: EnemyDef[] = [
     start: [{ id: 'micromanagement' }],
   },
 
+  {
+    // HR's two heads on one suit, taking turns: while the good one talks they are wide open (Vulnerable), while the bad one does every hit of yours stings
+    // back (Thorns). Save the attacks for the good cop.
+    id: 'goodCopBadCop',
+    act: 2,
+    tier: 'boss',
+    hp: 200,
+    block: 40,
+    art: 'goodCopBadCop',
+    main: atk('justFollowingUp', 6, 6, ramp),
+    every: 2,
+    specials: [
+      { id: 'offTheRecord', intent: 'curse', windup: 6, curse: [{ id: 'gossip', n: 2, to: 'draw' }], status: [gainStrength] },
+      atk('disciplinaryHearing', 18, 9, { intent: 'charge' }),
+    ],
+    start: [{ id: 'copRoutine', v: COP_THORNS }],
+  },
+
   // ------------------------------------------------------------- Act 3
   {
     // Every so often he nods off on his feet and is stunned and vulnerable for a while.
@@ -1238,6 +1258,7 @@ export const DIFFICULTY = [
   'theNerd',
   'nightJanitor',
   'micromanager',
+  'goodCopBadCop',
   'graveyardIntern',
   'rateLimiter',
   'lineLead',

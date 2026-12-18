@@ -946,6 +946,39 @@ ${shadow}
 <path d="M64 80l26 10M136 80l-26 10" stroke="#120e18" stroke-width="7" stroke-linecap="round"/>
 <path d="M74 134c12 14 40 14 52 0z" fill="#1b1830" ${OUT}/><path d="M80 136l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6" stroke="#f6f0e4" stroke-width="2.5" fill="none"/>`;
 
+/**
+ * Good Cop, Bad Cop: HR's two heads on one grey suit. The good one (left) is round and rosy, all smiles over a mug of tea; the bad one (right) is square,
+ * stubbled, in shades, and shines an interrogation lamp at you.
+ */
+const goodCopBadCop = `
+<defs>${rg('gc-s', '#7a80c0', '#22204a')}${rg('gc-g', '#ffd8b8', '#e07858')}${rg('gc-b', '#f8d0b0', '#b07060')}${rg('gc-l', '#fff8a0', '#e0a000')}</defs>
+${shadow}
+<path d="M68 190l-2-24h28l2 24zM104 190l2-24h28l-2 24z" fill="#120e18" ${OUT}/>
+<path d="M48 108c0-10 8-16 18-16h68c10 0 18 6 18 16l4 66H44z" fill="url(#gc-s)" ${OUT}/>
+<path d="M70 94l10 18 10-18zM110 94l10 18 10-18z" fill="#f6f0e4" ${OUT}/>
+<path d="M77 104h6l3 30-6 7-6-7zM117 104h6l3 30-6 7-6-7z" fill="#ff3d9a" ${OUT}/><path d="M117 104h6l3 30-6 7-6-7z" fill="#1b1830"/>
+<path d="M100 96v78" stroke="#120e18" stroke-width="3"/><g fill="#120e18"><circle cx="100" cy="132" r="2.5"/><circle cx="100" cy="150" r="2.5"/></g>
+<!-- the good one's mug of tea -->
+<g class="limb"><path d="M52 112c-14 6-22 18-20 32" stroke="#120e18" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M52 112c-14 6-22 18-20 32" stroke="#8a90b8" stroke-width="11" fill="none" stroke-linecap="round"/>
+<rect x="16" y="140" width="28" height="30" rx="4" fill="#ff8ac8" ${OUT}/><path d="M44 147h6c6 0 6 14 0 14h-6" fill="none" stroke="#120e18" stroke-width="3"/><path d="M24 152l5 5 8-9" stroke="#f6f0e4" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M24 134c-3-5 3-7 0-12M34 134c-3-5 3-7 0-12" stroke="#f6f0e4" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<!-- the bad one's interrogation lamp -->
+<g class="limb"><path d="M148 112c14 4 20 12 22 22" stroke="#120e18" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M148 112c14 4 20 12 22 22" stroke="#8a90b8" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M170 134v-18" stroke="#120e18" stroke-width="5"/><path d="M146 134h48l-8-24h-32z" fill="#1c5fd0" ${OUT}/><path d="M160 112h20" stroke="#9ab8f0" stroke-width="3"/><ellipse cx="170" cy="135" rx="22" ry="7" fill="url(#gc-l)" ${OUT}/>
+<path d="M152 148l-10 12M170 150v16M188 148l10 12" stroke="#ffd900" stroke-width="5" stroke-linecap="round"/></g>
+<!-- two necks, two heads -->
+<path d="M78 94l-10-14M122 94l10-14" stroke="#120e18" stroke-width="16" stroke-linecap="round"/><path d="M78 94l-10-14" stroke="#e8a080" stroke-width="9" stroke-linecap="round"/><path d="M122 94l10-14" stroke="#c09080" stroke-width="9" stroke-linecap="round"/>
+<circle cx="62" cy="54" r="30" fill="url(#gc-g)" ${OUT}/>
+<path d="M34 46c2-22 20-30 36-26 10 2 18 10 20 20-10-8-22-10-32-6-10 4-18 8-24 12z" fill="#ffd900" ${OUT}/>
+<g class="eye"><path d="M45 55c4-7 11-7 14 0M65 55c4-7 11-7 14 0" stroke="#120e18" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="44" cy="66" rx="7" ry="4" fill="#ff8ac8"/><ellipse cx="80" cy="66" rx="7" ry="4" fill="#ff8ac8"/>
+<path d="M46 68c8 14 24 14 32 0z" fill="#120e18" ${OUT}/><path d="M50 70h24" stroke="#f6f0e4" stroke-width="4"/><path d="M56 76c3 2 9 2 12 0" stroke="#ff3d9a" stroke-width="3" stroke-linecap="round"/>
+<rect x="110" y="22" width="56" height="60" rx="12" fill="url(#gc-b)" ${OUT}/>
+<path d="M108 36c0-12 4-18 14-18h32c10 0 14 6 14 18-6-6-14-8-30-8s-24 2-30 8z" fill="#1b1830" ${OUT}/>
+<g fill="#5a4048" opacity=".45"><circle cx="122" cy="70" r="1.5"/><circle cx="130" cy="74" r="1.5"/><circle cx="146" cy="74" r="1.5"/><circle cx="154" cy="70" r="1.5"/><circle cx="138" cy="76" r="1.5"/><circle cx="126" cy="64" r="1.5"/><circle cx="150" cy="64" r="1.5"/></g>
+<g class="eye"><path d="M112 44h52v10c0 4-3 6-6 6h-14l-4-6h-4l-4 6h-14c-3 0-6-2-6-6z" fill="#120e18" ${OUT}/><path d="M117 48l8-3M145 48l8-3" stroke="#ff3d9a" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M124 72c8-6 20-6 28 0" stroke="#120e18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M152 70l14-4" stroke="#f6f0e4" stroke-width="3" stroke-linecap="round"/>`;
+
 /** Work Wife: a pale ghost girl in a pink cardigan, bow in her hair and a too-wide smile, heart eyes, a #1 mug in one hand and her boxes moving in with you. */
 const workWife = `
 <defs>${rg('ww-c', '#ffb0dc', '#c02a80')}${rg('ww-s', '#fbf4ff', '#a898d8')}${rg('ww-h', '#8a4ad0', '#2a1060')}${glow('ww-g', '#ff3d9a')}</defs>
@@ -2014,6 +2047,7 @@ export const CREATURES: Record<string, string> = {
   supervisor,
   nightJanitor,
   micromanager,
+  goodCopBadCop,
   tourist,
   touristAngry,
   conveyorSis,
