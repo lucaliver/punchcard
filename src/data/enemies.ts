@@ -46,6 +46,10 @@ export const MONDAY_BLOCK = 40;
 /** Seconds the Board's audit takes to land: a couple of rounds of the shell game fit in it. */
 const AUDIT = 18;
 
+/** Punchy the Mascot: what its foam suit takes off every hit of your cards, and how long its group hug stops your belt (s). */
+const MASCOT_SUIT = 2;
+const MASCOT_HUG = 3;
+
 /** Seconds the Sushi Chef's Omakase takes to land: the order (a few pieces, in turn) fits in it with a little to spare. */
 const OMAKASE = 32;
 
@@ -297,6 +301,30 @@ const defs: EnemyDef[] = [
     // At half HP everything stops for a moment.
     halfArt: 'slavesCeoAngry',
     onHalf: (c) => c.applyStatus('hero', 'stalled', 1, HALF.slavesStall),
+  },
+
+  {
+    // The company mascot, at every team day. The foam suit soaks up part of every hit (one big hit gets more through than many small ones; Poison and Burn
+    // aren't hits); at half HP the head comes off, and the skeleton inside panics: its clock runs faster for good.
+    id: 'mascot',
+    act: 1,
+    tier: 'boss',
+    hp: 150,
+    block: 30,
+    art: 'mascot',
+    main: atk('highFive', 9, 8, ramp),
+    every: 2,
+    specials: [
+      { id: 'tShirtCannon', intent: 'curse', windup: 6, curse: [{ id: 'mandatoryFun', n: 2, to: 'belt' }], status: [gainStrength] },
+      { id: 'groupHug', intent: 'debuff', windup: 5, status: [{ id: 'stalled', t: MASCOT_HUG, target: 'hero' }] },
+    ],
+    start: [{ id: 'foamSuit', v: MASCOT_SUIT }],
+    halfSpeech: true,
+    halfArt: 'mascotAngry',
+    onHalf: (c) => {
+      c.removeStatus('enemy', 'foamSuit');
+      c.applyStatus('enemy', 'haste', 1, 9999);
+    },
   },
 
   // ------------------------------------------------------------- Act 2
@@ -1190,6 +1218,7 @@ export const DIFFICULTY = [
   'outgoingVp',
   'powerSocket',
   'slavesCeo',
+  'mascot',
   'happinessOfficer',
   'dave',
   'officeChair',

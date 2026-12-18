@@ -209,6 +209,39 @@ ${shadow}
 <path d="M64 38h72l-4-34H68z" fill="url(#ce-p)" ${OUT}/><rect x="66" y="22" width="68" height="10" fill="#ff3d9a"/>
 <path d="M50 40h100c0 6-6 10-12 10H62c-6 0-12-4-12-10z" fill="url(#ce-p)" ${OUT}/>`;
 
+/** Punchy, the company mascot: a foam costume in the company tee, a thumbs-up mitten and a T-shirt cannon (the body, shared by both faces). */
+const mascotBody = `
+<defs>${rg('ma-h', '#fffbe8', '#d8c890')}${rg('ma-f', '#fff08a', '#e0a000')}${rg('ma-t', '#ff8ac8', '#c0206a')}${rg('ma-c', '#9ab8f8', '#1c3f9a')}${rg('ma-s', '#fbf6e6', '#b8ac84')}</defs>
+${shadow}
+<ellipse cx="72" cy="181" rx="23" ry="9" fill="#1c5fd0" ${OUT}/><ellipse cx="128" cy="181" rx="23" ry="9" fill="#1c5fd0" ${OUT}/>
+<path d="M60 146h30l-2 32H62zM110 146h30l-2 32h-26z" fill="url(#ma-f)" ${OUT}/><path d="M66 158l4 4M78 166l4 4M118 160l4 4M130 168l4 4" stroke="#c88a00" stroke-width="3" stroke-linecap="round"/>
+<path d="M54 116c12-10 80-10 92 0l6 42c-32 10-72 10-104 0z" fill="url(#ma-t)" ${OUT}/>
+<path d="M100 122l5 10 11 1-8 7 3 11-11-6-11 6 3-11-8-7 11-1z" fill="#ffd900" ${OUT}/>
+<g class="limb"><path d="M60 122L34 102" stroke="#120e18" stroke-width="20" stroke-linecap="round"/><path d="M60 122L34 102" stroke="#ffd900" stroke-width="13" stroke-linecap="round"/>
+<rect x="21" y="66" width="12" height="24" rx="6" fill="#f6f0e4" ${OUT}/><circle cx="31" cy="96" r="14" fill="#f6f0e4" ${OUT}/><path d="M24 92h12M24 99h12" stroke="#120e18" stroke-width="2.5" stroke-linecap="round"/></g>
+<g class="limb"><path d="M140 122l14 16" stroke="#120e18" stroke-width="20" stroke-linecap="round"/><path d="M140 122l14 16" stroke="#ffd900" stroke-width="13" stroke-linecap="round"/>
+<g transform="rotate(-20 160 126)"><rect x="126" y="114" width="62" height="24" rx="6" fill="url(#ma-c)" ${OUT}/><rect x="184" y="110" width="12" height="32" rx="4" fill="#ff3d9a" ${OUT}/><rect x="144" y="136" width="10" height="20" rx="2" fill="#120e18"/><path d="M134 120v12M142 120v12" stroke="#f6f0e4" stroke-width="3" opacity=".6"/></g>
+<circle cx="152" cy="142" r="12" fill="#f6f0e4" ${OUT}/></g>`;
+
+/** The foam head: a giant smiling time card with punched holes, eyes that look two ways at once and a mesh grin (you see out through the mouth). */
+const mascotHead = `
+<rect x="38" y="12" width="124" height="100" rx="30" fill="url(#ma-h)" ${OUT}/>
+<path d="M43 36h114" stroke="#ff3d9a" stroke-width="10"/><path d="M43 36h114" stroke="#120e18" stroke-width="1.5" opacity=".0"/>
+<g fill="#120e18"><rect x="62" y="18" width="5" height="8" rx="1"/><rect x="74" y="18" width="5" height="8" rx="1"/><rect x="98" y="18" width="5" height="8" rx="1"/><rect x="110" y="18" width="5" height="8" rx="1"/><rect x="134" y="18" width="5" height="8" rx="1"/>
+<rect x="56" y="102" width="5" height="7" rx="1"/><rect x="140" y="102" width="5" height="7" rx="1"/></g>
+<g class="eye"><circle cx="76" cy="62" r="18" fill="#fff" ${OUT}/><circle cx="124" cy="62" r="18" fill="#fff" ${OUT}/><circle cx="70" cy="55" r="9" fill="#120e18"/><circle cx="130" cy="69" r="9" fill="#120e18"/><circle cx="67" cy="52" r="3" fill="#fff"/><circle cx="127" cy="66" r="3" fill="#fff"/></g>
+<ellipse cx="52" cy="84" rx="9" ry="5" fill="#ff8ac8" opacity=".9"/><ellipse cx="148" cy="84" rx="9" ry="5" fill="#ff8ac8" opacity=".9"/>
+<path d="M60 80c14 30 66 30 80 0z" fill="#120e18" ${OUT}/>
+<path d="M70 90l14 12M84 86l22 18M100 84l24 18M118 84l14 10M74 100l18-14M90 104l24-20M112 104l20-18" stroke="#4a4058" stroke-width="2"/>
+<path d="M62 81h76l-2 6H64z" fill="#f6f0e4" ${OUT}/>
+<path d="M124 20l18-20 16 24z" fill="#1c5fd0" ${OUT}/><circle cx="142" cy="4" r="5" fill="#ffd900" ${OUT}/><circle cx="138" cy="16" r="2.5" fill="#ffd900"/><circle cx="148" cy="18" r="2.5" fill="#ffd900"/>`;
+
+/** Punchy, the company mascot (an act 1 boss): the whole costume, all smiles. */
+const mascot = `${mascotBody}
+<path d="M72 106h56v10H72z" fill="#120e18"/>
+${mascotHead}
+<path d="M24 40c4 6 5 10 0 12-5-2-4-6 0-12zM176 50c4 6 5 10 0 12-5-2-4-6 0-12z" fill="#9ab8f0" ${OUT}/>`;
+
 /** HR Bitch: a round pink harpy in a blazer, pearls, a pencil-stuck bun and cat-eye glasses, a giant WRITE-UP rubber stamp in one talon and a stack of forms in the other wing. */
 const hrBitch = `
 <defs>${rg('hr-w', '#d8a0f0', '#4a2090')}${rg('hr-j', '#ffa8d4', '#a01a60')}${rg('hr-f', '#fbf4df', '#c8b090')}</defs>
@@ -1522,6 +1555,31 @@ const slavesCeoAngry = `${slavesCeo}${rage({
     [40, 60],
   ],
 })}`;
+/** Punchy at half HP: the head has come off (it lies at his feet, still grinning) and the skeleton inside is furious, an intern's lanyard round its neck. */
+const mascotAngry = `${mascotBody}
+<path d="M88 118l12 14 12-14" stroke="#1c5fd0" stroke-width="5" fill="none"/><rect x="94" y="130" width="12" height="15" rx="2" fill="#ffd900" ${OUT}/>
+<path d="M90 104h20v14H90z" fill="url(#ma-s)" ${OUT}/>
+<ellipse cx="100" cy="76" rx="30" ry="30" fill="url(#ma-s)" ${OUT}/>
+<path d="M80 96h40v8c0 6-5 10-10 10H90c-5 0-10-4-10-10z" fill="url(#ma-s)" ${OUT}/><path d="M90 100v12M100 100v14M110 100v12" stroke="#120e18" stroke-width="2.5"/>
+<ellipse cx="88" cy="76" rx="10" ry="11" fill="#120e18" ${OUT}/><ellipse cx="112" cy="76" rx="10" ry="11" fill="#120e18" ${OUT}/>
+<path d="M97 90l3 6 3-6z" fill="#120e18"/>
+<g transform="translate(-16 120) scale(.56) rotate(-16 100 62)">${mascotHead}</g>
+${rage({
+  eyes: [
+    [88, 77, 6],
+    [112, 77, 6],
+  ],
+  brows: [
+    [74, 60, 96, 70],
+    [126, 60, 104, 70],
+  ],
+  vein: [114, 52],
+  steam: [
+    [146, 46],
+    [52, 44],
+  ],
+})}`;
+
 const complianceOfficerAngry = `${complianceOfficer}${rage({
   eyes: [[100, 82, 10]],
   brows: [
@@ -1929,6 +1987,8 @@ export const CREATURES: Record<string, string> = {
   securityMonitorAngry,
   slavesCeo,
   slavesCeoAngry,
+  mascot,
+  mascotAngry,
   hrBitch,
   guyAsleep,
   newHire,

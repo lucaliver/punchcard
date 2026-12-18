@@ -198,6 +198,24 @@ describe('Fine Print and the Golden Parachute', () => {
     expect(c.enemy.hp).toBe(now);
   });
 
+  it('Punchy the Mascot: the Foam Suit cuts every hit until the head comes off at half HP, then its clock runs faster', () => {
+    const c = vs('mascot');
+    c.enemy.block = 0;
+    const cut = c.stacks('enemy', 'foamSuit');
+    expect(cut).toBeGreaterThan(0);
+    const hp = c.enemy.hp;
+    c.hit(10);
+    expect(hp - c.enemy.hp).toBe(10 - cut);
+    expect(c.has('enemy', 'haste')).toBe(false);
+    c.hit(c.enemy.hp - Math.floor(c.enemy.maxHp / 2) + 10);
+    run(c, 0.05);
+    expect(c.has('enemy', 'foamSuit')).toBe(false);
+    expect(c.has('enemy', 'haste')).toBe(true);
+    const now = c.enemy.hp;
+    c.hit(10);
+    expect(now - c.enemy.hp).toBe(10);
+  });
+
   it('Contract Lawyer: Terms & Conditions swap the belt and the sleeve for Boilerplate, and the old cards go to the discard pile', () => {
     const terms = ENEMIES.contractLawyer.specials.find((m) => m.id === 'termsAndConditions')!;
     const c = vs('contractLawyer');

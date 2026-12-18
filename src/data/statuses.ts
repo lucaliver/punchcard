@@ -889,6 +889,8 @@ const defs: StatusDef[] = [
   },
   // Fine print: every hit of your cards deals `v` less damage (Poison, Burn and thorns don't count as hits).
   { id: 'finePrint', tone: 'teal', kind: 'stacks', good: true, passive: true, icon: 'magnifier', cutsHits: true },
+  // Foam Suit (Punchy the Mascot): the same cut as Fine Print, until the head comes off.
+  { id: 'foamSuit', tone: 'teal', kind: 'stacks', good: true, passive: true, icon: 'mascotHead', cutsHits: true },
   // Golden parachute: the first time it would die, it takes the severance package instead and gets back up.
   {
     id: 'goldenParachute',
