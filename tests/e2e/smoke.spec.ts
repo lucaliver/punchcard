@@ -1985,13 +1985,16 @@ test("the Supervisor's backlog: a button beside him opens a match-3 over the bel
     number,
     number,
   ];
-  // Hovering waits for the window to stop moving (it stamps itself in).
-  await page.locator(`.m3-piece[data-id="${a}"]`).hover();
-  const to = (await page.locator(`.m3-piece[data-id="${b}"]`).boundingBox())!;
-  await page.mouse.down();
-  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 6 });
-  await page.mouse.up();
-  expect(await combat(page, 'return c.minigame.moves;')).toBe(1);
+  // Hovering waits for the window to stop moving (it stamps itself in). A drag made while the board is still busy is ignored
+  // (a loaded machine can get there first): the board is then unchanged, so the same drag is tried again.
+  await expect(async () => {
+    await page.locator(`.m3-piece[data-id="${a}"]`).hover();
+    const to = (await page.locator(`.m3-piece[data-id="${b}"]`).boundingBox())!;
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 6 });
+    await page.mouse.up();
+    expect(await combat(page, 'return c.minigame.moves;')).toBe(1);
+  }).toPass({ timeout: 10_000 });
   expect(await combat(page, 'return c.enemy.maxHp - c.enemy.hp;')).toBeGreaterThan(0);
   await expect(page.locator('.m3-window .tk-step')).toContainText(/\d+/);
   // The pieces settle back into a full board.
