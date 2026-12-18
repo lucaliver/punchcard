@@ -125,7 +125,8 @@ completano il resto).
   chiedono un gesto (trascinare, tenere premuto).
 - **Nemici:** normali, élite e boss per atto, ognuno con una trovata (passiva, maledizione o meccanica del nastro).
   La difficoltà cresce scendendo di piano.
-- **Handbook:** carte e nemici si scoprono giocando; contiene anche i record di carriera.
+- **Handbook:** carte e nemici si scoprono giocando; contiene anche i record di carriera, con la tua **nemesi** (il nemico
+  che ti ha licenziato più volte). Il cedolino di una run persa riporta il motivo dell'uscita: chi ti ha fatto fuori.
 
 ### Nota di bilanciamento
 
@@ -154,5 +155,6 @@ con cura o stordimento vanno pensate con un freno incluso.
 - **Pixel art** generata all'avvio da disegni vettoriali. Animazioni a scatti (tranne le finestre).
 - **Colori delle carte:** banda del nome = classe; illustrazione = categoria; gemma = rarità.
 - **Font:** Silkscreen per i titoli, Jersey 10 per interfaccia e numeri, Chakra Petch per i testi lunghi.
-- **Musica chiptune procedurale** (una traccia per turno, più élite, boss, pausa, vittoria) ed effetti sintetizzati.
+- **Musica chiptune procedurale** (una traccia per turno e una per il boss di ogni turno, più élite, pausa, vittoria e
+  sconfitta) ed effetti sintetizzati.
 - **Si installa come un'app** (aggiungi alla schermata Home) e, dopo la prima apertura, **si gioca anche offline**.
