@@ -292,8 +292,14 @@ const BATCH = 16;
 let leaving = false;
 // (no window in the tests, which read the art modules)
 if (typeof addEventListener === 'function') {
-  for (const type of ['beforeunload', 'pagehide']) addEventListener(type, () => (leaving = true));
-  addEventListener('pageshow', () => (leaving = false));
+  // (a block, not a value: whatever a beforeunload handler returns must never look like a request to stay)
+  for (const type of ['beforeunload', 'pagehide'])
+    addEventListener(type, () => {
+      leaving = true;
+    });
+  addEventListener('pageshow', () => {
+    leaving = false;
+  });
 }
 
 /**
