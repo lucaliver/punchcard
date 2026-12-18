@@ -3,7 +3,7 @@ import { CONFIG } from '../../data/config';
 import { sfx } from '../../audio/sfx';
 import { ENEMY_LIST } from '../../data/enemies';
 import { enemyMet, handbookHintDue, markHandbookSeen, neverPlayed, newPages, ratingDue, signContract } from '../../game/meta';
-import { currentNode, type RunState, totalFloors } from '../../game/run';
+import { currentNode, type RunState, runFiledAway, totalFloors } from '../../game/run';
 import { burst, haptic } from '../fx/fx';
 import type { Screen } from '../app';
 import { h, onPress, retrigger } from '../dom';
@@ -77,7 +77,9 @@ export function titleScreen(cb: TitleCallbacks): Screen {
 
   // The time card: tap it and it slides into the clock (ka-chunk), then the shift starts.
   const save = cb.save;
-  const first = !save && neverPlayed();
+  // A run an update could no longer read: the card says where it went (before the first launch's hint, since that run was played).
+  const filedAway = !save && runFiledAway();
+  const first = !save && !filedAway && neverPlayed();
   const node = save ? currentNode(save) : null;
   const card = h(
     'button',
@@ -97,7 +99,7 @@ export function titleScreen(cb: TitleCallbacks): Screen {
       : first
         ? // The very first launch: a hand taps the card so nobody wonders where to start.
           h('span', { class: 'tc-run tc-tap', html: `${icon('hand')}<span>${t('menu.tapHint')}</span>` })
-        : h('span', { class: 'tc-run' }, t('menu.freshDay')),
+        : h('span', { class: 'tc-run' }, t(filedAway ? 'menu.filedAway' : 'menu.freshDay')),
   );
   card.addEventListener('click', () => {
     if (card.classList.contains('punching')) return;

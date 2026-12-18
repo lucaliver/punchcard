@@ -18,6 +18,7 @@ const en = {
     'This page has been open for over a day, so it may be out of date. Reload it to get the latest version, but only if you have no run in progress.',
   'menu.staleReload': 'Reload',
   'menu.freshDay': 'A fresh workday',
+  'menu.filedAway': 'Workday filed away by an update',
   'menu.tapHint': 'Tap to clock in',
   'wing.rules': 'House rules',
   'wing.staff': 'Staff on shift',

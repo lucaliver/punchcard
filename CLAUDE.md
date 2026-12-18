@@ -35,7 +35,7 @@ Field-by-field details live in the doc comments of `src/game/types.ts` and of th
 - The UI reads `Combat` state and calls its public actions; it never mutates fighters, piles or statuses. Card/enemy effects go through `Combat` helpers (`hit`, `gainBlock`, `applyStatus`, `addTempCard`…) so events and previews stay in sync.
 - No `any`, no unchecked casts of untyped data, `!` only for DOM elements the template guarantees. Widen union types (`Keyword`, `IntentType`, `TaskId`…) rather than passing loose strings; a `switch` or lookup over a union covers every member (no `else` that means "everything else").
 - A screen undoes in `leave()` what `enter()` did: listeners, emitter subscriptions, timers, temporary music.
-- **Save data is untrusted.** `loadRun` (`run.ts`), `settings.ts` and `meta.ts` validate every field on load and drop or reset what is wrong. Changing a saved shape (or adding an act) → bump `SAVE_VERSION` (`run.ts`): a run saved by another version is simply dropped, never migrated (the meta progress is kept and validated field by field).
+- **Save data is untrusted.** `loadRun` (`run.ts`), `settings.ts` and `meta.ts` validate every field on load and drop or reset what is wrong. Changing a saved shape (or adding an act) → bump `SAVE_VERSION` (`run.ts`): a run saved by another version is simply dropped, never migrated (the title's time card says an update filed it away, `runFiledAway`; the meta progress is kept and validated field by field).
 - Ids follow English names. Renaming = rename the id everywhere (no alias table: old saves are not kept alive).
 - Test what you change: engine rule → `tests/combat/` (the file of its area); data shape → `content.test.ts`; flow/screen → `smoke.spec.ts`.
 

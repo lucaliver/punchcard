@@ -507,6 +507,21 @@ test('pause → main menu keeps the run: Continue restarts the same floor', asyn
   expect(run.hp).toBe(run.max);
 });
 
+test('a saved run an update can no longer read is dropped, and the time card says so until a new run replaces it', async ({ page }) => {
+  const problems = await freshGame(page);
+  await page.evaluate(() => localStorage.setItem('cardstone+:run', JSON.stringify({ version: 1, hero: 'warrior', hp: 50 })));
+  await page.reload();
+  const card = page.locator('.timecard-cta');
+  await expect(card).toContainText(/workday filed away by an update/i);
+  await expect(card).toContainText(/new run/i);
+  await card.click();
+  await page.getByRole('button', { name: /start shift/i }).click();
+  await expect(page.locator('.node.current')).toBeVisible();
+  await page.reload();
+  await expect(card).toContainText(/back to work/i);
+  expect(problems).toEqual([]);
+});
+
 test('tapping the backdrop over the pause button closes the pause menu without reopening it', async ({ page }) => {
   await freshGame(page);
   await startFight(page);

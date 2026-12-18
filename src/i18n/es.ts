@@ -19,6 +19,7 @@ const es: Record<EnKey, string> = {
     'Esta página lleva abierta más de un día, así que puede estar desactualizada. Recárgala para tener la última versión, pero solo si no tienes una partida en curso.',
   'menu.staleReload': 'Recargar',
   'menu.freshDay': 'Una jornada nueva',
+  'menu.filedAway': 'Jornada archivada por una actualización',
   'menu.tapHint': 'Toca para fichar',
   'wing.rules': 'Normas de la casa',
   'wing.staff': 'Personal de turno',

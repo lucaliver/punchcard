@@ -1241,6 +1241,9 @@ function parseRun(raw: unknown): RunState | null {
 
 export const loadRun = (): RunState | null => parseRun(loadRaw<unknown>(SAVE_KEY));
 
+/** A run is saved but can't be read any more (an update changed the save's shape or the content it names): the title says so until a new run replaces it. */
+export const runFiledAway = (): boolean => loadRaw<unknown>(SAVE_KEY) !== null && !loadRun();
+
 export function clearRun(): void {
   remove(SAVE_KEY);
 }

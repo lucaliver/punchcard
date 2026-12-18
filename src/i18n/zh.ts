@@ -18,6 +18,7 @@ const zh: Record<EnKey, string> = {
   'menu.stale': '此页面已打开超过一天，可能已过期。重新加载即可获取最新版本，但仅限没有进行中的游戏时。',
   'menu.staleReload': '重新加载',
   'menu.freshDay': '崭新的一天',
+  'menu.filedAway': '工作日已被一次更新归档',
   'menu.tapHint': '点击打卡上班',
   'wing.rules': '员工守则',
   'wing.staff': '在岗员工',
