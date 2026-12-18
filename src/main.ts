@@ -387,6 +387,8 @@ async function boot(): Promise<void> {
   addEventListener('keydown', unlockAudio);
   keepPressedClicks();
   fitFaces();
+  // Offline play: the built game keeps itself in a cache (`src/sw.js`); never in dev, where the files change all the time.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   // Pixel art is generated from the vector sources once, in the background: the first screen opens at once and gets its art as it is built.
   void preloadArt({ creatures: { ...CREATURES, ...RELIC_SPRITES, ...ROOM_SPRITES, ...PROP_SPRITES }, icons: ICONS, scenes: CARD_ART });
   // The employment contract only until it's signed (then the studio's card); afterwards the game opens on the title.

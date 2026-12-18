@@ -155,3 +155,4 @@ con cura o stordimento vanno pensate con un freno incluso.
 - **Colori delle carte:** banda del nome = classe; illustrazione = categoria; gemma = rarità.
 - **Font:** Silkscreen per i titoli, Jersey 10 per interfaccia e numeri, Chakra Petch per i testi lunghi.
 - **Musica chiptune procedurale** (una traccia per turno, più élite, boss, pausa, vittoria) ed effetti sintetizzati.
+- **Si installa come un'app** (aggiungi alla schermata Home) e, dopo la prima apertura, **si gioca anche offline**.

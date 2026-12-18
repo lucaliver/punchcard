@@ -49,7 +49,7 @@ Field-by-field details live in the doc comments of `src/game/types.ts` and of th
 
 ## Stack and commands
 
-Vite + TypeScript (strict), plain DOM through `h()`, CSS, one canvas for particles. Vitest (unit, content, balance sim), Playwright (mobile viewport, touch), Biome (width 150, single quotes). Fonts: `@fontsource` (Silkscreen, Jersey 10, Chakra Petch). Audio is WebAudio only. Static build, `localStorage` (prefix `cardstone+:`: keep it).
+Vite + TypeScript (strict), plain DOM through `h()`, CSS, one canvas for particles. Vitest (unit, content, balance sim), Playwright (mobile viewport, touch), Biome (width 150, single quotes). Fonts: `@fontsource` (Silkscreen, Jersey 10, Chakra Petch). Audio is WebAudio only. Static build, `localStorage` (prefix `cardstone+:`: keep it); the build also writes an offline worker (`src/sw.js`, the `serviceWorker` plugin in `vite.config.ts`: every built file is precached, pages come from the network first), registered only in production.
 
 ```bash
 npm run dev      # dev server on the LAN
