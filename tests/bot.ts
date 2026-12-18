@@ -204,6 +204,7 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
       (pos < 0 || !c.isCovered(card.uid)),
   );
 
+  const playsCapped = c.has('enemy', 'chillOut');
   const score = ({ card, pos }: { card: CombatCard; pos: number }): number => {
     const def = CARDS[card.id];
     const v = c.cardVals(card);
@@ -232,7 +233,8 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
         if (DEBUFFS.includes(card.id)) return 9;
         if (card.id === 'toxicLeak') return c.stacks('enemy', 'poison') * 0.8;
         const dmg = def.dmg?.length ? c.previewHeroDamage(v[def.dmg[0]], def) * (card.id === 'replyAll' ? v[1] : 1) : 8;
-        return (dmg / cost) * urgency;
+        // When a rule spaces the cards out (Chill Out), plays are scarcer than mana: the biggest hit wins.
+        return (playsCapped ? dmg : dmg / cost) * urgency;
       }
     }
   };

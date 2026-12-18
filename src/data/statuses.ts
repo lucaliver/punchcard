@@ -31,7 +31,7 @@ const inLockedZone = (c: Combat, def: CardDef, uid: number, [from, to]: [number,
   return mid >= from && mid < to;
 };
 /** Chill Out: seconds between two cards. */
-export const CHILL_GAP = 2;
+export const CHILL_GAP = 1.5;
 /** Micromanagement: seconds without playing a card before he cuts in. */
 export const IDLE_LIMIT = 3;
 /** Seconds before he cuts in that the red belt starts to blink. */
@@ -87,7 +87,7 @@ export const FLICKER_TIME = 8;
 const FLICKER_WARN = 3;
 /** Forced Smile: HP it heals every `SMILE_EVERY` seconds. */
 export const SMILE_HEAL = 2;
-export const SMILE_EVERY = 2;
+export const SMILE_EVERY = 3;
 /** Paradigm Shift: the belt turns around each time the enemy loses another 1/this of its max HP. */
 export const PARADIGM_TURNS = 4;
 
