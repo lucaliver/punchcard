@@ -14,8 +14,9 @@ output { min-width: 5ch; font: 16px/1 var(--font-ui); }
 #pos { flex: 1; text-align: center; font: 18px/1 var(--font-ui); opacity: 1; }
 .ctl { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .ctl .btn { min-height: 44px; padding: 6px 14px; font-size: 16px; }
-.ctl label { display: flex; flex: 1; align-items: center; gap: 6px; font: 16px/1 var(--font-ui); }
-.ctl input { flex: 1; min-width: 0; accent-color: var(--p); }
+.ctl label { display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; font: 16px/1 var(--font-ui); }
+/* a range input is as wide as the browser likes unless told otherwise: zero, then it grows into the row */
+.ctl input { flex: 1; width: 0; min-width: 0; accent-color: var(--p); }
 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 li button { width: 100%; min-height: 56px; padding: 8px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; color: var(--k); background: var(--paper); border: var(--line) solid var(--k); box-shadow: var(--off) var(--off) 0 var(--shadow); font-family: var(--font-ui); font-size: 20px; cursor: pointer; }
 li button small { font: 13px/1.2 var(--font); opacity: 0.65; }
@@ -36,44 +37,48 @@ li button.on { background: var(--y); }
 import '/src/styles/index.css';
 import { TRACK_IDS, musicPosition, playMusic, seekMusic, setMusicTempo, setMusicVolume } from '/src/audio/music.ts';
 import { unlockAudio } from '/src/audio/sfx.ts';
+/** Each track's name and line, in the order the list shows them: shift by shift (map, fight, elite, boss), then the rest. */
 const INFO = {
   menu: ['Title screen', 'A music box in an empty crypt'],
   map: ['Act 1 map', 'The morning corridors'],
   combat: ['Act 1 fight', 'Driving D minor'],
+  elite: ['Act 1 elite', 'A dark war march'],
+  boss: ['Act 1 boss', 'Phrygian dread at a gallop'],
   map2: ['Act 2 map', 'The afternoon coffee break'],
   combat2: ['Act 2 fight', 'Office elevator music gone wrong'],
+  elite2: ['Act 2 elite', 'Overtime in the copy room'],
+  boss2: ['Act 2 boss', 'A performance review at double speed'],
   map3: ['Act 3 map', 'Empty corridors under emergency lights'],
   combat3: ['Act 3 fight', 'The factory runs by itself'],
+  elite3: ['Act 3 elite', 'A searchlight sweeping an empty floor'],
+  boss3: ['Act 3 boss', 'The machines take the minutes'],
   map4: ['Act 4 map', 'A slow Saturday morning'],
   combat4: ['Act 4 fight', 'A little too cheerful to trust'],
-  elite: ['Act 1 elite', 'A dark war march'],
-  elite2: ['Act 2 elite', 'Overtime in the copy room'],
-  elite3: ['Act 3 elite', 'A searchlight sweeping an empty floor'],
   elite4: ['Act 4 elite', 'A funky shuffle, a bit too loud for a Sunday'],
-  boss: ['Act 1 boss', 'Phrygian dread at a gallop'],
-  boss2: ['Act 2 boss', 'A performance review at double speed'],
-  boss3: ['Act 3 boss', 'The machines take the minutes'],
   boss4: ['Monday', 'An alarm clock that learnt the trumpet'],
   rest: ['Rest room', 'A moment of warmth by the fire'],
   pause: ['Pause', 'A hushed music box'],
   victory: ['Victory', 'The one major-key track'],
   defeat: ['Game over', 'A funeral march that still lifts its head'],
 };
+/** The tracks to list: the named ones in order, then any track with no line yet (under its id: one missing never breaks the page). */
+const TRACKS = [...Object.keys(INFO).filter((id) => TRACK_IDS.includes(id)), ...TRACK_IDS.filter((id) => !(id in INFO))];
+const info = (id) => INFO[id] ?? [id, ''];
 const $ = (id) => document.getElementById(id);
 const buttons = new Map();
 let cur = -1;
 let playing = false;
 const show = () => {
-  const id = TRACK_IDS[cur];
-  $('title').textContent = id ? INFO[id][0] : 'Nothing playing';
-  $('where').textContent = id ? INFO[id][1] : 'Pick a track below';
+  const id = TRACKS[cur];
+  $('title').textContent = id ? info(id)[0] : 'Nothing playing';
+  $('where').textContent = id ? info(id)[1] : 'Pick a track below';
   $('toggle').textContent = playing ? 'Stop' : 'Play';
   for (const [k, b] of buttons) b.classList.toggle('on', playing && k === id);
 };
 const play = (i) => {
-  cur = (i + TRACK_IDS.length) % TRACK_IDS.length;
+  cur = (i + TRACKS.length) % TRACKS.length;
   unlockAudio();
-  playMusic(TRACK_IDS[cur]);
+  playMusic(TRACKS[cur]);
   setMusicVolume(Number($('vol').value));
   playing = true;
   show();
@@ -83,10 +88,10 @@ const stop = () => {
   playing = false;
   show();
 };
-for (const [i, id] of TRACK_IDS.entries()) {
+for (const [i, id] of TRACKS.entries()) {
   const li = document.createElement('li');
   const b = document.createElement('button');
-  b.innerHTML = `${INFO[id][0]}<small>${INFO[id][1]}</small>`;
+  b.innerHTML = `${info(id)[0]}<small>${info(id)[1]}</small>`;
   b.addEventListener('click', () => play(i));
   buttons.set(id, b);
   li.append(b);
