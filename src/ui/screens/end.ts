@@ -31,6 +31,12 @@ const ROW_RECORD: Partial<Record<TKey, RunRecord>> = {
   'end.slip.gross': 'bestPay',
 };
 
+/** The line a boss that ends the workday (the last main act's) leaves behind it, for the victory and the weekend's offer (none elsewhere: a debug win). */
+export function bossBeaten(run: RunState): string {
+  const node = currentNode(run);
+  return node.type === 'boss' && node.act === MAIN_ACTS ? t(`enemy.${node.enemy}.beaten`) : '';
+}
+
 /** The end of a run: the heroes it unlocked (shown as the next hire, so the end is a step forward), the payslip with the records it beat, and a shareable copy. */
 export function endScreen(
   run: RunState,
@@ -112,7 +118,11 @@ export function endScreen(
           },
         }),
       ),
-      h('p', { class: 'sub' }, won ? t(weekend ? 'end.victoryWeekendDesc' : 'end.victoryDesc') : t('end.defeatDesc', { n: node.floor })),
+      h(
+        'p',
+        { class: 'sub' },
+        won ? (weekend ? t('end.victoryWeekendDesc') : t('end.victoryDesc', { beaten: bossBeaten(run) })) : t('end.defeatDesc', { n: node.floor }),
+      ),
       // A promotion: tapping the note opens the hire screen on this hero, where it is played on the plaque.
       end.promoted
         ? h('button', {

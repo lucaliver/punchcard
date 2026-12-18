@@ -210,7 +210,7 @@ const es: Record<EnKey, string> = {
   'debug.victory': 'Activar victoria',
   'weekend.title': '¡Por fin el fin de semana!',
   'weekend.body':
-    'El Consejo ha caído y la semana laboral ha terminado. Por fin puedes descansar.\n\nO algo parecido: la compra, el gimnasio, la colada, ese amigo que dice «solo una caña». Es más duro que cualquier turno.\n\nFichar la salida cierra la partida con una victoria.',
+    '{beaten} La semana laboral ha terminado. Por fin puedes descansar.\n\nO algo parecido: la compra, el gimnasio, la colada, ese amigo que dice «solo una caña». Es más duro que cualquier turno.\n\nFichar la salida cierra la partida con una victoria.',
   'weekend.go': 'Ir al fin de semana',
   'weekend.stop': 'Fichar la salida',
   'debug.revealRooms': 'Revelar todas las salas',
@@ -825,8 +825,7 @@ const es: Record<EnKey, string> = {
   'end.defeat': 'Despedido',
   'end.defeatDesc': 'Sacado en camilla del piso {n}.',
   'end.victory': 'Turno terminado',
-  'end.victoryDesc':
-    'Se levanta la sesión del Consejo. Ha salido el sol y la línea está en silencio. Ficha la salida y vete a casa. Mañana, a la misma hora.',
+  'end.victoryDesc': '{beaten} Ha salido el sol y la línea está en silencio. Ficha la salida y vete a casa. Mañana, a la misma hora.',
   'end.victoryWeekend': 'Lunes pospuesto',
   'end.victoryWeekendDesc': 'El despertador está apagado y el sofá es tuyo. Nadie creerá que le ganaste al lunes, y volverá dentro de cinco días.',
   'end.promotedTitle': 'Ascenso',
@@ -1912,7 +1911,9 @@ const es: Record<EnKey, string> = {
   'enemy.patrolbot.half': 'Se cae a la fuente: su reflector barre más rápido.',
   'enemy.patrolbot.speech': 'SPLASH. ERROR. A TODAS LAS UNIDADES: EL INTRUSO SOIS TODOS.',
   'enemy.theBoard.name': 'El Consejo',
+  'enemy.theBoard.beaten': 'Se levanta la sesión del Consejo.',
   'enemy.algorithm.name': 'El Algoritmo',
+  'enemy.algorithm.beaten': 'El Algoritmo está desenchufado.',
   'enemy.algorithm.half': 'Versión 2.0: gana {$algorithmBlock} de [block], y tu cinta va un {$hurryPct}% más rápido para siempre.',
   'enemy.algorithm.speech': 'Actualización instalada. Tu productividad ha sido optimizada.',
   'enemy.algorithm.order': 'Actividad inusual detectada. Confirma que eres humano.',

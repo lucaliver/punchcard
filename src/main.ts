@@ -57,7 +57,7 @@ import { RELIC_SPRITES } from './ui/art/relics';
 import { PROP_SPRITES, ROOM_SPRITES } from './ui/art/rooms';
 import { ICONS } from './ui/art/icons';
 import { combatScreen } from './ui/combat/combatScreen';
-import { endScreen } from './ui/screens/end';
+import { bossBeaten, endScreen } from './ui/screens/end';
 import { heroSelectScreen } from './ui/screens/heroSelect';
 import { journeyScreen, NODE_ICON } from './ui/screens/journey';
 import { restScreen } from './ui/screens/rest';
@@ -171,7 +171,7 @@ function goJourney(weekend = false): void {
     openModal({
       title: t('weekend.title'),
       cls: 'weekend-fork',
-      body: t('weekend.body'),
+      body: t('weekend.body', { beaten: bossBeaten(r) }),
       dismissable: false,
       actions: [
         { label: t('weekend.go'), onClick: () => goJourney(true) },

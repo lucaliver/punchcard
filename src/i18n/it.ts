@@ -210,7 +210,7 @@ const it: Record<EnKey, string> = {
   'debug.victory': 'Attiva la vittoria',
   'weekend.title': 'Finalmente il weekend!',
   'weekend.body':
-    "I Direttori sono caduti e la settimana lavorativa è finita. Puoi finalmente riposare.\n\nO quasi: la spesa, la palestra, il bucato, l'amico che dice «solo un aperitivo». È più dura di qualsiasi turno.\n\nTimbrare l'uscita chiude la run con una vittoria.",
+    "{beaten} La settimana lavorativa è finita. Puoi finalmente riposare.\n\nO quasi: la spesa, la palestra, il bucato, l'amico che dice «solo un aperitivo». È più dura di qualsiasi turno.\n\nTimbrare l'uscita chiude la run con una vittoria.",
   'weekend.go': 'Vai al weekend',
   'weekend.stop': "Timbra l'uscita",
   'debug.revealRooms': 'Mostra tutte le stanze',
@@ -827,7 +827,7 @@ const it: Record<EnKey, string> = {
   'end.defeat': 'Licenziato',
   'end.defeatDesc': 'Portato via in barella dal piano {n}.',
   'end.victory': 'Turno finito',
-  'end.victoryDesc': "Il Consiglio è sciolto. Il sole è alto e la linea è silenziosa. Timbra l'uscita e torna a casa. Stessa ora domani.",
+  'end.victoryDesc': "{beaten} Il sole è alto e la linea è silenziosa. Timbra l'uscita e torna a casa. Stessa ora domani.",
   'end.victoryWeekend': 'Lunedì rimandato',
   'end.victoryWeekendDesc':
     'La sveglia è spenta e il divano è tuo. Nessuno ti crederà quando dirai di aver battuto il lunedì, e tornerà tra cinque giorni.',
@@ -1915,7 +1915,9 @@ const it: Record<EnKey, string> = {
   'enemy.patrolbot.half': 'Finisce nella fontana: il faro spazza più veloce.',
   'enemy.patrolbot.speech': "SPLASH. ERRORE. A TUTTE LE UNITÀ: L'INTRUSO SIETE TUTTI.",
   'enemy.theBoard.name': 'I Direttori',
+  'enemy.theBoard.beaten': 'La seduta dei Direttori è tolta.',
   'enemy.algorithm.name': "L'Algoritmo",
+  'enemy.algorithm.beaten': "L'Algoritmo è staccato dalla presa.",
   'enemy.algorithm.half': 'Versione 2.0: ottiene {$algorithmBlock} [block], e il tuo nastro corre del {$hurryPct}% più veloce per sempre.',
   'enemy.algorithm.speech': 'Aggiornamento installato. La tua produttività è stata ottimizzata.',
   'enemy.algorithm.order': 'Rilevata attività insolita. Conferma di essere umano.',

@@ -127,6 +127,14 @@ describe('content integrity', () => {
     }
   });
 
+  it('every boss that can end the workday (the last main act) has the line the victory and the weekend offer quote, in every language', () => {
+    const last = ENEMY_LIST.filter((e) => e.tier === 'boss' && e.act === MAIN_ACTS);
+    expect(last.length).toBeGreaterThan(1);
+    for (const e of last)
+      for (const strings of [enStrings, itStrings, esStrings, zhStrings] as Record<string, string>[])
+        expect(strings[`enemy.${e.id}.beaten`], e.id).toBeTruthy();
+  });
+
   it('every minigame an enemy leaves open has a game to make, its pieces drawn and its texts in every language', () => {
     const games = ENEMY_LIST.flatMap((e) => (e.minigame ? [{ enemy: e.id, game: e.minigame }] : []));
     expect(new Set(games.map((g) => g.game))).toEqual(new Set(Object.keys(MINIGAMES)));
