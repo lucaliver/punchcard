@@ -236,7 +236,7 @@ const zh: Record<EnKey, string> = {
   'settings.motion': '减少动态效果',
   'settings.haptics': '振动',
   'settings.analytics': '分享游玩统计',
-  'settings.analyticsHint': '仅匿名计数：没有姓名，没有 ID。',
+  'settings.analyticsHint': '匿名计数和错误报告：没有姓名，没有 ID。',
   'settings.debugMenus': '调试菜单',
   'settings.credits': '制作人员',
   'credits.title': '制作人员',

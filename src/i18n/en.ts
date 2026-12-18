@@ -237,7 +237,7 @@ const en = {
   'settings.motion': 'Reduce motion',
   'settings.haptics': 'Vibration',
   'settings.analytics': 'Share play stats',
-  'settings.analyticsHint': 'Anonymous counters only: no name, no ID.',
+  'settings.analyticsHint': 'Anonymous counters and crash reports: no name, no ID.',
   'settings.debugMenus': 'Debug menus',
   'settings.credits': 'Credits',
   'credits.title': 'Credits',

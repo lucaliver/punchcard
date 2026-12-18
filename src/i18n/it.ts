@@ -238,7 +238,7 @@ const it: Record<EnKey, string> = {
   'settings.motion': 'Riduci i movimenti',
   'settings.haptics': 'Vibrazione',
   'settings.analytics': 'Condividi statistiche',
-  'settings.analyticsHint': 'Dati anonimi senza id.',
+  'settings.analyticsHint': 'Contatori anonimi e segnalazioni di errore: niente nome, niente ID.',
   'settings.debugMenus': 'Debug',
   'settings.credits': 'Riconoscimenti',
   'credits.title': 'Riconoscimenti',
