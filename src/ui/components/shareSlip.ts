@@ -60,6 +60,8 @@ export interface SlipStats {
 /** The payslip's lines for a run; `isRecord` stamps the ones that beat a one-run record. */
 export function slipRows(s: SlipStats, isRecord: (k: TKey) => boolean = () => false): SlipRow[] {
   const row = (k: TKey, v: number | string, kind: SlipRow['kind'] = 'row'): SlipRow => ({ label: t(k), value: String(v), kind, record: isRecord(k) });
+  /** A deduction: nothing taken off reads 0, not -0. */
+  const minus = (n: number): string => (n ? `-${n}` : '0');
   return [
     ...(s.killer ? [row('end.slip.killer', t(`enemy.${s.killer}.name`))] : []),
     row('end.slip.earnings', '', 'section'),
@@ -70,8 +72,8 @@ export function slipRows(s: SlipStats, isRecord: (k: TKey) => boolean = () => fa
     ...(s.rank ? [row('end.slip.rank', s.rank)] : []),
     row('end.slip.gross', s.pay),
     row('end.slip.deductions', '', 'section'),
-    row('end.slip.injuries', `-${s.damage}`),
-    row('end.slip.ceoBonus', `-${s.pay}`),
+    row('end.slip.injuries', minus(s.damage)),
+    row('end.slip.ceoBonus', minus(s.pay)),
     row('end.slip.net', t('end.slip.netValue'), 'net'),
   ];
 }
