@@ -413,12 +413,12 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
   let zoneAt = '';
   const renderZone = (): void => {
     const id = combat.isOver ? undefined : Object.keys(combat.enemy.statuses).find((s) => combat.has('enemy', s) && STATUSES[s].lockedZone);
-    toggle(r.zone, 'on', !!id);
-    if (!id) return;
-    const def = STATUSES[id];
+    const def = id ? STATUSES[id] : undefined;
+    toggle(r.zone, 'on', !!def?.lockedZone);
+    if (!id || !def?.lockedZone) return;
     r.zone.dataset.tone = def.tone;
     r.zone.dataset.look = def.look ?? '';
-    const [from, to] = def.lockedZone!(combat, combat.enemy.statuses[id]);
+    const [from, to] = def.lockedZone(combat, combat.enemy.statuses[id]);
     const at = `${zoneStep(from)} ${zoneStep(to)}`;
     if (at !== zoneAt) {
       zoneAt = at;
