@@ -1,5 +1,6 @@
 import type { Rng } from '../core/rng';
 import { BadgeSwipe } from './badge';
+import { Captcha } from './captcha';
 import { CheckoutLane } from './checkout';
 import { CoffeeTask } from './coffee';
 import { GrillLine } from './grill';
@@ -40,4 +41,5 @@ export const CHORES: Record<TaskId, (rng: Rng) => Chore> = {
   checkout: (rng) => new CheckoutLane(rng),
   grill: (rng) => new GrillLine(rng),
   slide: (rng) => new SlideDance(rng),
+  captcha: (rng) => new Captcha(rng),
 };

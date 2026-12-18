@@ -25,6 +25,7 @@ import { realClockText } from '../screens/journey';
 import { createCardLayer } from './cardLayer';
 import { bindCombatFx } from './combatFx';
 import { createBadgeWindow } from './badgeWindow';
+import { createCaptchaWindow } from './captchaWindow';
 import { createCheckoutWindow } from './checkoutWindow';
 import { createGrillWindow } from './grillWindow';
 import { createSlideWindow } from './slideWindow';
@@ -103,6 +104,7 @@ export function combatScreen(run: RunState, combat: Combat, cb: CombatCallbacks)
   const checkoutWindow = createCheckoutWindow(v);
   const grillWindow = createGrillWindow(v);
   const slideWindow = createSlideWindow(v);
+  const captchaWindow = createCaptchaWindow(v);
   const sushiSlip = createSushiSlip(v);
   const match3Window = createMatch3Window(v);
 
@@ -622,6 +624,7 @@ export function combatScreen(run: RunState, combat: Combat, cb: CombatCallbacks)
     checkoutWindow.render();
     grillWindow.render();
     slideWindow.render();
+    captchaWindow.render();
     sushiSlip.render();
     match3Window.render();
     cards.render();

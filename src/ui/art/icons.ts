@@ -889,6 +889,11 @@ export const ICONS: Record<string, { el: Element; svg: string; wide?: boolean }>
     el: 'curse',
     svg: `<rect x="4" y="20" width="20" height="42"/><rect x="24" y="28" width="36" height="8"/><path d="M22 28l20-22 6 5-20 22z"/><rect x="8" y="26" width="12" height="8" fill="#16121f"/>`,
   },
+  /** A grid of squares to pick from, two of them ticked (the CAPTCHA chore). */
+  captcha: {
+    el: 'arcane',
+    svg: `<rect x="4" y="4" width="16" height="16"/><rect x="24" y="4" width="16" height="16"/><rect x="44" y="4" width="16" height="16"/><rect x="4" y="24" width="16" height="16"/><rect x="24" y="24" width="16" height="16"/><rect x="44" y="24" width="16" height="16"/><rect x="4" y="44" width="16" height="16"/><rect x="24" y="44" width="16" height="16"/><rect x="44" y="44" width="16" height="16"/><g fill="none" stroke="#16121f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13l4 4 6-8M7 53l4 4 6-8"/></g>`,
+  },
   /** Two heads side by side, one smiling and one scowling in shades (Good Cop, Bad Cop). */
   copFaces: {
     el: 'curse',

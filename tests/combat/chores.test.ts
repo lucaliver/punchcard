@@ -7,7 +7,7 @@ import { Rng } from '../../src/core/rng';
 import { CONFIG } from '../../src/data/config';
 import { BOARD_BLOCK, ENEMIES } from '../../src/data/enemies';
 import { CARDS } from '../../src/data/cards';
-import { setup, run, coffeeOf, shellsOf, sushiOf, badgeOf, checkoutOf, grillOf, slideOf } from './helpers';
+import { setup, run, coffeeOf, shellsOf, sushiOf, badgeOf, captchaOf, checkoutOf, grillOf, slideOf } from './helpers';
 
 const COFFEE_MOVE = ENEMIES.slavesCeo.specials.find((m) => m.task === 'coffee')!;
 
@@ -543,6 +543,77 @@ describe("the Punch Clock's badge reader", () => {
     expect(d.hero.hp).toBeLessThan(80);
     expect(d.chore).toBeNull();
     expect(d.swipeBadge(1)).toBeNull();
+  });
+});
+
+describe("the Algorithm's CAPTCHA", () => {
+  const testMove = ENEMIES.algorithm.specials.find((m) => m.task === 'captcha')!;
+  /** The CAPTCHA move is up first, then the Algorithm idles for good. */
+  const testFight = (seed = 42): Combat => {
+    const c = setup({
+      enemy: { ...ENEMIES.algorithm, start: [], main: { id: 'wait', intent: 'idle', windup: 9999 }, specials: [testMove], every: 1 },
+      hp: 80,
+      maxHp: 80,
+      seed,
+    });
+    c.skipEnemyMove();
+    run(c, CONFIG.introTime + 0.1);
+    return c;
+  };
+  /** Selects what the grid asks for, and only that. */
+  const answer = (c: Combat): void => {
+    const test = captchaOf(c);
+    test.tiles.forEach((k, i) => {
+      if (k === test.ask) c.captcha({ kind: 'tile', i });
+    });
+  };
+
+  it('a window covers the belt and the sleeve; every grid shows what it asks for on a few squares', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const c = testFight(seed);
+      const test = captchaOf(c);
+      expect(c.isCovered(c.belt[0].card.uid)).toBe(true);
+      expect(test.tiles).toHaveLength(CONFIG.captcha.size ** 2);
+      const n = test.tiles.filter((k) => k === test.ask).length;
+      expect(n).toBeGreaterThanOrEqual(CONFIG.captcha.targets[0]);
+      expect(n).toBeLessThanOrEqual(CONFIG.captcha.targets[1]);
+    }
+  });
+
+  it('the right squares pass a test and a new grid asks for something else; enough of them call the move off and stun the enemy', () => {
+    const c = testFight();
+    const test = captchaOf(c);
+    for (let round = 0; round < CONFIG.captcha.rounds; round++) {
+      const asked = test.ask;
+      answer(c);
+      expect(c.captcha({ kind: 'verify' })).toBe('ok');
+      if (round < CONFIG.captcha.rounds - 1) expect(test.ask).not.toBe(asked);
+    }
+    expect(test.phase).toBe('done');
+    run(c, CONFIG.captcha.doneHold + 0.1);
+    expect(c.chore).toBeNull();
+    expect(c.has('enemy', 'stun')).toBe(true);
+    expect(c.hero.hp).toBe(80);
+  });
+
+  it('a square too many, or one missed, is a wrong answer: a new grid, seconds off the countdown and a little blood', () => {
+    const c = testFight();
+    const test = captchaOf(c);
+    answer(c);
+    const extra = test.tiles.findIndex((k) => k !== test.ask);
+    c.captcha({ kind: 'tile', i: extra });
+    const deals = test.deals;
+    expect(c.captcha({ kind: 'verify' })).toBe('wrong');
+    expect(test.deals).toBe(deals + 1);
+    expect(test.picked.size).toBe(0);
+    expect(test.passed).toBe(0);
+    expect(test.fined).toBe(CONFIG.captcha.penalty);
+    expect(c.hero.hp).toBe(80 - CONFIG.captcha.wrongHp);
+    // Selecting a square twice lets it go again.
+    expect(c.captcha({ kind: 'tile', i: 0 })).toBe('ok');
+    expect(c.captcha({ kind: 'tile', i: 0 })).toBe('ok');
+    expect(test.picked.size).toBe(0);
+    expect(c.captcha({ kind: 'tile', i: 99 })).toBe('ignored');
   });
 });
 

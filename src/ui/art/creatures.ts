@@ -1472,6 +1472,34 @@ ${shadow}
 <path d="M84 52c6-6 12-4 16 0 4-4 10-6 16 0-4 6-12 6-16 2-4 4-12 4-16-2z" fill="#8a5a2a" ${OUT}/>
 <path d="M88 58q12 16 24 0z" fill="#120e18" ${OUT}/><path d="M91 59h18v3H91z" fill="#fff"/><ellipse cx="100" cy="67" rx="6" ry="3" fill="#ff3d9a"/>`;
 
+/**
+ * The Algorithm (an act 3 boss): the scheduling software that runs the night shift, grown a body. A tall server tower on a plinth, one great camera eye on its screen,
+ * blinking lights down both sides, a loading bar that never fills, and cables that crawl over the floor like roots.
+ */
+const algorithm = `
+<defs>${rg('al-t', '#9aa4f0', '#1c1a50')}${rg('al-s', '#3a3a6a', '#06040e')}${rg('al-e', '#ff9ad0', '#a01a5a')}${rg('al-i', '#9ad8ff', '#1c3fa0')}</defs>
+${shadow}
+<g class="limb" fill="none" stroke-linecap="round">
+<path d="M56 150c-22 4-34 16-44 34M54 120c-24-6-40 2-50 18M144 150c22 4 34 16 44 34M146 120c24-6 40 2 50 18" stroke="#120e18" stroke-width="11"/>
+<path d="M56 150c-22 4-34 16-44 34M54 120c-24-6-40 2-50 18M144 150c22 4 34 16 44 34M146 120c24-6 40 2 50 18" stroke="#1c5fd0" stroke-width="5"/>
+<path d="M56 150c-22 4-34 16-44 34M144 150c22 4 34 16 44 34" stroke="#ff3d9a" stroke-width="5" stroke-dasharray="4 8"/>
+</g>
+<g fill="#ffd900" ${OUT}><rect x="6" y="178" width="12" height="9" rx="2"/><rect x="182" y="178" width="12" height="9" rx="2"/><rect x="0" y="132" width="10" height="9" rx="2"/><rect x="190" y="132" width="10" height="9" rx="2"/></g>
+<rect x="44" y="172" width="112" height="14" rx="3" fill="#1b1830" ${OUT}/>
+<rect x="52" y="14" width="96" height="162" rx="10" fill="url(#al-t)" ${OUT}/>
+<path d="M60 124h80M60 132h80M60 140h80M60 148h80M60 156h80M60 164h80" stroke="#120e18" stroke-width="3" opacity=".6"/>
+<g class="eye"><circle cx="58" cy="30" r="3" fill="#7af0a0"/><circle cx="58" cy="44" r="3" fill="#ffd900"/><circle cx="58" cy="58" r="3" fill="#7af0a0"/><circle cx="58" cy="72" r="3" fill="#ff3d9a"/><circle cx="58" cy="86" r="3" fill="#7af0a0"/><circle cx="58" cy="100" r="3" fill="#ffd900"/>
+<circle cx="142" cy="30" r="3" fill="#ffd900"/><circle cx="142" cy="44" r="3" fill="#7af0a0"/><circle cx="142" cy="58" r="3" fill="#7af0a0"/><circle cx="142" cy="72" r="3" fill="#ffd900"/><circle cx="142" cy="86" r="3" fill="#ff3d9a"/><circle cx="142" cy="100" r="3" fill="#7af0a0"/></g>
+<rect x="66" y="26" width="68" height="80" rx="6" fill="url(#al-s)" ${OUT}/>
+<circle cx="100" cy="62" r="28" fill="url(#al-e)" ${OUT}/>
+<circle cx="100" cy="62" r="18" fill="url(#al-i)" ${OUT}/>
+<g class="eye"><circle cx="100" cy="62" r="9" fill="#120e18"/><circle cx="94" cy="56" r="4" fill="#fff"/><circle cx="105" cy="67" r="1.8" fill="#fff"/></g>
+<path d="M76 46a28 28 0 0 1 10-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+<rect x="72" y="94" width="56" height="7" fill="#06040e" ${OUT}/><rect x="74" y="96" width="34" height="3" fill="#7af0a0"/>
+<rect x="72" y="110" width="56" height="8" rx="2" fill="#1b1830" ${OUT}/><rect x="74" y="112" width="20" height="4" fill="#ff3d9a"/>
+<circle cx="138" cy="20" r="4" fill="#ff3b3b" ${OUT}/>
+<path d="M100 14V4" stroke="#120e18" stroke-width="3"/><circle cx="100" cy="4" r="4" fill="#9ab8f0" ${OUT}/>`;
+
 /** The Board, one head lost per phase (`EnemyDef.phases`): three porcelain-masked directors in hats on one brass-and-steel chassis (a silent grin, a frown, a monocle), ticker tape pouring from its chest. */
 const board = (left: boolean, right: boolean): string =>
   `${boardBody}${boardNeck(BOARD_NECK.left, left)}${boardNeck(BOARD_NECK.right, right)}${boardNeck(BOARD_NECK.mid, true)}${left ? boardLeft : ''}${right ? boardRight : ''}${boardMid}`;
@@ -1613,6 +1641,17 @@ ${rage({
   ],
 })}`;
 
+/** The Algorithm at half HP: version 2.0, its eye gone red and a frown of code over it. */
+const algorithmAngry = `${algorithm}<rect x="66" y="26" width="68" height="80" rx="6" fill="none" stroke="#ff3b3b" stroke-width="4"/><path d="M72 34l24 12M128 34l-24 12" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round"/>${rage(
+  {
+    eyes: [[100, 62, 10]],
+    brows: [],
+    steam: [
+      [36, 30],
+      [164, 34],
+    ],
+  },
+)}`;
 const complianceOfficerAngry = `${complianceOfficer}${rage({
   eyes: [[100, 82, 10]],
   brows: [
@@ -2054,6 +2093,8 @@ export const CREATURES: Record<string, string> = {
   theBoard,
   theBoardTwo,
   theBoardOne,
+  algorithm,
+  algorithmAngry,
   punchClock,
   smokeDetector,
   microwave,

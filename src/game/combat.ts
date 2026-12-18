@@ -6,6 +6,7 @@ import { CARDS, CARD_LIST, CLASS_HIT, cardCostOf, cardKeywordsOf, cardValsOf, fu
 import { HEXES } from '../data/hexes';
 import { HEROES } from '../data/heroes';
 import { BadgeSwipe, type BadgeResult } from './badge';
+import { type CaptchaAction, Captcha, type CaptchaResult } from './captcha';
 import { type CheckoutAction, CheckoutLane, type CheckoutResult } from './checkout';
 import { CHORES, type Chore } from './chore';
 import { CoffeeTask, type CoffeeAction, type CoffeeResult } from './coffee';
@@ -2500,6 +2501,18 @@ export class Combat {
     if (r === 'wrong') {
       this.fine(lane);
       this.loseHp(CONFIG.checkout.wrongHp, 'chore');
+    }
+    return r;
+  }
+
+  /** The hero's hand on the CAPTCHA (select a square, or press Verify); a wrong answer is fined and costs a little blood. Returns null when there is no test to pass. */
+  captcha(action: CaptchaAction): CaptchaResult | null {
+    const test = this.chore;
+    if (!(test instanceof Captcha) || this.result || this.begging) return null;
+    const r = action.kind === 'tile' ? test.toggle(action.i) : test.verify();
+    if (r === 'wrong') {
+      this.fine(test);
+      this.loseHp(CONFIG.captcha.wrongHp, 'chore');
     }
     return r;
   }

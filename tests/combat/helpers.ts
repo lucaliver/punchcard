@@ -2,6 +2,7 @@ import { expect } from 'vitest';
 import { Combat, type CombatSetup } from '../../src/game/combat';
 import { CoffeeTask } from '../../src/game/coffee';
 import { BadgeSwipe } from '../../src/game/badge';
+import { Captcha } from '../../src/game/captcha';
 import { CheckoutLane } from '../../src/game/checkout';
 import { GrillLine } from '../../src/game/grill';
 import { SlideDance } from '../../src/game/slide';
@@ -30,6 +31,11 @@ export const badgeOf = (c: Combat): BadgeSwipe => {
 export const checkoutOf = (c: Combat): CheckoutLane => {
   expect(c.chore).toBeInstanceOf(CheckoutLane);
   return c.chore as CheckoutLane;
+};
+
+export const captchaOf = (c: Combat): Captcha => {
+  expect(c.chore).toBeInstanceOf(Captcha);
+  return c.chore as Captcha;
 };
 
 export const grillOf = (c: Combat): GrillLine => {

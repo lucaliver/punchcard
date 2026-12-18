@@ -43,6 +43,9 @@ const MONDAY_FAST = 1.35;
 const MONDAY_RUSH = 1.6;
 export const MONDAY_BLOCK = 40;
 
+/** Seconds the Algorithm's CAPTCHA takes to land: three grids to check (a wrong answer or two included) fit in it. */
+const CAPTCHA_TIME = 20;
+
 /** Seconds the Board's audit takes to land: a couple of rounds of the shell game fit in it. */
 const AUDIT = 18;
 
@@ -65,6 +68,7 @@ export const HALF = {
   motherStrength: 2,
   mayorBlock: 50,
   djHurry: 10,
+  algorithmBlock: 40,
 } as const;
 
 /**
@@ -949,6 +953,30 @@ const defs: EnemyDef[] = [
     ],
     start: [{ id: 'strength', v: 2 }],
   },
+  {
+    // The scheduling software that runs the night shift, grown a body. It learns from every card you let slip (Machine Learning), asks you to prove you are
+    // human (a CAPTCHA over the belt), and at half HP ships version 2.0: a wall of Block, and your belt runs faster for good.
+    id: 'algorithm',
+    act: 3,
+    tier: 'boss',
+    hp: 300,
+    block: 60,
+    art: 'algorithm',
+    main: atk('optimise', 12, 6, ramp),
+    every: 2,
+    specials: [
+      { id: 'proveYoureHuman', intent: 'charge', windup: CAPTCHA_TIME, dmg: 24, task: 'captcha' },
+      { id: 'shadowban', intent: 'debuff', windup: 6, status: [{ id: 'blackout', t: 6, target: 'hero' }, gainStrength] },
+      { id: 'engagementBait', intent: 'curse', windup: 6, curse: [{ id: 'phishing', n: 2, to: 'belt' }], status: [gainStrength] },
+    ],
+    start: [{ id: 'machineLearning' }, { id: 'strength', v: 3 }],
+    halfSpeech: true,
+    halfArt: 'algorithmAngry',
+    onHalf: (c) => {
+      c.gainBlock('enemy', HALF.algorithmBlock);
+      c.applyStatus('hero', 'hurry', 1, 9999);
+    },
+  },
   // ------------------------------------------------------------- Act 4: the weekend
   {
     // The weekend's first stop: the groceries. It objects to what you bag, and a till is never a quick thing.
@@ -1272,6 +1300,7 @@ export const DIFFICULTY = [
   'tourist',
   'conveyorSis',
   'theBoard',
+  'algorithm',
   'brunchInfluencer',
   'leafBlowerNeighbour',
   'offLeashDog',

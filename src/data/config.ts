@@ -235,6 +235,21 @@ export const CONFIG = {
     calm: 3,
   },
   /**
+   * The Algorithm's chore (`MoveDef.task` = 'captcha', `game/captcha.ts`): prove you are human. A `size`×`size` grid of squares, `targets` ([min, max]) of them showing what it asks for: select
+   * those and only those, then Verify; `rounds` right answers in all. A wrong answer deals a new grid, takes `penalty` s off the move's countdown (`penaltyMax` s in all) and costs `wrongHp` HP;
+   * `doneHold` s the result is shown; done in time, the Algorithm is stunned `calm` s.
+   */
+  captcha: {
+    size: 3,
+    targets: [2, 4],
+    rounds: 3,
+    wrongHp: 2,
+    doneHold: 1.4,
+    penalty: 2,
+    penaltyMax: 6,
+    calm: 3,
+  },
+  /**
    * The Wedding DJ's chore (`MoveDef.task` = 'slide', `game/slide.ts`): `calls` moves shouted one after the other, to answer on a pad of four buttons. A call waits `window` s for its answer (from the first number
    * for the first call to the second for the last: the DJ speeds up); `freezes` of them are "freeze": don't touch anything for `freeze` s. `gap` s of silence between calls. A wrong button, a touch during a freeze
    * or a call left unanswered is a mistake: it takes `penalty` s off the move's countdown (`penaltyMax` s in all) and costs `wrongHp` HP; `doneHold` s the dance floor is shown; done in time, the DJ is stunned `calm` s.

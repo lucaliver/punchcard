@@ -57,7 +57,8 @@ mosse. Tra uno scontro e l'altro migliori il mazzo.
 
 - **Atti:** ogni atto è una mappa a **due percorsi** disegnata come pianta d'ufficio, che si ricongiungono nel **boss**.
   Battuto il boss, ci si cura e si passa al turno successivo. Tre atti: il turno del mattino, quello del pomeriggio e il
-  **turno di notte**, con l'orologio che arriva fino all'alba e il consiglio di amministrazione come boss finale.
+  **turno di notte**, con l'orologio che arriva fino all'alba e il consiglio di amministrazione (o l'Algoritmo) come boss finale.
+  Ogni turno ha due boss possibili: chi ti aspetta in fondo cambia da una run all'altra.
 - **Stanze:** lavori (scontri), élite (ispezioni), **sala pausa** (cura o potenziamento), **promozioni** (vantaggi permanenti
   per una carta), **sala fotocopie** (distruggi o duplica una carta), **sartoria** (una cancelleria che
   aggiunge uno slot manica, oppure più vita massima), **oggetti smarriti** (scegli una tra tre cancellerie),

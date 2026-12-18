@@ -4,6 +4,7 @@ import { CARDS } from '../src/data/cards';
 import { COFFEE_SERVICE } from '../src/data/coffee';
 import { CoffeeTask } from '../src/game/coffee';
 import { BadgeSwipe } from '../src/game/badge';
+import { Captcha } from '../src/game/captcha';
 import { CheckoutLane } from '../src/game/checkout';
 import { GrillLine } from '../src/game/grill';
 import { SlideDance } from '../src/game/slide';
@@ -123,6 +124,13 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
   if (c.chore instanceof CheckoutLane) {
     if (c.chore.phase === 'scan') c.checkout({ kind: 'scan', item: 0 });
     else if (c.chore.phase === 'unexpected') c.checkout({ kind: 'lift' });
+    return;
+  }
+  // The CAPTCHA: select the squares that show what it asks for, one per decision, let go of any other, then verify.
+  if (c.chore instanceof Captcha) {
+    const test = c.chore;
+    const i = test.tiles.findIndex((k, n) => (k === test.ask) !== test.picked.has(n));
+    c.captcha(i >= 0 ? { kind: 'tile', i } : { kind: 'verify' });
     return;
   }
   // The barbecue: tap whichever patty is ready (a person's eye is on all of them), cards are out of reach meanwhile.
