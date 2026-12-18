@@ -18,6 +18,8 @@ export type TrackId =
   | 'map3'
   | 'map4'
   | 'elite'
+  | 'elite2'
+  | 'elite3'
   | 'elite4'
   | 'boss'
   | 'boss2'
@@ -766,7 +768,7 @@ const TRACKS: Record<TrackId, Track> = {
     pad: true,
     gain: 0.8,
   },
-  // Elite: a dark war march in C minor. Heavy half-time drums, a droning pulse bass with a tritone
+  // The morning's elites: a dark war march in C minor. Heavy half-time drums, a droning pulse bass with a tritone
   // sting, choir-like pads and a slow, heroic lead over a Neapolitan (Db) turn.
   elite: {
     bpm: 112,
@@ -829,6 +831,151 @@ const TRACKS: Record<TrackId, Track> = {
     leadOn: (p) => p >= 1,
     leadVoice: 'pulse',
     drums: ['k.......k.......', '........s.......', 'h...h...h...h...', '............t.tt'],
+    pad: true,
+    gain: 0.8,
+  },
+  // The afternoon's elites: overtime in the copy room. G minor on a stop-start pulse bass, an arp that clicks like a printer
+  // feeding paper, and a lead that climbs to the D7 and never quite resolves.
+  elite2: {
+    bpm: 118,
+    chords: [
+      { root: 43, tones: MIN }, // Gm
+      { root: 39, tones: MAJ }, // Eb
+      { root: 36, tones: MIN }, // Cm
+      { root: 38, tones: DOM7 }, // D7
+      { root: 43, tones: MIN }, // Gm
+      { root: 46, tones: MAJ }, // Bb
+      { root: 39, tones: MAJ }, // Eb
+      { root: 38, tones: DOM7 }, // D7
+    ],
+    bass: [0, _, _, 0, _, _, 12, _, 0, _, _, 0, 7, _, 12, _],
+    bassWave: 'pulse',
+    arp: [0, 2, _, 1, 0, 2, _, 1, 0, 2, _, 1, 2, 1, 0, _],
+    arpOctave: 4,
+    lead: [
+      [
+        [0, D5, 4],
+        [4, Bb4, 2],
+        [6, D5, 2],
+        [8, G5, 8],
+      ],
+      [
+        [0, G5, 2],
+        [2, F5, 2],
+        [4, Ds5, 4],
+        [8, Bb4, 8],
+      ],
+      [
+        [0, C5, 2],
+        [2, Ds5, 2],
+        [4, G5, 4],
+        [8, F5, 4],
+        [12, Ds5, 4],
+      ],
+      [
+        [0, D5, 4],
+        [4, Fs5, 4],
+        [8, A5, 4],
+        [12, C5 + 12, 4],
+      ],
+      [
+        [0, G5, 2],
+        [2, G5, 2],
+        [4, Bb5, 4],
+        [8, A5, 2],
+        [10, G5, 2],
+        [12, D5, 4],
+      ],
+      [
+        [0, F5, 4],
+        [4, D5, 4],
+        [8, Bb4, 8],
+      ],
+      [
+        [0, Ds5, 2],
+        [2, F5, 2],
+        [4, G5, 4],
+        [8, Bb5, 8],
+      ],
+      [
+        [0, A5, 2],
+        [2, Fs5, 2],
+        [4, D5, 4],
+        [8, A4, 8],
+      ],
+    ],
+    leadOn: (p) => p >= 1,
+    leadVoice: 'pulse',
+    drums: ['k...k..k..k.k...', '....s.......s...', 'h.h.h.h.h.h.hhh.', '..........t...t.'],
+    pad: true,
+    gain: 0.8,
+  },
+  // The night's elites: a searchlight sweeping an empty floor. C sharp minor with a Neapolitan D, an arp that sweeps up and
+  // back like the beam, and a cold bell for a lead over metal toms.
+  elite3: {
+    bpm: 122,
+    chords: [
+      { root: 37, tones: MIN }, // C#m
+      { root: 45, tones: MAJ }, // A
+      { root: 42, tones: MIN }, // F#m
+      { root: 44, tones: DOM7 }, // G#7
+      { root: 37, tones: MIN }, // C#m
+      { root: 45, tones: MAJ }, // A
+      { root: 38, tones: MAJ }, // D (Neapolitan)
+      { root: 44, tones: DOM7 }, // G#7
+    ],
+    bass: [0, 0, _, 0, 0, _, 12, _, 0, 0, _, 0, 7, _, 12, _],
+    bassWave: 'pulse',
+    arp: [0, _, 1, _, 2, _, 1, _, 0, _, 1, _, 2, _, 1, _],
+    arpOctave: 5,
+    lead: [
+      [
+        [0, Gs5, 4],
+        [4, E5, 4],
+        [8, Cs5, 8],
+      ],
+      [
+        [0, A5, 4],
+        [4, E5, 4],
+        [8, Cs5, 4],
+        [12, E5, 4],
+      ],
+      [
+        [0, A5, 4],
+        [4, Fs5, 4],
+        [8, Cs5, 8],
+      ],
+      [
+        [0, Gs5, 4],
+        [4, B5, 4],
+        [8, Ds5, 4],
+        [12, Fs5, 4],
+      ],
+      [
+        [0, E5, 2],
+        [2, Gs5, 2],
+        [4, B5, 4],
+        [8, Gs5, 8],
+      ],
+      [
+        [0, A5, 4],
+        [4, Cs5, 4],
+        [8, E5, 8],
+      ],
+      [
+        [0, Fs5, 4],
+        [4, A5, 4],
+        [8, D5, 8],
+      ],
+      [
+        [0, Ds5, 4],
+        [4, Fs5, 4],
+        [8, Gs5, 8],
+      ],
+    ],
+    leadOn: (p) => p >= 1,
+    leadVoice: 'bell',
+    drums: ['k.....k...k.....', '....s.......s...', '..h...h...h...h.', 't.t.......t.t...'],
     pad: true,
     gain: 0.8,
   },

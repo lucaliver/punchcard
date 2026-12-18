@@ -155,6 +155,6 @@ con cura o stordimento vanno pensate con un freno incluso.
 - **Pixel art** generata all'avvio da disegni vettoriali. Animazioni a scatti (tranne le finestre).
 - **Colori delle carte:** banda del nome = classe; illustrazione = categoria; gemma = rarità.
 - **Font:** Silkscreen per i titoli, Jersey 10 per interfaccia e numeri, Chakra Petch per i testi lunghi.
-- **Musica chiptune procedurale** (una traccia per turno e una per il boss di ogni turno, più élite, pausa, vittoria e
-  sconfitta) ed effetti sintetizzati.
+- **Musica chiptune procedurale** (per ogni turno una traccia di mappa, una di scontro, una per gli élite e una per il
+  boss, più pausa, vittoria e sconfitta) ed effetti sintetizzati.
 - **Si installa come un'app** (aggiungi alla schermata Home) e, dopo la prima apertura, **si gioca anche offline**.
