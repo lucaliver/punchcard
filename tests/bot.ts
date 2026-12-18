@@ -1,6 +1,7 @@
 import { Combat } from '../src/game/combat';
 import { MAIN_ACTS } from '../src/data/acts';
 import { CARDS } from '../src/data/cards';
+import { CONFIG } from '../src/data/config';
 import { COFFEE_SERVICE } from '../src/data/coffee';
 import { CoffeeTask } from '../src/game/coffee';
 import { BadgeSwipe } from '../src/game/badge';
@@ -72,6 +73,8 @@ const DEBUFFS = ['karoshi', 'chainSmoking', 'waterCooler', 'blackFriday', 'walko
 
 /** Taps a second the bot gives Conveyor Sis's mana button (about what a thumb does). */
 const TAPS_PER_SECOND = 4;
+/** Turns a second the bot gives the Power Socket's crank knob, when it has nothing better to do (about what a thumb does). */
+const CRANK_TURNS_PER_SECOND = 1.5;
 /** The bot spends the act's ability in an ordinary fight only when its HP is under this share. */
 const BOT_ABILITY_HP = 0.5;
 /** Rust spots on the belt before the bot picks up the mop (a person lets a few pile up first), and how much grime one stroke takes off a spot (1 = all of it). */
@@ -240,6 +243,11 @@ export function botDecide(c: Combat, rnd: () => number, opts: BotOpts): void {
     .sort((a, b) => b.s - a.s)[0];
   if (best) {
     c.playCard(best.x.card.uid);
+    return;
+  }
+  // A shut-off belt (Power Socket): with nothing worth playing, the thumb turns the crank meanwhile.
+  if (c.beltDead) {
+    c.crankBelt(opts.reaction * CRANK_TURNS_PER_SECOND * CONFIG.crankTurn);
     return;
   }
   // Stash a strong card that's about to leave and can't be afforded yet.
