@@ -1,4 +1,4 @@
-import { availableLocales, detectLocale, setLocale, t } from '../../core/i18n';
+import { availableLocales, t } from '../../core/i18n';
 import { sfx } from '../../audio/sfx';
 import { saveSettings, settings } from '../../game/settings';
 import type { Screen } from '../app';
@@ -7,10 +7,9 @@ import { h } from '../dom';
 
 /**
  * The very first screen of a first launch, before the contract: pick the language. The one the browser prefers is shown already
- * (the title is in it); a choice is saved and the page reloads, like the Settings switch, so every string is built in it.
+ * (the title is in it: the boot loads it); a choice is saved and the page reloads, like the Settings switch, so every string is built in it.
  */
 export function languageScreen(): Screen {
-  setLocale(detectLocale());
   const el = h(
     'div',
     { class: 'screen language' },

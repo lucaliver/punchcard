@@ -1,4 +1,4 @@
-import { availableLocales, getLocale, setLocale, type TKey, t } from '../../core/i18n';
+import { availableLocales, getLocale, type TKey, t } from '../../core/i18n';
 import { setSfxVolume, sfx } from '../../audio/sfx';
 import { setMusicVolume } from '../../audio/music';
 import { CARDS, RARITY_ORDER, cardCostOf } from '../../data/cards';
@@ -119,7 +119,6 @@ export function openSettings(extra: ModalAction[] = [], home = false): ModalHand
                 {
                   'aria-pressed': String(getLocale() === l.code),
                   onclick: () => {
-                    setLocale(l.code);
                     settings.locale = l.code;
                     saveSettings();
                     location.reload();

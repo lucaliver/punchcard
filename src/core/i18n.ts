@@ -1,7 +1,4 @@
 import en, { type EnKey } from '../i18n/en';
-import es from '../i18n/es';
-import it from '../i18n/it';
-import zh from '../i18n/zh';
 
 export type Dict = Record<string, string>;
 
@@ -33,16 +30,22 @@ type DynamicPrefix =
 export type TKey = EnKey | `${DynamicPrefix}.${string}`;
 export type Params = Record<string, string | number>;
 
-/** Registered locales. Add a new language by creating `src/i18n/<code>.ts` and registering it here. */
-const locales: Record<string, { name: string; dict: Dict }> = {
-  en: { name: 'English', dict: en as Dict },
-  it: { name: 'Italiano', dict: it },
-  es: { name: 'Español', dict: es },
-  zh: { name: '中文', dict: zh },
+/** English: the source of every key, and what a string missing from another language falls back on. */
+const base: Dict = en;
+
+/**
+ * Registered locales. Add a new language by creating `src/i18n/<code>.ts` and registering it here.
+ * Only English is in the main bundle (it is the fallback): the others are downloaded when picked, a third of the code less to wait for.
+ */
+const locales: Record<string, { name: string; load: () => Promise<Dict> }> = {
+  en: { name: 'English', load: async () => base },
+  it: { name: 'Italiano', load: async () => (await import('../i18n/it')).default },
+  es: { name: 'Español', load: async () => (await import('../i18n/es')).default },
+  zh: { name: '中文', load: async () => (await import('../i18n/zh')).default },
 };
 
 let current = 'en';
-const fallback = 'en';
+let dict = base;
 
 export const availableLocales = (): { code: string; name: string }[] => Object.entries(locales).map(([code, l]) => ({ code, name: l.name }));
 
@@ -52,14 +55,19 @@ export function detectLocale(): string {
     const code = tag.toLowerCase().split('-')[0];
     if (locales[code]) return code;
   }
-  return fallback;
+  return 'en';
 }
 
-export function setLocale(code: string): void {
-  if (locales[code]) {
-    current = code;
-    document.documentElement.lang = code;
+/** Switches the strings to a registered language, once its file is loaded (an unknown code, or a file that can't be fetched, keeps the current one). */
+export async function setLocale(code: string): Promise<void> {
+  if (!locales[code]) return;
+  try {
+    dict = await locales[code].load();
+  } catch {
+    return;
   }
+  current = code;
+  document.documentElement.lang = code;
 }
 
 export const getLocale = (): string => current;
@@ -75,7 +83,7 @@ export const setStringValues = (v: Params): void => {
  * Plurals: `{n|card|cards}` picks a form through Intl.PluralRules for the param `n`.
  */
 export function t(key: TKey, params?: Params): string {
-  let s = locales[current].dict[key] ?? locales[fallback].dict[key];
+  let s = dict[key] ?? base[key];
   if (s === undefined) {
     if (import.meta.env?.DEV) console.warn(`[i18n] missing key: ${key}`);
     return key;

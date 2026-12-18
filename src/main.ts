@@ -4,7 +4,7 @@ import '@fontsource/chakra-petch/500.css';
 import '@fontsource/chakra-petch/700.css';
 import './styles/index.css';
 
-import { setLocale, setStringValues, t } from './core/i18n';
+import { detectLocale, setLocale, setStringValues, t } from './core/i18n';
 import { randomSeed } from './core/rng';
 import { setSfxVolume, unlockAudio } from './audio/sfx';
 import { musicTrack, playMusic, setMusicVolume, suspendMusic } from './audio/music';
@@ -369,7 +369,9 @@ function catchCrashes(): void {
 }
 
 async function boot(): Promise<void> {
-  setLocale(settings.locale);
+  // A first launch opens on the language screen, already in the language the browser prefers.
+  const choosing = !contractSigned() && !settings.localeChosen;
+  await setLocale(choosing ? detectLocale() : settings.locale);
   setStringValues(VALUES);
   setSfxVolume(settings.sfxVolume);
   setMusicVolume(settings.musicVolume);
@@ -393,7 +395,7 @@ async function boot(): Promise<void> {
   void preloadArt({ creatures: { ...CREATURES, ...RELIC_SPRITES, ...ROOM_SPRITES, ...PROP_SPRITES }, icons: ICONS, scenes: CARD_ART });
   // The employment contract only until it's signed (then the studio's card); afterwards the game opens on the title.
   if (contractSigned()) goTitle();
-  else if (!settings.localeChosen) show(languageScreen());
+  else if (choosing) show(languageScreen());
   else show(splashScreen(() => show(studioScreen(goTitle))));
   if (import.meta.env.DEV)
     Object.assign(window, {
