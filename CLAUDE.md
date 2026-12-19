@@ -113,7 +113,7 @@ dev/           art.html, og.html, map-editor.html (dev server only)
 
 **Name a keyword with `[kw]`, never bare** (`[block]`, `[poison]`, `[strength]`…) in every rules text (cards, statuses, relics, perks, hero and enemy lines, glossary): every place that shows one runs it through `keywordHtml` (`openInfo` and `roomOption` do it themselves), so the keyword is highlighted alike everywhere. A test checks the English texts.
 
-**Never type a game number in a string.** A number rules text quotes (a duration, a percentage, a threshold) goes in as `{$name}`, read from `VALUES` in `data/values.ts`, which takes it from the constant, status or record that makes the rule work (export the constant, don't copy it). Card values stay `{0}`/`{1}`, relic/perk numbers `{n}`. A test checks every `{$name}` has a value and every value is used.
+**Never type a game number in a string.** A number rules text quotes (a duration, a percentage, a threshold) goes in as `{$name}`, read from `VALUES` in `data/values.ts`, which takes it from the constant, status or record that makes the rule work (export the constant, don't copy it). Card values stay `{0}`/`{1}`, relic/perk numbers `{n}`. Every number a text shows (a value, a param, a card's value) is written the language's way (`localNumber`, `decimal` in `core/i18n.ts`: 0,5 in Italian); never `String(n)` or `toFixed` into a player-facing string. A test checks every `{$name}` has a value and every value is used.
 
 ## UI and interaction
 

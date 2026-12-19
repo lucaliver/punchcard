@@ -1,4 +1,4 @@
-import { t } from '../../core/i18n';
+import { localNumber, t } from '../../core/i18n';
 import { CARDS, cardCostOf, cardKeywordsOf, cardValsOf } from '../../data/cards';
 import { HERO_LIST } from '../../data/heroes';
 import { PERKS } from '../../data/perks';
@@ -178,10 +178,10 @@ function valueHtml(card: CardLike, idx: number, combat?: Combat | null): string 
   if (combat && def.dmg?.includes(idx)) {
     const v = combat.previewHeroDamage(now, def);
     const cls = v > base ? 'buff' : v < base ? 'nerf' : upgraded ? 'upg' : '';
-    return `<b class="${cls}">${v}</b>`;
+    return `<b class="${cls}">${localNumber(v)}</b>`;
   }
   const cls = now > base ? 'buff' : now < base ? 'nerf' : upgraded ? 'upg' : '';
-  return `<b class="${cls}">${now}</b>`;
+  return `<b class="${cls}">${localNumber(now)}</b>`;
 }
 
 /**
@@ -326,7 +326,7 @@ export function cardText(card: CardLike): string {
   let s = t(`card.${card.id}.desc`).replace(/\{(\d)\}/g, (_, i: string) => {
     const idx = Number(i);
     const upgraded = card.up && def.upVals && def.upVals[idx] !== def.vals[idx];
-    return `<span class="num ${upgraded ? 'upg' : ''}">${vals[idx]}</span>`;
+    return `<span class="num ${upgraded ? 'upg' : ''}">${localNumber(vals[idx])}</span>`;
   });
   // `[@id]` names another card: bold, in the ink of its class, and tappable in the detail view (`openCardDetail` listens for `data-card`).
   s = keywordHtml(s).replace(/\[@(\w+)\]/g, (_, id: string) => {

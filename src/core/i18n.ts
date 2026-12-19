@@ -73,6 +73,9 @@ export async function setLocale(code: string): Promise<void> {
 
 export const getLocale = (): string => current;
 
+/** A number as the language writes it (0,5 in Italian): the rules' numbers and the cards' values. */
+export const localNumber = (n: number): string => n.toLocaleString(current);
+
 /** Decimal formatters in the language's own style, one per number of digits (the HUD writes a timer every frame). */
 const decimals = new Map<number, Intl.NumberFormat>();
 
@@ -104,7 +107,7 @@ export function t(key: TKey, params?: Params): string {
   }
   s = s.replace(/\{\$(\w+)\}/g, (m, name: string) => {
     // A rule's number in the language's own style (1,5 s in Italian and Spanish).
-    if (name in values) return typeof values[name] === 'number' ? values[name].toLocaleString(current) : values[name];
+    if (name in values) return typeof values[name] === 'number' ? localNumber(values[name]) : values[name];
     if (import.meta.env?.DEV) console.warn(`[i18n] unknown value ${m} in ${key}`);
     return m;
   });
@@ -113,5 +116,9 @@ export function t(key: TKey, params?: Params): string {
   s = s.replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (_, p: string, one: string, other: string) =>
     rules.select(Number(params[p])) === 'one' ? one : other,
   );
-  return s.replace(/\{(\w+)\}/g, (m, p: string) => (p in params ? String(params[p]) : m));
+  return s.replace(/\{(\w+)\}/g, (m, p: string) => {
+    if (!(p in params)) return m;
+    const v = params[p];
+    return typeof v === 'number' ? localNumber(v) : v;
+  });
 }
