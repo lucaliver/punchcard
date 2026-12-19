@@ -1,4 +1,4 @@
-import { decimal, t } from '../../core/i18n';
+import { decimal, localNumber, t } from '../../core/i18n';
 import { sfx } from '../../audio/sfx';
 import { burst, haptic } from '../fx/fx';
 import { CONFIG, halfPct } from '../../data/config';
@@ -239,7 +239,7 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
       // A status that is always shown (a hero's passive) reads as empty while it isn't up.
       const s = f.statuses[id] ?? { v: 0, t: 0 };
       const sd = STATUSES[id];
-      const val = sd.passive ? '' : sd.kind !== 'timed' || sd.showStacks ? String(s.v) : s.t > 999 ? '' : `${Math.ceil(s.t)}s`;
+      const val = sd.passive ? '' : sd.kind !== 'timed' || sd.showStacks ? localNumber(s.v) : s.t > 999 ? '' : `${Math.ceil(s.t)}s`;
       setText(b.querySelector('span')!, val);
       // A draining bar: what's left of the timer, in steps; it blinks when it is about to run out.
       if (sd.span) {
