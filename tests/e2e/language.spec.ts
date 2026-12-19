@@ -67,7 +67,9 @@ test('every card name fits the band of its card, in every language (a long word 
   }
 });
 
-test("a long move name shrinks into the threat bar instead of running under the hit's number (Italian)", async ({ page }) => {
+test("a long move name shrinks into the threat bar instead of running under the hit's number, and the countdown has a decimal comma (Italian)", async ({
+  page,
+}) => {
   const problems = await freshGame(page, { debug: true });
   await page.evaluate(() => {
     const settings = JSON.parse(localStorage.getItem('cardstone+:settings') ?? '{}');
@@ -86,5 +88,7 @@ test("a long move name shrinks into the threat bar instead of running under the 
   const label = page.locator('.threat .t-lbl');
   await expect(label).toHaveText('Voglio Parlare col Responsabile');
   await expect.poll(() => label.evaluate((l) => l.scrollWidth <= l.clientWidth)).toBe(true);
+  // The countdown writes its tenths the Italian way, like the rules' numbers (6,9s).
+  await expect(page.locator('.threat .t-time')).toHaveText(/^\d+,\ds$/);
   expect(problems).toEqual([]);
 });

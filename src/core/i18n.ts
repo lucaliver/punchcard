@@ -67,10 +67,24 @@ export async function setLocale(code: string): Promise<void> {
     return;
   }
   current = code;
+  decimals.clear();
   document.documentElement.lang = code;
 }
 
 export const getLocale = (): string => current;
+
+/** Decimal formatters in the language's own style, one per number of digits (the HUD writes a timer every frame). */
+const decimals = new Map<number, Intl.NumberFormat>();
+
+/** `n` with exactly `digits` decimals, as the language writes it (6,9 in Italian, 6.9 in English), like the rule numbers `t` fills in. */
+export function decimal(n: number, digits: number): string {
+  let format = decimals.get(digits);
+  if (!format) {
+    format = new Intl.NumberFormat(current, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    decimals.set(digits, format);
+  }
+  return format.format(n);
+}
 
 /** Numbers that rules text quotes as `{$name}` (see `data/values.ts`): the game registers them once at boot. */
 let values: Params = {};

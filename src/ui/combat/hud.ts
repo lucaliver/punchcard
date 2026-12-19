@@ -1,4 +1,4 @@
-import { t } from '../../core/i18n';
+import { decimal, t } from '../../core/i18n';
 import { sfx } from '../../audio/sfx';
 import { burst, haptic } from '../fx/fx';
 import { CONFIG, halfPct } from '../../data/config';
@@ -314,7 +314,7 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
     const left = rate > 0 ? Math.max(0, (m.windup - e.timer) / rate) : Infinity;
     // Stunned: the timer is on hold.
     // Tenths only when they matter (long fuses such as Guy Asleep's would not fit the box).
-    setHtml(r.intentTime, rate > 0 ? `${left >= 10 ? Math.ceil(left) : left.toFixed(1)}s` : icon('pause'));
+    setHtml(r.intentTime, rate > 0 ? `${left >= 10 ? Math.ceil(left) : decimal(left, 1)}s` : icon('pause'));
     const hostile = !v.state.ended && (m.intent === 'attack' || m.intent === 'charge' || !!m.release);
     toggle(r.intent, 'urgent', hostile && left < Math.min(CONFIG.urgentAt, m.windup * 0.5));
     toggle(r.intent, 'down', combat.result === 'win');
@@ -403,7 +403,7 @@ export function createHud(v: CombatView, onPassive: () => void): { render(): voi
     if (!installing) return;
     const pct = combat.updateProgress();
     r.popupFill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
-    setText(r.popupPct, pct < 90 ? `${Math.floor(pct)}%` : `${(Math.floor(pct * 100) / 100).toFixed(2)}%`);
+    setText(r.popupPct, pct < 90 ? `${Math.floor(pct)}%` : `${decimal(Math.floor(pct * 100) / 100, 2)}%`);
   };
 
   /** The veil over the belt while the hero can't act: it fades out in steps as the stun runs out (`--left`, 1 to 0), the cards stay readable under it. */
