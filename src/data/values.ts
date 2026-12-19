@@ -135,6 +135,7 @@ export const VALUES = {
   wakePerCard: WAKE_PER_CARD,
   coffeeCalm: CONFIG.coffee.calm,
   coffeePenalty: CONFIG.coffee.penalty,
+  shellsCards: CONFIG.shells.cards,
   shellsCalm: CONFIG.shells.calm,
   shellsPenalty: CONFIG.shells.penalty,
   badgeCalm: CONFIG.badge.calm,

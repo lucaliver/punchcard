@@ -1161,10 +1161,10 @@ const en = {
     'A window covers your belt and your sleeve while the move charges. Do the job before it lands and the move is off, and the enemy is stunned for {$coffeeCalm}s. Every mistake takes {$coffeePenalty}s off the countdown.',
   'rule.shells': 'Audit',
   'rule.shells.d':
-    'A window covers your belt and your sleeve while the move charges: three covered cards show their faces, then swap places. Find the Pay Raise before it lands and the move is off, and the enemy is stunned for {$shellsCalm}s. Every wrong card takes {$shellsPenalty}s off the countdown.',
+    'A window covers your belt and your sleeve while the move charges: {$shellsCards} covered cards show their faces, then swap places. Find the Pay Raise before it lands and the move is off, and the enemy is stunned for {$shellsCalm}s. Every wrong card takes {$shellsPenalty}s off the countdown.',
   'rule.sushi': 'Omakase',
   'rule.sushi.d':
-    'The belt serves nothing but sushi while the move charges, and the Chef hands you two slips: each lists pieces to eat in turn, a dish on a coloured plate. Tap the right dish on the right plate, following either slip, before it lands and the move is off, and the enemy is stunned for {$sushiCalm}s. Every wrong plate costs {$sushiHp} HP and takes {$sushiPenalty}s off the countdown; the piece you need riding off the belt takes the seconds too. The belt runs faster with every piece eaten. Your cards on the belt and in the sleeve stay in reach.',
+    'The belt serves nothing but sushi while the move charges, and the Chef hands you {$sushiSlips} slips: each lists pieces to eat in turn, a dish on a coloured plate. Tap the right dish on the right plate, following either slip, before it lands and the move is off, and the enemy is stunned for {$sushiCalm}s. Every wrong plate costs {$sushiHp} HP and takes {$sushiPenalty}s off the countdown; the piece you need riding off the belt takes the seconds too. The belt runs faster with every piece eaten. Your cards on the belt and in the sleeve stay in reach.',
   'rule.badge': 'Badge Swipe',
   'rule.badge.d':
     'A window covers your belt and your sleeve while the move charges: drag your badge through the reader, not too slow and not too fast. The speed it takes drifts after every refusal, and the reader always refuses the first good swipe (sometimes the second too). Get it read before the move lands and the move is off, and the enemy is stunned for {$badgeCalm}s. Every refused swipe costs {$badgeHp} HP and takes {$badgePenalty}s off the countdown.',
