@@ -1,7 +1,9 @@
-import '@fontsource/silkscreen/400.css';
-import '@fontsource/silkscreen/700.css';
-import '@fontsource/chakra-petch/500.css';
-import '@fontsource/chakra-petch/700.css';
+// The Latin subset only: English, Italian and Spanish need nothing more (Chinese takes the system's font), and the offline worker would otherwise download the Thai,
+// Vietnamese and Latin Extended files too. A language with letters beyond Latin-1 needs its subset here (`latin-ext-500.css`…).
+import '@fontsource/silkscreen/latin-400.css';
+import '@fontsource/silkscreen/latin-700.css';
+import '@fontsource/chakra-petch/latin-500.css';
+import '@fontsource/chakra-petch/latin-700.css';
 import './styles/index.css';
 
 import { detectLocale, setLocale, setStringValues, t } from './core/i18n';

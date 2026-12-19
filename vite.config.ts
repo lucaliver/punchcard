@@ -12,7 +12,8 @@ const serviceWorker = (): Plugin => ({
   // After Vite's own plugins, so the pages it writes (index.html, music.html) are in the bundle too.
   enforce: 'post',
   generateBundle(_, bundle) {
-    const built = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+    // A font's .woff copy is only for browsers that cannot read .woff2, and none of them runs a service worker.
+    const built = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.endsWith('.woff'));
     const pub = readdirSync('public').filter((f) => f !== 'og.png');
     const files = ['./', ...[...built, ...pub].map((f) => `./${f}`)];
     const source = readFileSync('src/sw.js', 'utf8')
