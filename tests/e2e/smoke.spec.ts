@@ -2101,6 +2101,63 @@ test("the Wedding DJ's dance floor: the call is answered on the pad, a wrong but
   expect(problems).toEqual([]);
 });
 
+test("the Algorithm's CAPTCHA: a window covers the belt, a wrong Verify costs blood and deals a new grid, the right squares pass a round", async ({
+  page,
+}) => {
+  const problems = await freshGame(page);
+  await chorePending(page, 'algorithm');
+  await expect(page.locator('.captcha-window.on')).toBeVisible();
+  const tiles = page.locator('.cp-tile');
+  await expect(tiles).toHaveCount((await combat(page, 'return c.chore.tiles.length;')) as number);
+  await expect(page.locator('.cp-text')).not.toBeEmpty();
+  // Nothing selected is never the answer: a mistake, and the request says to try again.
+  const hp = (await combat(page, 'return c.hero.hp;')) as number;
+  await page.locator('.cp-verify').click();
+  expect(await combat(page, 'return c.chore.errors;')).toBe(1);
+  expect((await combat(page, 'return c.hero.hp;')) as number).toBeLessThan(hp);
+  await expect(page.locator('.cp-ask.retry')).toBeVisible();
+  // Every square that shows what it asks for, and only those.
+  const right = (await combat(page, 'return c.chore.tiles.flatMap((k, i) => (k === c.chore.ask ? [i] : []));')) as number[];
+  for (const i of right) await tiles.nth(i).click();
+  await expect(page.locator('.cp-tile.sel')).toHaveCount(right.length);
+  await page.locator('.cp-verify').click();
+  expect(await combat(page, 'return c.chore.passed;')).toBe(1);
+  await expect(page.locator('.cp-pip.done')).toHaveCount(1);
+  await expect(page.locator('.cp-tile.sel')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});
+
+test('the Self-Checkout: a tap scans an item into the bag, an unexpected item has to be lifted out, and touching the basket meanwhile costs blood', async ({
+  page,
+}) => {
+  const problems = await freshGame(page);
+  await chorePending(page, 'selfCheckout');
+  await expect(page.locator('.checkout-window.on')).toBeVisible();
+  const items = page.locator('.ck-item');
+  const total = (await combat(page, 'return c.chore.total;')) as number;
+  await expect(items).toHaveCount(total);
+  // The machine objects to the first scan.
+  await combat(page, 'c.chore.trips = new Set([1]);');
+  await items.first().click();
+  await expect(page.locator('.ck-in')).toHaveCount(1);
+  await expect(page.locator('.ck-in.flag')).toBeVisible();
+  await expect(page.locator('.ck-bag.lift')).toBeVisible();
+  const hp = (await combat(page, 'return c.hero.hp;')) as number;
+  await items.first().click();
+  expect(await combat(page, 'return c.chore.errors;')).toBe(1);
+  expect((await combat(page, 'return c.hero.hp;')) as number).toBeLessThan(hp);
+  // Lifted out, back to the basket; once the assistant has been, the scanning goes on.
+  await page.locator('.ck-bag').click();
+  expect(await combat(page, 'return c.chore.phase;')).toBe('assist');
+  await expect(items).toHaveCount(total);
+  await combat(page, 'c.chore.wait = 0.01;');
+  await expect.poll(() => combat(page, 'return c.chore.phase;')).toBe('scan');
+  await items.first().click();
+  await expect(page.locator('.ck-in')).toHaveCount(1);
+  await expect(items).toHaveCount(total - 1);
+  expect(problems).toEqual([]);
+});
+
 /** The first room of a fresh run turned into a weekend room, and entered. */
 async function enterWeekendRoom(page: Page, type: string): Promise<void> {
   await page.getByRole('button', { name: /new run/i }).click();
