@@ -1,4 +1,5 @@
 import { type TKey, t } from '../../core/i18n';
+import { MAIN_ACTS } from '../../data/acts';
 import { CARDS, RARITY_ORDER } from '../../data/cards';
 import type { CardInst, HeroId, Rarity } from '../../game/types';
 import { drawIcon, drawSprite } from '../art/riso';
@@ -34,6 +35,9 @@ export interface ShareSlip {
   /** Ids of the stationery the run ended with. */
   relics: string[];
 }
+
+/** The headline of a run's end, on the end screen, in the history and on the shared image: beating Monday (a bonus act's boss) is a win of its own. */
+export const resultTitle = (won: boolean, act: number): string => t(!won ? 'end.defeat' : act > MAIN_ACTS ? 'end.victoryWeekend' : 'end.victory');
 
 /** Seconds as m:ss, or h:mm:ss from an hour on. */
 function clock(seconds: number): string {

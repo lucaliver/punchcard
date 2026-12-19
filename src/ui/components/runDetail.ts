@@ -10,7 +10,7 @@ import { h, onPress, stagger } from '../dom';
 import { cardView } from './cardView';
 import { groupCopies, openCardDetail, sortCards } from './modals';
 import { icon } from '../art/icons';
-import { payslipImage, type ShareSlip, shareImage, slipRows } from './shareSlip';
+import { payslipImage, resultTitle, type ShareSlip, shareImage, slipRows } from './shareSlip';
 import { keywordHtml } from './cardView';
 import { rankTitle } from './rank';
 
@@ -41,7 +41,7 @@ export function openRunDetail(r: RunLog): ModalHandle {
   const won = r.result === 'win';
   const shareable: ShareSlip = {
     hero: r.hero,
-    title: t(won ? 'end.victory' : 'end.defeat'),
+    title: resultTitle(won, r.act),
     employee: t('end.slip.employee', { hero, a: r.act, n: r.floor }),
     rows,
     won,

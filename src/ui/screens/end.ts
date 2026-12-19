@@ -13,7 +13,7 @@ import { creature } from '../art/creatures';
 import { icon } from '../art/icons';
 import { groupCopies, sortCards } from '../components/modals';
 import { rankTitle } from '../components/rank';
-import { payslipImage, type ShareSlip, shareImage, slipRows } from '../components/shareSlip';
+import { payslipImage, resultTitle, type ShareSlip, shareImage, slipRows } from '../components/shareSlip';
 import { dropLetters, motes } from '../components/decor';
 import { createHeroMood, heroFaces } from '../components/heroMood';
 import { burst, haptic } from '../fx/fx';
@@ -49,7 +49,7 @@ export function endScreen(
   const node = currentNode(run);
   // Beating Monday, the weekend's boss, is a win of its own.
   const weekend = won && node.act > MAIN_ACTS;
-  const title = won ? t(weekend ? 'end.victoryWeekend' : 'end.victory') : t('end.defeat');
+  const title = resultTitle(won, node.act);
   let confetti = 0;
   /** The ticks of the bars filling and the stamps landing. */
   const ticks: number[] = [];
