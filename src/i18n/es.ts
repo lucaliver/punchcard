@@ -1906,7 +1906,7 @@ const es: Record<EnKey, string> = {
   'enemy.tourist.speech': 'Espera, ¿esto no es la recogida de equipajes del aeropuerto?',
   'enemy.conveyorSis.name': 'Hermana Cinta',
   'enemy.conveyorSis.tap': 'A los {$manaTapSecs} segundos el maná deja de volver solo: toca el botón junto a la barra de maná.',
-  'enemy.conveyorSis.speech': '¿Qué le estás haciendo a mi hermana?! Se acabó el maná gratis: sácalo tú a toques.',
+  'enemy.conveyorSis.speech': '¡¿Qué le estás haciendo a mi hermana?! Se acabó el maná gratis: sácalo tú a toques.',
   'enemy.patrolbot.name': 'Patrolbot',
   'enemy.patrolbot.half': 'Se cae a la fuente: su reflector barre más rápido.',
   'enemy.patrolbot.speech': 'SPLASH. ERROR. A TODAS LAS UNIDADES: EL INTRUSO SOIS TODOS.',
